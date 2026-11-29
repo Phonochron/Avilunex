@@ -1,0 +1,1 @@
+"""Avilunex poultry monitoring foundation."""

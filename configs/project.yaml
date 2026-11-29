@@ -1,0 +1,12 @@
+project: avilunex
+phase: 0
+dataset:
+  doi: "10.5281/zenodo.16686320"
+  raw_dir: data/raw
+  metadata_dir: data/metadata
+experiments:
+  seed: 42
+  image_sizes: [640, 960]
+  baseline: yolov10n
+  alternative: yolo11n
+  optional_candidate: yolo11s
