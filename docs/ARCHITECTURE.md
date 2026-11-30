@@ -1,14 +1,38 @@
 # Architecture
 
-Use a modular monolith for application logic, with offline training as a separate workflow. Phase 0 provides only a Python package marker, configuration and diagnostics.
+This is a planned modular monorepo, not a deployed system. Components are introduced only in their authorized phase.
 
-| Boundary | Planned responsibility |
-| --- | --- |
-| Offline experiments | Use notebooks for exploration and Python modules for data preparation, evaluation and reusable experiments. Emit a versioned checkpoint and approved benchmark summary. |
-| FastAPI backend | Validate and decode image uploads, load a chosen checkpoint, run inference and apply confidence filtering. Derive counts and grid cells from the accepted boxes. |
-| React frontend | Upload images, render boxes and the heatmap, adjust confidence and display benchmark summaries. |
-| Artifact interface | Record model ID, digest, input size, class mapping, preprocessing and output settings. The backend consumes this manifest and its approved checkpoint. |
+```mermaid
+flowchart LR
+  Raw[Source data and provenance] --> Prep[Validation and group-aware splits]
+  Prep --> Train[Training and experiment records]
+  Train --> Eval[Held-out evaluation]
+  Eval --> Model[Approved model artifact]
+  Input[Image or video] --> Infer[Inference]
+  Model --> Infer
+  Infer --> Analytics[Visible counts and spatial proxies]
+  Analytics --> UI[API and dashboard]
+```
 
-The proposed response contains original dimensions, model version, operating threshold, scored boxes in original-image coordinates, visible count and grid counts. Define a fixed grid boundary convention so a center on an edge is assigned once. The backend owns counting and grid calculations. Keep the model output cap and candidate score floor explicit so threshold changes have a documented valid range.
+## Lifecycle and boundaries
+Dataset engineering will validate source rights, annotations and independent groups, then version immutable raw inputs and traceable derived splits. Training consumes explicit configuration and training/validation splits; evaluation reads a frozen model and untouched test split. Experiment records should include data versions, seeds, code revision, metrics and environment. Never choose a final architecture before evidence from a fair benchmark.
 
-Use local files for development and manifests. The application owns inference and offline tooling owns training. The MVP needs one backend process and a frontend client. Deployment topology and retention policy can be decided after benchmark and upload constraints are known.
+Inference will accept validated media and a versioned model, producing detections with confidence and coordinates. Analytics consumes these detections and reports visible counts and explained spatial proxies; video adds timestamps and sampling metadata. A future API exposes versioned contracts and a dashboard renders results and limitations. Boundaries must be specified and tested when implemented.
+
+```mermaid
+flowchart LR
+  Config[Configs] --> Training[training]
+  Data[data] --> Training
+  Training --> Evaluation[evaluation]
+  Evaluation --> Inference[inference]
+  Inference --> Analytics[analytics]
+  Video[video] --> Inference
+  Analytics --> API[apps/api]
+  API --> Dashboard[apps/dashboard]
+```
+
+## Responsibilities and decisions
+`data` handles dataset validation and manifests; `models` defines candidate adapters; `training` orchestrates runs; `evaluation` implements frozen protocols; `inference`, `analytics` and `video` handle their respective outputs. `configs` describes runs; `artifacts` stores local outputs; `reports` documents evidence. YOLO and RT-DETR are candidates, not selections. A Python src-layout monorepo limits infrastructure overhead; heavy ML packages, API and frontend dependencies are deferred. Future deployment may use containerized API and dashboard with separately managed artifact storage, after security, operational and performance requirements are established.
+
+## Dependency decision
+Use uv with `uv.lock` and Python 3.11 for the project-local environment. The lock is consistent with `pyproject.toml`. The user reported a successful no-cache sync, and project-local import, tests and lint passed on review. The earlier Conda specification was only a fallback proposal.

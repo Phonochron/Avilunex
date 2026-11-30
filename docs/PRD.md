@@ -1,29 +1,24 @@
 # Product requirements
 
-## Vision and users
+## Executive summary and problem
+Avilunex is a planned computer vision system for observing poultry in camera views. Manual observation can be time-consuming and inconsistent; occlusion, lighting and camera coverage make automated observations uncertain.
 
-Give poultry operators and agribusiness analysts a way to review visible chicken counts and concentrations from still images. Give ML engineers a reproducible way to compare detectors and understand their failure modes. The portfolio objective is to demonstrate end-to-end ML engineering for poultry and agribusiness.
+## Users, objectives and MVP
+Farm operators need a view of visible chickens and spatial concentration; ML engineers need reproducible evaluation. The MVP aims to analyze images, show visible detections and counts, and provide interpretable spatial summaries and evaluation reports. These are proposed outcomes, not verified results.
 
-Manual review of crowded scenes is time-consuming. Occlusion, lighting and camera placement can make counts inconsistent. Avilunex supports image review and model evaluation.
+## Features and acceptance criteria
+1. **Detection:** display boxes and confidence for visible chickens; evaluate against held-out annotations.
+2. **Counting:** report count of visible detections and compare with annotated counts; label as visible count, never total population.
+3. **Density mapping:** display a relative spatial map with its coordinate system, calculation and limitations described.
+4. **Crowding indicator:** show a configurable, explained proxy and its uncertainty; do not claim validated welfare measurement.
+5. **Video intelligence:** process supported video frames with timestamps and disclose sampling and limitations. Deferred from accelerated MVP.
+6. **Model performance lab:** compare reproducible runs on the same held-out protocol with precision, recall, detection mAP and count error, including per-condition limitations.
 
-## User stories and functional acceptance
+## Requirements and success measures
+Inputs, processing failures, model version and configuration must be identifiable. Outputs must be traceable, usable and clearly labeled; secure handling, reproducible runs, maintainability and accessibility are required. Proposed measures are held-out detection precision/recall/mAP, count MAE, latency and usability feedback; numeric targets await data and baseline evidence. No performance has been measured.
 
-| Module | User story | Acceptance for the future MVP |
-| --- | --- | --- |
-| Detection Studio | As an operator, I want to upload a still image and inspect the visible count with supporting boxes. | Accept JPEG and PNG and report invalid or oversized uploads clearly. For a successful image, render valid boxes in original-image coordinates. The displayed count equals the number of boxes meeting the chosen confidence threshold, including zero. |
-| Spatial Intelligence | As an analyst, I want to see where birds are concentrated in the frame. | Place each accepted box center in exactly one grid cell. Cell totals sum to the visible count. The heatmap updates with the threshold and displays the scale and image-space units. |
-| Model Intelligence Lab | As an ML engineer, I want to compare runs and inspect errors. | Show split and artifact identifiers, protocol metrics, device and latency settings, plus representative failure cases. An approved benchmark can be reproduced from its manifest. |
+## Assumptions, limitations and risks
+Camera coverage, occlusion, lighting, domain shift, annotation errors and dataset rights can limit use. ChickenDet from ChickenVerse is the planned primary dataset, pending provenance, license and suitability review. No feature replaces veterinary judgment or measures welfare by itself.
 
-## Non-functional requirements
-
-- Validate media types and decoded image dimensions. Specify and test upload limits before application release.
-- Keep uploads local to request processing by default. Any retained images require an explicit retention decision.
-- Support understandable errors and predictable zero-detection states. Show grid counts as text alongside colors.
-- Document device, input size and timing scope for performance claims. Define a measured latency target after the baseline.
-- Record the split, configuration and artifact version for every reported benchmark.
-
-## Limits and assumptions
-
-The first release covers still images and visible instances. Grid counts are in image space. Physical density would require camera calibration and floor-area measurements. Views with severe occlusion, novel cameras or extreme crowding can undercount. Initial assumptions about upload sizes, operator workflow and acceptable error await representative images and baseline measurements.
-
-Video, tracking, live CCTV, disease detection, weight estimation, mortality prediction, IoT and multi-farm management are outside initial MVP scope.
+## Out of scope
+Autonomous interventions, medical diagnosis, validated welfare assessment, total population inference from incomplete views, and production deployment are outside the initial MVP.

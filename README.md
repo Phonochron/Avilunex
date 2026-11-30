@@ -1,37 +1,20 @@
-# Avilunex ? Intelligent Poultry Monitoring System
+# Avilunex
 
-Avilunex is an individual machine learning engineering portfolio project for precision poultry farming. Manual inspection of crowded broiler-house images takes time and can be inconsistent when animals overlap or lighting varies.
+Computer Vision for Intelligent Poultry Monitoring. Phase 0 establishes the project foundation; no detection model or application is implemented yet.
 
-## Proposed MVP
+Planned capabilities: chicken detection, visible flock counting, spatial density mapping, crowding indicators, video intelligence, and a model performance lab. Visible counts are not total population estimates; density and crowding are not validated welfare measurements.
 
-- **Detection Studio** accepts one image, displays chicken bounding boxes and a visible count, and lets users adjust detection confidence.
-- **Spatial Intelligence** displays image-grid counts and a heatmap based on the same filtered detections.
-- **Model Intelligence Lab** presents reproducible benchmarks for detection quality, counting error, latency and failure cases.
+## Setup
 
-Counts describe chickens visible in the image. The heatmap represents image-space distribution. Camera angle, occlusion and output limits can affect both. Video, tracking, live CCTV, animal health predictions, IoT and multi-farm management are outside the first release.
-
-## Architecture and stack
-
-The proposed modular monolith uses FastAPI for the application backend and React, TypeScript, Vite and Tailwind CSS for the frontend. Offline experiments use Python 3.11, Conda, PyTorch, Ultralytics YOLO, OpenCV, NumPy, Pandas and Jupyter. YAML, CSV and JSON capture experiment configuration and results. Pytest and Ruff check the Python foundation. Git tracks project source and approved summaries, with GitHub available for later publication. See the [architecture](docs/ARCHITECTURE.md) and [ML protocol](docs/ML_PROTOCOL.md).
-
-## Dataset
-
-PIO is the proposed primary dataset. License, release correspondence, annotation quality and split suitability require verification. See the [source record](https://doi.org/10.5281/zenodo.16686320) and [dataset card](docs/DATASET_CARD.md).
-
-## Environment setup
-
-From the repository root, create the Phase 0 Conda environment and run the checks.
+Use Python 3.11 and uv with `uv.lock`. On this machine, `uv sync --locked --no-cache` succeeded according to the local-terminal evidence supplied by the user. The default uv cache has previously reported a Windows access error; `--no-cache` avoids using it.
 
 ```powershell
-conda env create -f environment.yml
-conda activate avilunex
-python scripts/check_environment.py
-python -m pytest
-python -m ruff check .
+uv sync --locked --no-cache
+uv --no-cache run --locked --no-sync pytest -q
+uv --no-cache run --locked --no-sync ruff check .
+uv --no-cache run --locked --no-sync ruff format --check .
 ```
 
-The environment file declares only foundation tooling. Install the selected training and application dependencies in their respective phases. The optional environment template documents the future raw-data path.
+Project-local validation and commit status are documented in [the completion report](reports/phase_00_completion.md).
 
-## Status and reproduction
-
-Phase 0 provides scope, architecture, dataset notes, experiment protocol and foundation checks. The commands above reproduce the foundation checks. Model benchmarks and application demonstrations will have their own reproduction instructions once executed. See the [roadmap](docs/ROADMAP.md) for phase gates and [decisions](docs/DECISIONS.md) for open issues.
+The Python package lives under `src/avilunex`; configuration, data, apps, artifacts and reports have separate locations. See [architecture](docs/ARCHITECTURE.md), [requirements](docs/PRD.md), and [roadmap](docs/ROADMAP.md). ChickenDet from ChickenVerse is the planned primary dataset. Phase 1 will establish dataset provenance and suitability before any training.

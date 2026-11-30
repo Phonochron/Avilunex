@@ -1,11 +1,9 @@
-# Avilunex development rules
+# Project instructions
 
-- Follow the phase boundaries in docs/ROADMAP.md. Stop after Phase 0 and wait for explicit Phase 1 authorization.
-- Prioritize correctness over feature quantity.
-- Never fabricate metrics, datasets, test outcomes, or model predictions.
-- Keep the independent test set out of model and threshold tuning.
-- Preserve dataset provenance and record source versions, checksums and split decisions.
-- Use modular, testable Python code. Use notebooks for exploration and modules for reusable implementation.
-- Record architecture decisions and assumptions in docs/DECISIONS.md.
-- Preserve unrelated user files and never expose secrets.
-- Obtain approval before destructive, paid, or externally consequential actions.
+- Follow phase boundaries; Phase 0 contains no dataset processing, trained models, API, or dashboard. Ask before later phases, publishing, or pushing.
+- Use the src layout and small, modular components; avoid unnecessary abstractions and dependencies. Use Python 3.11, readable code, type hints for public interfaces, and Ruff. Use uv and the committed lockfile for dependency management; verify a locked sync and project-local checks before treating the environment as reproducible.
+- Add meaningful tests for behavior and edge cases; run relevant tests and lint before reporting success. Keep README and architecture/decision documentation current.
+- Record configurations, seeds, data versions, environment, code revision and experiment outputs for reproducibility. Never fabricate results or imply a plan has been implemented.
+- Preserve raw data and provenance; never commit datasets, weights, secrets, environments or credentials. Verify licenses before use. Keep derived data traceable.
+- Prevent leakage by defining and checking splits at the relevant independent source/group level before training; do not tune on the test set. Record experiment runs and evaluate on an untouched test set with clearly defined metrics and limitations.
+- Visible detections are not total flock counts. Density and crowding are not validated welfare measurements.

@@ -1,10 +1,66 @@
 # Roadmap
 
-| Phase | Scope | Exit gate |
-| --- | --- | --- |
-| 0 ? Foundation | Product, architecture, dataset notes, experiment protocol, tooling and repository safety. | Required files reviewed, environment and checks recorded, unresolved assumptions explicit. |
-| 1 ? Dataset readiness | Verify provenance and usage terms, inspect annotations, resolve leakage, define train and validation groups and reserve an independent test set. | Documented usage basis, versioned split manifests, quality report and protected test set. |
-| 2 ? Baselines and benchmarking | Train candidate models, select model and thresholds on validation, then run frozen test evaluation. | Reproducible manifests, metrics, latency, failure cases and selected artifact. |
-| 3 ? Application MVP | Implement Detection Studio, Spatial Intelligence and Model Intelligence Lab. | Upload-to-results checks and product acceptance evidence. |
+All phases after Phase 0 require separate authorization. Deliverables and gates are planned.
 
-Phase 1 begins only after explicit approval. Before starting, have Python 3.11 with the foundation tools working, access to the supplied local data, a source metadata and licensing review path, and a plan for obtaining capture groups and test annotations. Licensing, group leakage, and independent test eligibility must be resolved before training or making final benchmark claims.
+## 0. Project Foundation
+- Objective: Establish scope and reproducible environment.
+- Dependencies: None.
+- Deliverables: Documentation, tooling and hardware report.
+- Quality gate: Checks pass and blockers resolved.
+
+## 1. Dataset Engineering
+- Objective: Validate provenance and construct leakage-resistant splits.
+- Dependencies: Phase 0.
+- Deliverables: Dataset card, manifests and audit.
+- Quality gate: Rights, integrity, grouping and split checks reviewed.
+
+## 2. Baseline Model Development
+- Objective: Train a reproducible baseline.
+- Dependencies: Phase 1.
+- Deliverables: Config, trained artifact and validation report.
+- Quality gate: Reproducible run and documented baseline; verify PyTorch CUDA runtime in the actual training environment before GPU training.
+
+## 3. Model Benchmarking & Improvement
+- Objective: Compare candidates fairly.
+- Dependencies: Phase 2.
+- Deliverables: Benchmark and error analysis.
+- Quality gate: Same data and evaluation protocol; test protected.
+
+## 4. Poultry Intelligence Engine
+- Objective: Create visible-count and spatial summaries.
+- Dependencies: Phase 2.
+- Deliverables: Counting and density modules.
+- Quality gate: Correctness and limitations reviewed.
+
+## 5. Video Intelligence
+- Objective: Analyze sampled frames with timestamps.
+- Dependencies: Phase 4.
+- Deliverables: Video pipeline.
+- Quality gate: Frame sampling, failures and performance checked.
+
+## 6. Inference Optimization & API
+- Objective: Expose versioned inference and assess optimization.
+- Dependencies: Phases 2 and 4.
+- Deliverables: API and export evaluation.
+- Quality gate: Contract, accuracy and latency checks pass.
+
+## 7. Dashboard Development
+- Objective: Present analysis and evaluation.
+- Dependencies: Phase 6.
+- Deliverables: Dashboard.
+- Quality gate: Usability and accessibility checks pass.
+
+## 8. System Integration & Testing
+- Objective: Verify complete workflows.
+- Dependencies: Phases 5, 6 and 7.
+- Deliverables: Integration tests and operational report.
+- Quality gate: End-to-end quality and security gates pass.
+
+## 9. Deployment & Portfolio
+- Objective: Prepare authorized deployment and truthful evidence.
+- Dependencies: Phase 8.
+- Deliverables: Deployment documentation and portfolio.
+- Quality gate: Approval, operational checks and evidence review.
+
+## Accelerated MVP path
+After approval, proceed 1 ? 2 ? 4 ? 6 ? 7 ? targeted integration from 8. Defer Phase 3 advanced benchmarking and Phase 5 video; retain a held-out baseline evaluation and explicit limitations. Deployment remains a separate authorized decision.
