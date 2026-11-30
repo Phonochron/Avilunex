@@ -18,7 +18,7 @@ Farm operators need a view of visible chickens and spatial concentration; ML eng
 Inputs, processing failures, model version and configuration must be identifiable. Outputs must be traceable, usable and clearly labeled; secure handling, reproducible runs, maintainability and accessibility are required. Proposed measures are held-out detection precision/recall/mAP, count MAE, latency and usability feedback; numeric targets await data and baseline evidence. No performance has been measured.
 
 ## Assumptions, limitations and risks
-Camera coverage, occlusion, lighting, domain shift, annotation errors and dataset rights can limit use. ChickenDet from ChickenVerse is the planned primary dataset, pending provenance, license and suitability review. No feature replaces veterinary judgment or measures welfare by itself.
+Camera coverage, occlusion, lighting, domain shift, annotation errors and dataset rights can limit use. ChickenDet from ChickenVerse is the primary dataset candidate. See the [dataset card](DATASET_CARD.md) for provenance, use restrictions and the readiness decision. No feature replaces veterinary judgment or measures welfare by itself.
 
 ## Out of scope
 Autonomous interventions, medical diagnosis, validated welfare assessment, total population inference from incomplete views, and production deployment are outside the initial MVP.

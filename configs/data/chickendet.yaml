@@ -1,0 +1,29 @@
+{
+  "version": "v1",
+  "doi": "10.5281/zenodo.20672799",
+  "md5": "362a97f36a2b592e495d8175447e91e6",
+  "archive": "ChickenDet.zip",
+  "splits": {
+    "train": [
+      "Train",
+      5222,
+      116329
+    ],
+    "val": [
+      "Validation",
+      1067,
+      24815
+    ],
+    "test": [
+      "Test",
+      250,
+      12620
+    ]
+  },
+  "published_test_farm": "F04",
+  "train_exclusions": {
+    "1629": "Visible chickens without detection annotations (visual review)",
+    "1700": "Visible chickens without detection annotations (visual review)",
+    "2625": "Visible chickens without detection annotations (visual review)"
+  }
+}

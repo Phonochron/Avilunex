@@ -1,0 +1,62 @@
+{
+  "counts": {
+    "train": {
+      "images": 5222,
+      "annotations": 116329,
+      "readable": 5222,
+      "negative_images": 3
+    },
+    "val": {
+      "images": 1067,
+      "annotations": 24815,
+      "readable": 1067,
+      "negative_images": 0
+    },
+    "test": {
+      "images": 250,
+      "annotations": 12620,
+      "readable": 250,
+      "negative_images": 0
+    }
+  },
+  "errors": [],
+  "warnings": [
+    {
+      "type": "identical_detection_box",
+      "split": "val",
+      "image_id": 5737,
+      "annotation_ids": [
+        7281,
+        7289
+      ]
+    }
+  ],
+  "excluded_images": [
+    {
+      "split": "train",
+      "image_id": 1629,
+      "reason": "Visible chickens without detection annotations (visual review)"
+    },
+    {
+      "split": "train",
+      "image_id": 1700,
+      "reason": "Visible chickens without detection annotations (visual review)"
+    },
+    {
+      "split": "train",
+      "image_id": 2625,
+      "reason": "Visible chickens without detection annotations (visual review)"
+    }
+  ],
+  "source": {
+    "version": "v1",
+    "doi": "10.5281/zenodo.20672799",
+    "archive": "ChickenDet.zip",
+    "md5": "362a97f36a2b592e495d8175447e91e6",
+    "archive_bytes": 3974629604,
+    "raw_bytes": 3973408932
+  },
+  "categories": {
+    "1": "Chicken"
+  }
+}

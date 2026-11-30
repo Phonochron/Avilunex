@@ -34,3 +34,7 @@ artifacts/experiments/*
 secrets.*
 venv/
 env/
+
+# Local dataset imagery and plots
+/reports/dataset/*.jpg
+/reports/dataset/*.png

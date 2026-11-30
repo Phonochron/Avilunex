@@ -1,0 +1,8 @@
+{
+  "file_duplicates": [],
+  "decoded_rgb_duplicates": [],
+  "cross_split_image_ids": {},
+  "published_test_farm": "F04",
+  "farm_mapping_verified_independently": false,
+  "local_source_metadata": "COCO image records do not provide per-image farm IDs."
+}

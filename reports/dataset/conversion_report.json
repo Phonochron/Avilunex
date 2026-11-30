@@ -1,0 +1,43 @@
+{
+  "status": "verified",
+  "counts": {
+    "train": {
+      "images": 5219,
+      "annotations": 116329
+    },
+    "val": {
+      "images": 1067,
+      "annotations": 24815
+    },
+    "test": {
+      "images": 250,
+      "annotations": 12620
+    }
+  },
+  "max_round_trip_error_pixels": 2.2737367544323206e-13,
+  "excluded_annotations": 0,
+  "modified_annotations": 0,
+  "class_map": {
+    "1": 0
+  },
+  "excluded_images": [
+    {
+      "split": "train",
+      "image_id": 1629,
+      "reason": "Visible chickens without detection annotations (visual review)"
+    },
+    {
+      "split": "train",
+      "image_id": 1700,
+      "reason": "Visible chickens without detection annotations (visual review)"
+    },
+    {
+      "split": "train",
+      "image_id": 2625,
+      "reason": "Visible chickens without detection annotations (visual review)"
+    }
+  ],
+  "manifest_sha256": "049bb5c70414ad36cd8e3affcb24b7371e23c48f0f8b5342cf3a400cf52e31c9",
+  "free_bytes_before": 27593293824,
+  "free_bytes_after": 27551039488
+}

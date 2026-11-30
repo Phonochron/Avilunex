@@ -2,7 +2,7 @@
 
 ## Status
 
-**Phase 0 foundation: complete.** Commit `b4d6707` contains the foundation. A clean Windows installation was subsequently verified. The current working tree also contains repository cleanup changes that are not part of that commit. Phase 1 has not started.
+**Phase 0 foundation: complete.** Commit `b4d6707` contains the foundation. A clean Windows installation was subsequently verified. The repository cleanup is recorded in commit `639fd0d`.
 
 ## Scope and decisions
 
@@ -30,8 +30,8 @@ The observed machine has a Ryzen 7 7435HS, 16 logical cores, 11.69 GiB RAM, an R
 
 ## Repository status
 
-The foundation commit predates cleanup of obsolete files from a previous implementation. Their existing working-tree deletions are retained for review; until committed, a fresh checkout of `b4d6707` still contains those older files. The obsolete untracked Conda fallback was removed; use `uv.lock`. No push or later phase was performed.
+Commit `639fd0d` removed obsolete files from the previous implementation. The supported environment uses `uv.lock`.
 
 ## Follow-up cleanup validation
 
-In the current working tree, `uv --no-cache lock --check --offline`, `uv --no-cache run --locked --no-sync pytest -q`, `uv --no-cache run --locked --no-sync ruff check .`, and `uv --no-cache run --locked --no-sync ruff format --check .` each exited 0; three tests passed. These checks cover the uncommitted cleanup, not a new commit. The clean-installation results above refer to the earlier foundation commit.
+In the current working tree, `uv --no-cache lock --check --offline`, `uv --no-cache run --locked --no-sync pytest -q`, `uv --no-cache run --locked --no-sync ruff check .`, and `uv --no-cache run --locked --no-sync ruff format --check .` each exited 0; three tests passed. These checks covered the cleanup included in `639fd0d`. The clean-installation results above refer to the earlier foundation commit.
