@@ -38,3 +38,14 @@ env/
 # Local dataset imagery and plots
 /reports/dataset/*.jpg
 /reports/dataset/*.png
+
+# Local baseline artifacts
+/runs/
+/mlruns/
+/mlartifacts/
+.mlflow/
+/reports/baseline/*.png
+/reports/baseline/*.jpg
+*.db
+*.db-shm
+*.db-wal

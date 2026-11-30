@@ -1,0 +1,25 @@
+{
+  "name": "baseline_yolo11n_640_s42",
+  "model": "configs/models/yolo11n.yaml",
+  "dataset": "data/processed/chickendet-v1/dataset.yaml",
+  "manifest_sha256": "049bb5c70414ad36cd8e3affcb24b7371e23c48f0f8b5342cf3a400cf52e31c9",
+  "confidence": 0.25,
+  "nms_iou": 0.7,
+  "train": {
+    "task": "detect",
+    "imgsz": 640,
+    "epochs": 30,
+    "batch": 4,
+    "optimizer": "auto",
+    "patience": 10,
+    "amp": true,
+    "workers": 2,
+    "cache": false,
+    "seed": 42,
+    "deterministic": true,
+    "device": 0,
+    "val": true,
+    "pretrained": true,
+    "max_det": 150
+  }
+}
