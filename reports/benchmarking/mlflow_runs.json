@@ -1,0 +1,8 @@
+{
+  "original_baseline": "91a003c2f8524e83a425a4b8d563e763",
+  "calibrated_baseline": "8ea7324eeed94ceb86106452871ead57",
+  "higher_resolution_baseline": "98025d66d814488ea7fd96f409db1014",
+  "yolo11s_validation": "30ddc4b7863c4879bc6f5ebf0c4c223a",
+  "resolution_results.csv": "4190e50f4a6c4304b6f17647f0f0014b",
+  "final_test_metrics.json": "57bdc59434764c87bffcdd3dab58c73f"
+}

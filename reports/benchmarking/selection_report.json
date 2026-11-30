@@ -1,0 +1,145 @@
+{
+  "selection": "calibrated_baseline",
+  "split": "val",
+  "finalists": {
+    "original_baseline": {
+      "metrics": {
+        "map50": 0.9883377119069241,
+        "map50_95": 0.8997627377837933,
+        "mae": 2.128397375820056,
+        "absolute_bias": 1.9915651358950328,
+        "fixed_point_f1": 0.9408173123369723,
+        "dense_mae": 1.2444987775061125,
+        "brightness_mae_increase": -0.3223992502343016,
+        "blur_mae_increase": 0.26991565135895046,
+        "gpu_pipeline_p95_ms": 73.71616499876835,
+        "cpu_pipeline_p95_ms": 159.6455649989366,
+        "checkpoint_bytes": 5450842
+      },
+      "scores": {
+        "detection": 0.9219064813145761,
+        "counting": 0.4894316182676786,
+        "efficiency": 0.491134970667909,
+        "robustness": 0.8382671564469978,
+        "size": 0.5239789353481604,
+        "total": 0.67529481009674
+      },
+      "eligible": true
+    },
+    "calibrated_baseline": {
+      "metrics": {
+        "map50": 0.9883377119069241,
+        "map50_95": 0.8997627377837933,
+        "mae": 0.8003748828491096,
+        "absolute_bias": 0.05248359887535145,
+        "fixed_point_f1": 0.9688443424707162,
+        "dense_mae": 0.5158924205378973,
+        "brightness_mae_increase": 0.07966260543580139,
+        "blur_mae_increase": 0.11246485473289602,
+        "gpu_pipeline_p95_ms": 75.0111149973236,
+        "cpu_pipeline_p95_ms": 159.35850000823848,
+        "checkpoint_bytes": 5450842
+      },
+      "scores": {
+        "detection": 0.9219064813145761,
+        "counting": 0.7922618327190039,
+        "efficiency": 0.4885565216359051,
+        "robustness": 0.8890373419295907,
+        "size": 0.5239789353481604,
+        "total": 0.7581022017255594
+      },
+      "eligible": true
+    },
+    "higher_resolution_baseline": {
+      "metrics": {
+        "map50": 0.9883029485382452,
+        "map50_95": 0.9134991475540952,
+        "mae": 1.1190253045923149,
+        "absolute_bias": 0.5023430178069354,
+        "fixed_point_f1": 0.9619264043375992,
+        "dense_mae": 0.6601466992665037,
+        "brightness_mae_increase": 0.021555763823805085,
+        "blur_mae_increase": 0.20712277413308344,
+        "gpu_pipeline_p95_ms": 74.39662499527913,
+        "cpu_pipeline_p95_ms": 295.8814750076271,
+        "checkpoint_bytes": 5450842
+      },
+      "scores": {
+        "detection": 0.9322000978001328,
+        "counting": 0.6886334539757994,
+        "efficiency": 0.4374706463588316,
+        "robustness": 0.8732937397136757,
+        "size": 0.5239789353481604,
+        "total": 0.7227044765976234
+      },
+      "eligible": true
+    },
+    "yolo11s_validation": {
+      "metrics": {
+        "map50": 0.9897236761006364,
+        "map50_95": 0.9212711128293571,
+        "mae": 0.8200562324273665,
+        "absolute_bias": 0.12652296157450796,
+        "fixed_point_f1": 0.9695971064000803,
+        "dense_mae": 0.6112469437652812,
+        "brightness_mae_increase": -0.007497656982193068,
+        "blur_mae_increase": 0.013120899718837786,
+        "gpu_pipeline_p95_ms": 75.02376500924584,
+        "cpu_pipeline_p95_ms": 308.2907100018929,
+        "checkpoint_bytes": 19156058
+      },
+      "scores": {
+        "detection": 0.9383842536471769,
+        "counting": 0.7785947285219411,
+        "efficiency": 0.4325654122907441,
+        "robustness": 0.9480031320701112,
+        "size": 0.23851113715829406,
+        "total": 0.7287286242091332
+      },
+      "eligible": true
+    }
+  },
+  "paired_mae_delta_95_ci": [
+    -1.4320759137769445,
+    -1.2164948453608246
+  ],
+  "bootstrap_replicates": 2000,
+  "freeze": {
+    "selection": "calibrated_baseline",
+    "frozen_at_utc": "2026-11-30T15:51:45.531454+00:00",
+    "rubric_sha256": "630e0ecac45f30ac7d51cce523c22ba99dd7b07821b0d0374f613cedd4d240a9",
+    "dataset_manifest_sha256": "049bb5c70414ad36cd8e3affcb24b7371e23c48f0f8b5342cf3a400cf52e31c9",
+    "class_names": {
+      "0": "Chicken"
+    },
+    "baseline": {
+      "architecture": "YOLO11n",
+      "checkpoint": "artifacts\\experiments\\baseline_yolo11n_640_s42_full_20261130_132032_ba627b\\fit\\weights\\best.pt",
+      "checkpoint_sha256": "73ede7bc2c4aca8aa333985737db81072524564637a038d6677826546cfc4359",
+      "imgsz": 640,
+      "confidence": 0.25,
+      "nms_iou": 0.7,
+      "max_det": 150,
+      "end_to_end": false
+    },
+    "selected": {
+      "architecture": "YOLO11n",
+      "checkpoint": "artifacts\\experiments\\baseline_yolo11n_640_s42_full_20261130_132032_ba627b\\fit\\weights\\best.pt",
+      "checkpoint_sha256": "73ede7bc2c4aca8aa333985737db81072524564637a038d6677826546cfc4359",
+      "imgsz": 640,
+      "confidence": 0.45,
+      "nms_iou": 0.5,
+      "max_det": 150,
+      "end_to_end": false
+    },
+    "test_protocol": {
+      "split": "test",
+      "images": 250,
+      "ap_confidence_floor": 0.001,
+      "ap_nms_iou": 0.7,
+      "fixed_point_matching_iou": 0.5,
+      "counting_ground_truth": "original annotations",
+      "batch": 1
+    }
+  }
+}

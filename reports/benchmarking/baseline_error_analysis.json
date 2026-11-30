@@ -1,0 +1,220 @@
+{
+  "split": "val",
+  "source_run": "baseline_yolo11n_640_s42_full_20261130_132032_ba627b",
+  "checkpoint_sha256": "73ede7bc2c4aca8aa333985737db81072524564637a038d6677826546cfc4359",
+  "manifest_sha256": "049bb5c70414ad36cd8e3affcb24b7371e23c48f0f8b5342cf3a400cf52e31c9",
+  "confidence": 0.25,
+  "nms_iou": 0.7,
+  "max_det": 150,
+  "torch": "2.9.1+cu128",
+  "ultralytics": "8.3.235",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "counting": {
+    "images": 1067,
+    "mae": 2.128397375820056,
+    "rmse": 2.8775379979610114,
+    "bias": 1.9915651358950328,
+    "underestimated": 70,
+    "overestimated": 774,
+    "exact_accuracy": 0.20899718837863168
+  },
+  "framework_effective_counting": {
+    "images": 1067,
+    "mae": 2.1293345829428305,
+    "rmse": 2.878677713737487,
+    "bias": 1.992502343017807,
+    "underestimated": 70,
+    "overestimated": 774,
+    "exact_accuracy": 0.20899718837863168
+  },
+  "signed_error_histogram": {
+    "-2": 3,
+    "-1": 67,
+    "0": 223,
+    "1": 221,
+    "2": 186,
+    "3": 137,
+    "4": 90,
+    "5": 60,
+    "6": 40,
+    "7": 30,
+    "8": 6,
+    "9": 4
+  },
+  "absolute_error_histogram": {
+    "0": 223,
+    "1": 288,
+    "2": 189,
+    "3": 137,
+    "4": 90,
+    "5": 60,
+    "6": 40,
+    "7": 30,
+    "8": 6,
+    "9": 4
+  },
+  "fixed_point_detection": {
+    "tp": 24346,
+    "fp": 2594,
+    "fn": 469,
+    "possible_duplicate_fp": 409,
+    "precision": 0.9037119524870082,
+    "recall": 0.9811001410437236,
+    "f1": 0.9408173123369723
+  },
+  "matching": "Greedy descending IoU, one-to-one at IoU >= 0.50; original labels",
+  "duplicate_proxy": "One-to-one overlap at IoU >= 0.50 between unmatched and matched predictions; lower-bound proxy, not proof",
+  "confidence_histogram": {
+    "edges": [
+      0.0,
+      0.1,
+      0.2,
+      0.30000000000000004,
+      0.4,
+      0.5,
+      0.6000000000000001,
+      0.7000000000000001,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "counts": [
+      0,
+      0,
+      575,
+      948,
+      688,
+      569,
+      681,
+      1405,
+      4985,
+      17089
+    ]
+  },
+  "density_cutoffs_from_train": [
+    12.0,
+    27.0
+  ],
+  "density": {
+    "low": {
+      "images": 250,
+      "mae": 4.608,
+      "rmse": 4.91121166312347,
+      "bias": 4.608,
+      "underestimated": 0,
+      "overestimated": 250,
+      "exact_accuracy": 0.0
+    },
+    "medium": {
+      "images": 408,
+      "mae": 1.4950980392156863,
+      "rmse": 2.008560112491084,
+      "bias": 1.3774509803921569,
+      "underestimated": 22,
+      "overestimated": 284,
+      "exact_accuracy": 0.25
+    },
+    "high": {
+      "images": 409,
+      "mae": 1.2444987775061125,
+      "rmse": 1.6833718636403079,
+      "bias": 1.0048899755501222,
+      "underestimated": 48,
+      "overestimated": 240,
+      "exact_accuracy": 0.29584352078239606
+    }
+  },
+  "relative_box_area_cutoffs": [
+    0.01,
+    0.05
+  ],
+  "box_sizes": {
+    "small": {
+      "objects": 11973,
+      "matched": 11567,
+      "recall": 0.9660903699991648
+    },
+    "medium": {
+      "objects": 12841,
+      "matched": 12778,
+      "recall": 0.9950938400436103
+    },
+    "large": {
+      "objects": 1,
+      "matched": 1,
+      "recall": 1.0
+    }
+  },
+  "highest_errors": [
+    {
+      "image_id": 6366,
+      "ground_truth": 7,
+      "predicted": 16,
+      "signed_error": 9,
+      "absolute_error": 9
+    },
+    {
+      "image_id": 6372,
+      "ground_truth": 10,
+      "predicted": 19,
+      "signed_error": 9,
+      "absolute_error": 9
+    },
+    {
+      "image_id": 6384,
+      "ground_truth": 10,
+      "predicted": 19,
+      "signed_error": 9,
+      "absolute_error": 9
+    },
+    {
+      "image_id": 6492,
+      "ground_truth": 7,
+      "predicted": 16,
+      "signed_error": 9,
+      "absolute_error": 9
+    },
+    {
+      "image_id": 6308,
+      "ground_truth": 7,
+      "predicted": 15,
+      "signed_error": 8,
+      "absolute_error": 8
+    },
+    {
+      "image_id": 6341,
+      "ground_truth": 10,
+      "predicted": 18,
+      "signed_error": 8,
+      "absolute_error": 8
+    },
+    {
+      "image_id": 6345,
+      "ground_truth": 10,
+      "predicted": 18,
+      "signed_error": 8,
+      "absolute_error": 8
+    },
+    {
+      "image_id": 6360,
+      "ground_truth": 10,
+      "predicted": 18,
+      "signed_error": 8,
+      "absolute_error": 8
+    },
+    {
+      "image_id": 6485,
+      "ground_truth": 8,
+      "predicted": 16,
+      "signed_error": 8,
+      "absolute_error": 8
+    },
+    {
+      "image_id": 6532,
+      "ground_truth": 8,
+      "predicted": 16,
+      "signed_error": 8,
+      "absolute_error": 8
+    }
+  ]
+}

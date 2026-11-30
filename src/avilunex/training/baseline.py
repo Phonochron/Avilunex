@@ -10,7 +10,7 @@ from importlib.metadata import version
 from pathlib import Path
 from uuid import uuid4
 
-from avilunex.training.config import ROOT, load_config, sha256, training_view
+from avilunex.training.config import CONFIG, ROOT, load_config, sha256, training_view
 
 RUNS = ROOT / "artifacts/experiments"
 
@@ -25,7 +25,7 @@ def local_runtime() -> None:
     os.environ["YOLO_OFFLINE"] = "true"
 
 
-def run_training(smoke: bool, resume: Path | None = None) -> Path:
+def run_training(smoke: bool, resume: Path | None = None, *, config_path: Path = CONFIG) -> Path:
     local_runtime()
     import torch
     from ultralytics import YOLO, settings
@@ -33,7 +33,7 @@ def run_training(smoke: bool, resume: Path | None = None) -> Path:
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is required for baseline training")
     settings.update({"sync": False, "mlflow": False, "weights_dir": str(ROOT / "artifacts/models")})
-    config = load_config()
+    config = load_config(config_path)
     spec = json.loads((ROOT / config["model"]).read_text(encoding="utf-8"))
     weights = ROOT / "artifacts/models" / spec["weights"]
     if sha256(weights) != spec["sha256"]:

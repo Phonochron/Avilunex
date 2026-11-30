@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "avilunex"
-version = "0.3.0"
+version = "0.4.0"
 description = "Computer Vision for Intelligent Poultry Monitoring"
 requires-python = ">=3.11,<3.12"
 dependencies = [

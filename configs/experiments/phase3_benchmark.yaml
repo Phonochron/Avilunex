@@ -1,0 +1,23 @@
+{
+  "selection_split": "val",
+  "resolutions": [640, 800, 960],
+  "eligibility": {
+    "minimum_map50_95_relative_to_baseline": 0.99,
+    "maximum_fixed_point_f1_drop": 0.01,
+    "maximum_dense_mae_increase": 0.25,
+    "complete_required_metrics": true
+  },
+  "criteria": {
+    "detection": {"weight": 0.30, "metrics": {"map50_95": 0.75, "map50": 0.25}},
+    "counting": {"weight": 0.25, "metrics": {"mae": 0.70, "absolute_bias": 0.30}},
+    "efficiency": {"weight": 0.20, "metrics": {"gpu_pipeline_p95_ms": 0.65, "cpu_pipeline_p95_ms": 0.35}},
+    "robustness": {"weight": 0.15, "metrics": {"brightness_mae_increase": 0.40, "blur_mae_increase": 0.40, "dense_mae": 0.20}},
+    "size": {"weight": 0.10, "metrics": {"checkpoint_bytes": 1.0}}
+  },
+  "normalization": {
+    "higher_is_better": "AP metrics use their natural [0,1] scale.",
+    "lower_is_better": "1 / (1 + value / scale); for perturbation increases use max(0, increase).",
+    "scales": {"mae": 2.0, "absolute_bias": 2.0, "dense_mae": 2.0, "brightness_mae_increase": 1.0, "blur_mae_increase": 1.0, "gpu_pipeline_p95_ms": 50.0, "cpu_pipeline_p95_ms": 300.0, "checkpoint_bytes": 6000000}
+  },
+  "tie_break": "Treat weighted scores within 0.005 as a tie and prefer lower counting MAE, then lower GPU pipeline P95, then smaller checkpoint."
+}

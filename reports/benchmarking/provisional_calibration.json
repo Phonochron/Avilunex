@@ -1,0 +1,61 @@
+{
+  "split": "val",
+  "baseline": {
+    "confidence": 0.25,
+    "nms_iou": 0.7,
+    "max_det": 150,
+    "mae": 2.128397375820056,
+    "rmse": 2.8775379979610114,
+    "bias": 1.9915651358950328,
+    "exact_accuracy": 0.20899718837863168,
+    "precision": 0.9037119524870082,
+    "recall": 0.9811001410437236,
+    "f1": 0.9408173123369723,
+    "framework_mae": 2.1293345829428305,
+    "density_low_mae": 4.608,
+    "density_medium_mae": 1.4950980392156863,
+    "density_high_mae": 1.2444987775061125,
+    "framework_pipeline_p50_ms": 27.906700008315966,
+    "framework_pipeline_p95_ms": 39.102539999294066
+  },
+  "provisional": {
+    "confidence": 0.45,
+    "nms_iou": 0.5,
+    "max_det": 150,
+    "mae": 0.8003748828491096,
+    "rmse": 1.2013737840789456,
+    "bias": 0.05248359887535145,
+    "exact_accuracy": 0.44329896907216493,
+    "precision": 0.9677536086204817,
+    "recall": 0.9699375377795688,
+    "f1": 0.9688443424707162,
+    "framework_mae": 0.7994376757263355,
+    "density_low_mae": 1.496,
+    "density_medium_mae": 0.6593137254901961,
+    "density_high_mae": 0.5158924205378973,
+    "framework_pipeline_p50_ms": 25.646799986134283,
+    "framework_pipeline_p95_ms": 35.3217399911955
+  },
+  "rule": {
+    "split": "val",
+    "confidence": [
+      0.25,
+      0.35,
+      0.45,
+      0.55,
+      0.65,
+      0.75
+    ],
+    "nms_iou": [
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8
+    ],
+    "combined_budget": 4,
+    "f1_drop_limit": 0.01,
+    "recall_drop_limit": 0.02,
+    "dense_mae_increase_limit": 0.25
+  }
+}

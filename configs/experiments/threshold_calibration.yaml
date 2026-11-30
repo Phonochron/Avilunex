@@ -1,0 +1,9 @@
+{
+  "split": "val",
+  "confidence": [0.25, 0.35, 0.45, 0.55, 0.65, 0.75],
+  "nms_iou": [0.40, 0.50, 0.60, 0.70, 0.80],
+  "combined_budget": 4,
+  "f1_drop_limit": 0.01,
+  "recall_drop_limit": 0.02,
+  "dense_mae_increase_limit": 0.25
+}
