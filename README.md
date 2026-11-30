@@ -6,7 +6,7 @@ Planned capabilities: chicken detection, visible flock counting, spatial density
 
 ## Setup
 
-Use Python 3.11 and uv with `uv.lock`. On this machine, `uv sync --locked --no-cache` succeeded according to the local-terminal evidence supplied by the user. The default uv cache has previously reported a Windows access error; `--no-cache` avoids using it.
+Install Python 3.11 and uv, then use the locked dependencies to set up and validate the project:
 
 ```powershell
 uv sync --locked --no-cache
@@ -15,6 +15,6 @@ uv --no-cache run --locked --no-sync ruff check .
 uv --no-cache run --locked --no-sync ruff format --check .
 ```
 
-Project-local validation and commit status are documented in [the completion report](reports/phase_00_completion.md).
+The `--no-cache` option avoids cache permission issues in restricted environments. See the [Phase 0 report](reports/phase_00_completion.md) for validation evidence and limitations.
 
 The Python package lives under `src/avilunex`; configuration, data, apps, artifacts and reports have separate locations. See [architecture](docs/ARCHITECTURE.md), [requirements](docs/PRD.md), and [roadmap](docs/ROADMAP.md). ChickenDet from ChickenVerse is the planned primary dataset. Phase 1 will establish dataset provenance and suitability before any training.

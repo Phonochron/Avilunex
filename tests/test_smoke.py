@@ -1,3 +1,4 @@
+import runpy
 import subprocess
 import sys
 import tomllib
@@ -30,3 +31,10 @@ def test_environment_report(tmp_path):
     assert "- OS: " in report
     assert "- Python: " in report
     assert "- PyTorch CUDA availability: " in report
+
+
+def test_environment_command_handles_failures():
+    command_output = runpy.run_path(str(ROOT / "scripts/check_environment.py"))["command_output"]
+    assert command_output([sys.executable, "-c", "print('ready')"]) == "ready"
+    assert command_output([sys.executable, "-c", "raise SystemExit(1)"]) is None
+    assert command_output([str(ROOT / "missing-executable")]) is None
