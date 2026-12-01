@@ -31,3 +31,11 @@ uv --no-cache run --locked --no-sync python scripts/analyze_image.py --image PAT
 ```
 
 See the [analytics specification](docs/ANALYTICS_SPEC.md), [Phase 4 report](reports/phase_04_completion.md), and [example notebook](notebooks/06_poultry_intelligence.ipynb).
+
+For local video, sample frames into a time series and optionally export annotated MP4:
+
+```powershell
+uv --no-cache run --locked --no-sync python scripts/analyze_video.py --video PATH --output-dir artifacts/video/my_analysis --device cpu --preset standard --export sampled
+```
+
+See the [video specification](docs/VIDEO_INTELLIGENCE_SPEC.md) and [Phase 5 report](reports/phase_05_completion.md).

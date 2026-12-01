@@ -17,7 +17,7 @@ flowchart LR
 ## Lifecycle and boundaries
 Dataset engineering will validate source rights, annotations and independent groups, then version immutable raw inputs and traceable derived splits. Training consumes explicit configuration and training/validation splits; evaluation reads a frozen model and untouched test split. Experiment records should include data versions, seeds, code revision, metrics and environment. Never choose a final architecture before evidence from a fair benchmark.
 
-Phase 4 accepts validated still images and uses the frozen Phase 3 model to produce detections in original image coordinates. A backend-independent engine consumes those records and reports visible counts, spatial grids, relative density and concentration. See the [analytics contract](ANALYTICS_SPEC.md). Video, API and dashboard are future phases.
+Phase 4 accepts validated still images and uses the frozen Phase 3 model to produce detections in original image coordinates. A backend-independent engine consumes those records and reports visible counts, spatial grids, relative density and concentration. See the [analytics contract](ANALYTICS_SPEC.md). Phase 5 feeds sampled decoded video frames into the same engine and streams a [timestamped time series](VIDEO_INTELLIGENCE_SPEC.md). API and dashboard are future phases.
 
 ```mermaid
 flowchart LR

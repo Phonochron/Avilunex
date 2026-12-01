@@ -1,0 +1,730 @@
+{
+  "provenance": "Controlled MP4 from ChickenDet v1 validation stills; not genuine temporal footage",
+  "manifest_sha256": "049bb5c70414ad36cd8e3affcb24b7371e23c48f0f8b5342cf3a400cf52e31c9",
+  "checkpoint_sha256": "73ede7bc2c4aca8aa333985737db81072524564637a038d6677826546cfc4359",
+  "validation_image_ids": [
+    5499,
+    5558,
+    5708,
+    5998,
+    6119,
+    6225,
+    6325,
+    6360
+  ],
+  "fixture_sha256": "f3ed0a52e7d6a4bef0916a8d919461b3608b902733ee7fffe329733c03df7010",
+  "runtime": {
+    "torch": "2.9.1+cu128",
+    "opencv": "5.1.0",
+    "cpu_threads": 4,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "warmup_frames_per_device": 3,
+  "genuine_poultry_footage_verified": false,
+  "benchmarks": {
+    "cpu_2fps_analytics": {
+      "schema_version": "1.0",
+      "analysis_id": "98b00022b6474feda839fb9e739f6327",
+      "status": "OK",
+      "stop_reason": "end_of_stream",
+      "source": {
+        "width": 640,
+        "height": 480,
+        "source_fps": 12.0,
+        "timing_fps": 12.0,
+        "reported_frames": 48,
+        "decoded_frames": 48,
+        "estimated_timestamps": 0,
+        "codec": "FMP4",
+        "backend": "FFMPEG",
+        "decoder_status": "EOF",
+        "reported_duration_seconds": 4.0
+      },
+      "model": {
+        "model_id": "chickendet-yolo11n-640-calibrated",
+        "checkpoint_sha256": "73ede7bc2c4aca8aa333985737db81072524564637a038d6677826546cfc4359",
+        "dataset_manifest_sha256": "049bb5c70414ad36cd8e3affcb24b7371e23c48f0f8b5342cf3a400cf52e31c9",
+        "inference": {
+          "imgsz": 640,
+          "conf": 0.45,
+          "iou": 0.5,
+          "max_det": 150,
+          "rect": false,
+          "half": false,
+          "batch": 1
+        },
+        "class_names": {
+          "0": "Chicken"
+        },
+        "device": "cpu"
+      },
+      "analytics": {
+        "rows": 4,
+        "columns": 4,
+        "density_size": 256,
+        "sigma_fraction": 0.04,
+        "opacity": 0.45,
+        "minimum_count": 10,
+        "confidence_labels": false
+      },
+      "sampling": {
+        "analysis_fps": 2,
+        "rolling_window": 5,
+        "overlay": "grid",
+        "include_detections": false,
+        "max_frames": null,
+        "max_seconds": null,
+        "effective_fps": 2.0
+      },
+      "decoded_frames": 48,
+      "analyzed_frames": 8,
+      "analyzed_video_duration_seconds": 4.0,
+      "counting": {
+        "samples": 8,
+        "mean": 23.625,
+        "maximum": 32,
+        "peak_timestamp_seconds": 0.0,
+        "minimum": 10,
+        "median": 26.0,
+        "population_stddev": 7.631145064798598,
+        "truncation_frames": 0,
+        "failed_frames": 0
+      },
+      "distribution_change": {
+        "samples": 7,
+        "mean": 0.4338357971283444,
+        "maximum": 0.5727272727272726,
+        "peak_timestamp_seconds": 3.0
+      },
+      "concentration": {
+        "samples": 8,
+        "mean": 0.05281588843030431,
+        "maximum": 0.12533333333333338,
+        "peak_timestamp_seconds": 3.0
+      },
+      "performance": {
+        "inference": 0.7211607999925036,
+        "analytics": 0.03007490001618862,
+        "rendering": 0.0,
+        "encoding": 0,
+        "output_writing": 0.002275200007716194,
+        "export_finalize_and_verify": 0,
+        "decoding": 0.042861999972956255,
+        "total_seconds": 0.8103947000054177,
+        "analyzed_frames_per_second": 9.87173287281681,
+        "decoded_frames_per_second": 59.23039723690087,
+        "real_time_factor": 0.20259867500135442
+      },
+      "export": null,
+      "warnings": [],
+      "artifacts": {
+        "frame_analytics": "frame_analytics.jsonl",
+        "timeseries": "timeseries.csv"
+      },
+      "limitations": [
+        "Counts represent visible detections. Detection errors propagate into spatial metrics.",
+        "Density is relative to each image; it has no physical area units.",
+        "Camera perspective, field of view, grid size and count affect concentration.",
+        "Concentration is descriptive and does not assess animal welfare.",
+        "Counts are per sampled frame; repeated detections are not unique animals.",
+        "Sparse sampling and rolling means can hide brief changes.",
+        "TVD assumes a stable view and does not track individuals.",
+        "OpenCV timestamps and frame counts are backend estimates, especially for VFR."
+      ]
+    },
+    "cpu_2fps_export": {
+      "schema_version": "1.0",
+      "analysis_id": "a960b6f820a6433f9da1288e6310d865",
+      "status": "OK",
+      "stop_reason": "end_of_stream",
+      "source": {
+        "width": 640,
+        "height": 480,
+        "source_fps": 12.0,
+        "timing_fps": 12.0,
+        "reported_frames": 48,
+        "decoded_frames": 48,
+        "estimated_timestamps": 0,
+        "codec": "FMP4",
+        "backend": "FFMPEG",
+        "decoder_status": "EOF",
+        "reported_duration_seconds": 4.0
+      },
+      "model": {
+        "model_id": "chickendet-yolo11n-640-calibrated",
+        "checkpoint_sha256": "73ede7bc2c4aca8aa333985737db81072524564637a038d6677826546cfc4359",
+        "dataset_manifest_sha256": "049bb5c70414ad36cd8e3affcb24b7371e23c48f0f8b5342cf3a400cf52e31c9",
+        "inference": {
+          "imgsz": 640,
+          "conf": 0.45,
+          "iou": 0.5,
+          "max_det": 150,
+          "rect": false,
+          "half": false,
+          "batch": 1
+        },
+        "class_names": {
+          "0": "Chicken"
+        },
+        "device": "cpu"
+      },
+      "analytics": {
+        "rows": 4,
+        "columns": 4,
+        "density_size": 256,
+        "sigma_fraction": 0.04,
+        "opacity": 0.45,
+        "minimum_count": 10,
+        "confidence_labels": false
+      },
+      "sampling": {
+        "analysis_fps": 2,
+        "rolling_window": 5,
+        "overlay": "grid",
+        "include_detections": false,
+        "max_frames": null,
+        "max_seconds": null,
+        "effective_fps": 2.0
+      },
+      "decoded_frames": 48,
+      "analyzed_frames": 8,
+      "analyzed_video_duration_seconds": 4.0,
+      "counting": {
+        "samples": 8,
+        "mean": 23.625,
+        "maximum": 32,
+        "peak_timestamp_seconds": 0.0,
+        "minimum": 10,
+        "median": 26.0,
+        "population_stddev": 7.631145064798598,
+        "truncation_frames": 0,
+        "failed_frames": 0
+      },
+      "distribution_change": {
+        "samples": 7,
+        "mean": 0.4338357971283444,
+        "maximum": 0.5727272727272726,
+        "peak_timestamp_seconds": 3.0
+      },
+      "concentration": {
+        "samples": 8,
+        "mean": 0.05281588843030431,
+        "maximum": 0.12533333333333338,
+        "peak_timestamp_seconds": 3.0
+      },
+      "performance": {
+        "inference": 0.7060712999664247,
+        "analytics": 0.020503200037637725,
+        "rendering": 0.0976375000027474,
+        "encoding": 0.06094459997257218,
+        "output_writing": 0.0022109000419732183,
+        "export_finalize_and_verify": 0.03226899998844601,
+        "decoding": 0.036094200069783255,
+        "total_seconds": 0.9702109000063501,
+        "analyzed_frames_per_second": 8.245629893405278,
+        "decoded_frames_per_second": 49.47377936043167,
+        "real_time_factor": 0.24255272500158753
+      },
+      "export": {
+        "width": 640,
+        "height": 480,
+        "source_fps": 2.0,
+        "timing_fps": 2.0,
+        "reported_frames": 8,
+        "decoded_frames": 8,
+        "estimated_timestamps": 0,
+        "codec": "FMP4",
+        "backend": "FFMPEG",
+        "decoder_status": "EOF",
+        "reported_duration_seconds": 4.0,
+        "written_frames": 8,
+        "requested_fps": 2,
+        "duration_seconds": 4.0,
+        "audio": "omitted",
+        "timeline": "Uniform sampled playback; original timestamps in rows"
+      },
+      "warnings": [],
+      "artifacts": {
+        "frame_analytics": "frame_analytics.jsonl",
+        "timeseries": "timeseries.csv",
+        "annotated_video": "annotated.mp4"
+      },
+      "limitations": [
+        "Counts represent visible detections. Detection errors propagate into spatial metrics.",
+        "Density is relative to each image; it has no physical area units.",
+        "Camera perspective, field of view, grid size and count affect concentration.",
+        "Concentration is descriptive and does not assess animal welfare.",
+        "Counts are per sampled frame; repeated detections are not unique animals.",
+        "Sparse sampling and rolling means can hide brief changes.",
+        "TVD assumes a stable view and does not track individuals.",
+        "OpenCV timestamps and frame counts are backend estimates, especially for VFR."
+      ],
+      "still_image_parity": 8
+    },
+    "cpu_5fps_analytics": {
+      "schema_version": "1.0",
+      "analysis_id": "b1b126271c0640ac989118f386c1bd66",
+      "status": "OK",
+      "stop_reason": "end_of_stream",
+      "source": {
+        "width": 640,
+        "height": 480,
+        "source_fps": 12.0,
+        "timing_fps": 12.0,
+        "reported_frames": 48,
+        "decoded_frames": 48,
+        "estimated_timestamps": 0,
+        "codec": "FMP4",
+        "backend": "FFMPEG",
+        "decoder_status": "EOF",
+        "reported_duration_seconds": 4.0
+      },
+      "model": {
+        "model_id": "chickendet-yolo11n-640-calibrated",
+        "checkpoint_sha256": "73ede7bc2c4aca8aa333985737db81072524564637a038d6677826546cfc4359",
+        "dataset_manifest_sha256": "049bb5c70414ad36cd8e3affcb24b7371e23c48f0f8b5342cf3a400cf52e31c9",
+        "inference": {
+          "imgsz": 640,
+          "conf": 0.45,
+          "iou": 0.5,
+          "max_det": 150,
+          "rect": false,
+          "half": false,
+          "batch": 1
+        },
+        "class_names": {
+          "0": "Chicken"
+        },
+        "device": "cpu"
+      },
+      "analytics": {
+        "rows": 4,
+        "columns": 4,
+        "density_size": 256,
+        "sigma_fraction": 0.04,
+        "opacity": 0.45,
+        "minimum_count": 10,
+        "confidence_labels": false
+      },
+      "sampling": {
+        "analysis_fps": 5,
+        "rolling_window": 5,
+        "overlay": "grid",
+        "include_detections": false,
+        "max_frames": null,
+        "max_seconds": null,
+        "effective_fps": 5.0
+      },
+      "decoded_frames": 48,
+      "analyzed_frames": 20,
+      "analyzed_video_duration_seconds": 4.0,
+      "counting": {
+        "samples": 20,
+        "mean": 24.0,
+        "maximum": 32,
+        "peak_timestamp_seconds": 0.0,
+        "minimum": 10,
+        "median": 26.0,
+        "population_stddev": 7.962411694957753,
+        "truncation_frames": 0,
+        "failed_frames": 0
+      },
+      "distribution_change": {
+        "samples": 19,
+        "mean": 0.15983424104728478,
+        "maximum": 0.5727272727272726,
+        "peak_timestamp_seconds": 3.0
+      },
+      "concentration": {
+        "samples": 20,
+        "mean": 0.05172927069034596,
+        "maximum": 0.12533333333333338,
+        "peak_timestamp_seconds": 3.0
+      },
+      "performance": {
+        "inference": 1.7596852000569925,
+        "analytics": 0.058701799949631095,
+        "rendering": 0.0,
+        "encoding": 0,
+        "output_writing": 0.004383700026664883,
+        "export_finalize_and_verify": 0,
+        "decoding": 0.034246499999426305,
+        "total_seconds": 1.8700158999999985,
+        "analyzed_frames_per_second": 10.695096228860951,
+        "decoded_frames_per_second": 25.66823094926628,
+        "real_time_factor": 0.4675039749999996
+      },
+      "export": null,
+      "warnings": [],
+      "artifacts": {
+        "frame_analytics": "frame_analytics.jsonl",
+        "timeseries": "timeseries.csv"
+      },
+      "limitations": [
+        "Counts represent visible detections. Detection errors propagate into spatial metrics.",
+        "Density is relative to each image; it has no physical area units.",
+        "Camera perspective, field of view, grid size and count affect concentration.",
+        "Concentration is descriptive and does not assess animal welfare.",
+        "Counts are per sampled frame; repeated detections are not unique animals.",
+        "Sparse sampling and rolling means can hide brief changes.",
+        "TVD assumes a stable view and does not track individuals.",
+        "OpenCV timestamps and frame counts are backend estimates, especially for VFR."
+      ]
+    },
+    "cuda_2fps_analytics": {
+      "schema_version": "1.0",
+      "analysis_id": "496e07170d534810bd028a8208f89af4",
+      "status": "OK",
+      "stop_reason": "end_of_stream",
+      "source": {
+        "width": 640,
+        "height": 480,
+        "source_fps": 12.0,
+        "timing_fps": 12.0,
+        "reported_frames": 48,
+        "decoded_frames": 48,
+        "estimated_timestamps": 0,
+        "codec": "FMP4",
+        "backend": "FFMPEG",
+        "decoder_status": "EOF",
+        "reported_duration_seconds": 4.0
+      },
+      "model": {
+        "model_id": "chickendet-yolo11n-640-calibrated",
+        "checkpoint_sha256": "73ede7bc2c4aca8aa333985737db81072524564637a038d6677826546cfc4359",
+        "dataset_manifest_sha256": "049bb5c70414ad36cd8e3affcb24b7371e23c48f0f8b5342cf3a400cf52e31c9",
+        "inference": {
+          "imgsz": 640,
+          "conf": 0.45,
+          "iou": 0.5,
+          "max_det": 150,
+          "rect": false,
+          "half": false,
+          "batch": 1
+        },
+        "class_names": {
+          "0": "Chicken"
+        },
+        "device": "cuda:0"
+      },
+      "analytics": {
+        "rows": 4,
+        "columns": 4,
+        "density_size": 256,
+        "sigma_fraction": 0.04,
+        "opacity": 0.45,
+        "minimum_count": 10,
+        "confidence_labels": false
+      },
+      "sampling": {
+        "analysis_fps": 2,
+        "rolling_window": 5,
+        "overlay": "grid",
+        "include_detections": false,
+        "max_frames": null,
+        "max_seconds": null,
+        "effective_fps": 2.0
+      },
+      "decoded_frames": 48,
+      "analyzed_frames": 8,
+      "analyzed_video_duration_seconds": 4.0,
+      "counting": {
+        "samples": 8,
+        "mean": 23.625,
+        "maximum": 32,
+        "peak_timestamp_seconds": 0.0,
+        "minimum": 10,
+        "median": 26.0,
+        "population_stddev": 7.631145064798598,
+        "truncation_frames": 0,
+        "failed_frames": 0
+      },
+      "distribution_change": {
+        "samples": 7,
+        "mean": 0.4338357971283444,
+        "maximum": 0.5727272727272726,
+        "peak_timestamp_seconds": 3.0
+      },
+      "concentration": {
+        "samples": 8,
+        "mean": 0.05281588843030431,
+        "maximum": 0.12533333333333338,
+        "peak_timestamp_seconds": 3.0
+      },
+      "performance": {
+        "inference": 0.27074009997886606,
+        "analytics": 0.019430500047747046,
+        "rendering": 0.0,
+        "encoding": 0,
+        "output_writing": 0.002706700033741072,
+        "export_finalize_and_verify": 0,
+        "decoding": 0.039208800124470145,
+        "total_seconds": 0.3435037999879569,
+        "analyzed_frames_per_second": 23.289407570689107,
+        "decoded_frames_per_second": 139.73644542413464,
+        "real_time_factor": 0.08587594999698922
+      },
+      "export": null,
+      "warnings": [],
+      "artifacts": {
+        "frame_analytics": "frame_analytics.jsonl",
+        "timeseries": "timeseries.csv"
+      },
+      "limitations": [
+        "Counts represent visible detections. Detection errors propagate into spatial metrics.",
+        "Density is relative to each image; it has no physical area units.",
+        "Camera perspective, field of view, grid size and count affect concentration.",
+        "Concentration is descriptive and does not assess animal welfare.",
+        "Counts are per sampled frame; repeated detections are not unique animals.",
+        "Sparse sampling and rolling means can hide brief changes.",
+        "TVD assumes a stable view and does not track individuals.",
+        "OpenCV timestamps and frame counts are backend estimates, especially for VFR."
+      ],
+      "gpu_peak_allocated_bytes": 69124608,
+      "gpu_peak_reserved_bytes": 92274688
+    },
+    "cuda_2fps_export": {
+      "schema_version": "1.0",
+      "analysis_id": "bda4f2746a784bd9bbfa98d03717f386",
+      "status": "OK",
+      "stop_reason": "end_of_stream",
+      "source": {
+        "width": 640,
+        "height": 480,
+        "source_fps": 12.0,
+        "timing_fps": 12.0,
+        "reported_frames": 48,
+        "decoded_frames": 48,
+        "estimated_timestamps": 0,
+        "codec": "FMP4",
+        "backend": "FFMPEG",
+        "decoder_status": "EOF",
+        "reported_duration_seconds": 4.0
+      },
+      "model": {
+        "model_id": "chickendet-yolo11n-640-calibrated",
+        "checkpoint_sha256": "73ede7bc2c4aca8aa333985737db81072524564637a038d6677826546cfc4359",
+        "dataset_manifest_sha256": "049bb5c70414ad36cd8e3affcb24b7371e23c48f0f8b5342cf3a400cf52e31c9",
+        "inference": {
+          "imgsz": 640,
+          "conf": 0.45,
+          "iou": 0.5,
+          "max_det": 150,
+          "rect": false,
+          "half": false,
+          "batch": 1
+        },
+        "class_names": {
+          "0": "Chicken"
+        },
+        "device": "cuda:0"
+      },
+      "analytics": {
+        "rows": 4,
+        "columns": 4,
+        "density_size": 256,
+        "sigma_fraction": 0.04,
+        "opacity": 0.45,
+        "minimum_count": 10,
+        "confidence_labels": false
+      },
+      "sampling": {
+        "analysis_fps": 2,
+        "rolling_window": 5,
+        "overlay": "grid",
+        "include_detections": false,
+        "max_frames": null,
+        "max_seconds": null,
+        "effective_fps": 2.0
+      },
+      "decoded_frames": 48,
+      "analyzed_frames": 8,
+      "analyzed_video_duration_seconds": 4.0,
+      "counting": {
+        "samples": 8,
+        "mean": 23.625,
+        "maximum": 32,
+        "peak_timestamp_seconds": 0.0,
+        "minimum": 10,
+        "median": 26.0,
+        "population_stddev": 7.631145064798598,
+        "truncation_frames": 0,
+        "failed_frames": 0
+      },
+      "distribution_change": {
+        "samples": 7,
+        "mean": 0.4338357971283444,
+        "maximum": 0.5727272727272726,
+        "peak_timestamp_seconds": 3.0
+      },
+      "concentration": {
+        "samples": 8,
+        "mean": 0.05281588843030431,
+        "maximum": 0.12533333333333338,
+        "peak_timestamp_seconds": 3.0
+      },
+      "performance": {
+        "inference": 0.25271309999516234,
+        "analytics": 0.016902699891943485,
+        "rendering": 0.06869100002222694,
+        "encoding": 0.05062320007709786,
+        "output_writing": 0.002112199959810823,
+        "export_finalize_and_verify": 0.03902739999466576,
+        "decoding": 0.03252839995548129,
+        "total_seconds": 0.4748849000025075,
+        "analyzed_frames_per_second": 16.84618736025879,
+        "decoded_frames_per_second": 101.07712416155273,
+        "real_time_factor": 0.11872122500062687
+      },
+      "export": {
+        "width": 640,
+        "height": 480,
+        "source_fps": 2.0,
+        "timing_fps": 2.0,
+        "reported_frames": 8,
+        "decoded_frames": 8,
+        "estimated_timestamps": 0,
+        "codec": "FMP4",
+        "backend": "FFMPEG",
+        "decoder_status": "EOF",
+        "reported_duration_seconds": 4.0,
+        "written_frames": 8,
+        "requested_fps": 2,
+        "duration_seconds": 4.0,
+        "audio": "omitted",
+        "timeline": "Uniform sampled playback; original timestamps in rows"
+      },
+      "warnings": [],
+      "artifacts": {
+        "frame_analytics": "frame_analytics.jsonl",
+        "timeseries": "timeseries.csv",
+        "annotated_video": "annotated.mp4"
+      },
+      "limitations": [
+        "Counts represent visible detections. Detection errors propagate into spatial metrics.",
+        "Density is relative to each image; it has no physical area units.",
+        "Camera perspective, field of view, grid size and count affect concentration.",
+        "Concentration is descriptive and does not assess animal welfare.",
+        "Counts are per sampled frame; repeated detections are not unique animals.",
+        "Sparse sampling and rolling means can hide brief changes.",
+        "TVD assumes a stable view and does not track individuals.",
+        "OpenCV timestamps and frame counts are backend estimates, especially for VFR."
+      ],
+      "gpu_peak_allocated_bytes": 69124608,
+      "gpu_peak_reserved_bytes": 92274688,
+      "still_image_parity": 8
+    },
+    "cuda_5fps_analytics": {
+      "schema_version": "1.0",
+      "analysis_id": "0c93d7f9ad37450f9973ed5057b55bc4",
+      "status": "OK",
+      "stop_reason": "end_of_stream",
+      "source": {
+        "width": 640,
+        "height": 480,
+        "source_fps": 12.0,
+        "timing_fps": 12.0,
+        "reported_frames": 48,
+        "decoded_frames": 48,
+        "estimated_timestamps": 0,
+        "codec": "FMP4",
+        "backend": "FFMPEG",
+        "decoder_status": "EOF",
+        "reported_duration_seconds": 4.0
+      },
+      "model": {
+        "model_id": "chickendet-yolo11n-640-calibrated",
+        "checkpoint_sha256": "73ede7bc2c4aca8aa333985737db81072524564637a038d6677826546cfc4359",
+        "dataset_manifest_sha256": "049bb5c70414ad36cd8e3affcb24b7371e23c48f0f8b5342cf3a400cf52e31c9",
+        "inference": {
+          "imgsz": 640,
+          "conf": 0.45,
+          "iou": 0.5,
+          "max_det": 150,
+          "rect": false,
+          "half": false,
+          "batch": 1
+        },
+        "class_names": {
+          "0": "Chicken"
+        },
+        "device": "cuda:0"
+      },
+      "analytics": {
+        "rows": 4,
+        "columns": 4,
+        "density_size": 256,
+        "sigma_fraction": 0.04,
+        "opacity": 0.45,
+        "minimum_count": 10,
+        "confidence_labels": false
+      },
+      "sampling": {
+        "analysis_fps": 5,
+        "rolling_window": 5,
+        "overlay": "grid",
+        "include_detections": false,
+        "max_frames": null,
+        "max_seconds": null,
+        "effective_fps": 5.0
+      },
+      "decoded_frames": 48,
+      "analyzed_frames": 20,
+      "analyzed_video_duration_seconds": 4.0,
+      "counting": {
+        "samples": 20,
+        "mean": 24.0,
+        "maximum": 32,
+        "peak_timestamp_seconds": 0.0,
+        "minimum": 10,
+        "median": 26.0,
+        "population_stddev": 7.962411694957753,
+        "truncation_frames": 0,
+        "failed_frames": 0
+      },
+      "distribution_change": {
+        "samples": 19,
+        "mean": 0.15983424104728478,
+        "maximum": 0.5727272727272726,
+        "peak_timestamp_seconds": 3.0
+      },
+      "concentration": {
+        "samples": 20,
+        "mean": 0.05172927069034596,
+        "maximum": 0.12533333333333338,
+        "peak_timestamp_seconds": 3.0
+      },
+      "performance": {
+        "inference": 0.7157217000203673,
+        "analytics": 0.05631979994359426,
+        "rendering": 0.0,
+        "encoding": 0,
+        "output_writing": 0.0044085001572966576,
+        "export_finalize_and_verify": 0,
+        "decoding": 0.04101440007798374,
+        "total_seconds": 0.829005599982338,
+        "analyzed_frames_per_second": 24.125289383360137,
+        "decoded_frames_per_second": 57.90069452006433,
+        "real_time_factor": 0.2072513999955845
+      },
+      "export": null,
+      "warnings": [],
+      "artifacts": {
+        "frame_analytics": "frame_analytics.jsonl",
+        "timeseries": "timeseries.csv"
+      },
+      "limitations": [
+        "Counts represent visible detections. Detection errors propagate into spatial metrics.",
+        "Density is relative to each image; it has no physical area units.",
+        "Camera perspective, field of view, grid size and count affect concentration.",
+        "Concentration is descriptive and does not assess animal welfare.",
+        "Counts are per sampled frame; repeated detections are not unique animals.",
+        "Sparse sampling and rolling means can hide brief changes.",
+        "TVD assumes a stable view and does not track individuals.",
+        "OpenCV timestamps and frame counts are backend estimates, especially for VFR."
+      ],
+      "gpu_peak_allocated_bytes": 69124608,
+      "gpu_peak_reserved_bytes": 92274688
+    }
+  }
+}

@@ -50,8 +50,22 @@ class Engine:
     ) -> tuple[dict, np.ndarray, dict[str, Image.Image]]:
         started = perf_counter()
         image = read_image(path)
-        height, width = image.shape[:2]
         decoded = perf_counter()
+        result, raw, visuals = self.analyze_frame(image, visualize)
+        result["durations_ms"]["decode"] = 1000 * (decoded - started)
+        result["durations_ms"]["total"] += result["durations_ms"]["decode"]
+        return result, raw, visuals
+
+    def analyze_frame(
+        self, image: np.ndarray, visualize: bool = False
+    ) -> tuple[dict, np.ndarray, dict[str, Image.Image]]:
+        """Analyze a decoded uint8 BGR frame."""
+        started = perf_counter()
+        if image.ndim != 3 or image.shape[2] != 3 or image.dtype != np.uint8:
+            raise ValueError("Expected a uint8 HWC BGR image")
+        height, width = image.shape[:2]
+        if not 0 < width * height <= 24_000_000:
+            raise ValueError("Image must contain 1 to 24 million pixels")
         detections, durations = self.detector.detect(image)
         detections = [item for item in detections if item.class_id == 0]
         metadata = self.detector.metadata
@@ -80,7 +94,7 @@ class Engine:
         }
         data["durations_ms"] = {
             **durations,
-            "decode": 1000 * (decoded - started),
+            "decode": 0.0,
             "counting": 1000 * (counted - stage),
             "spatial": 1000 * (spatial_done - counted),
             "density": 1000 * (density_done - spatial_done),

@@ -1,0 +1,6 @@
+{
+  "analysis_fps": 2.0,
+  "rolling_window": 5,
+  "overlay": "grid",
+  "include_detections": false
+}

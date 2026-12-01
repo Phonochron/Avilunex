@@ -35,7 +35,7 @@ All phases after Phase 0 require separate authorization. Deliverables and gates 
 ## 5. Video Intelligence
 - Objective: Analyze sampled frames with timestamps.
 - Dependencies: Phase 4.
-- Deliverables: Video pipeline.
+- Deliverables: Offline sampled video pipeline, CLI, verified MP4 export and structured time series. See [Phase 5 evidence](../reports/phase_05_completion.md).
 - Quality gate: Frame sampling, failures and performance checked.
 
 ## 6. Inference Optimization & API
