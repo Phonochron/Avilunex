@@ -14,6 +14,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
+        <div className="ambient" aria-hidden="true">
+          <span />
+        </div>
         <Theme>{children}</Theme>
       </body>
     </html>

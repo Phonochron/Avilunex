@@ -2,34 +2,43 @@
 
 :root {
   color-scheme: light;
-  --bg: #eff5f2;
-  --surface: #fbfdfc;
-  --raised: #e6efeb;
-  --ink: #182b25;
-  --muted: #48635a;
-  --line: #cadbd3;
+  --bg: #dfe8e0;
+  --surface: #eef3eb;
+  --raised: #d6e4d9;
+  --chrome: #e5ede3;
+  --inset: #dce7dd;
+  --ink: #192d24;
+  --muted: #405a4e;
+  --line: #b9cec0;
   --border: var(--line);
-  --accent: #10694f;
-  --accent-ink: #fff;
+  --accent: #155b43;
+  --accent-ink: #f2faef;
   --danger: #a52136;
   --blue: #315ca1;
   --warm: #8c520b;
+  --glow: #a7cdb5;
+  --shadow: #233e3020;
+  --motion: 180ms cubic-bezier(0.2, 0.65, 0.3, 1);
   --mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0b1516;
-  --surface: #111f21;
-  --raised: #1b2b2d;
-  --ink: #eef7f3;
-  --muted: #a9bdb5;
-  --line: #294142;
-  --accent: #8de5bd;
-  --accent-ink: #0c221a;
+  --bg: #101b19;
+  --surface: #192923;
+  --raised: #243b31;
+  --chrome: #14231e;
+  --inset: #11201b;
+  --ink: #e3eee5;
+  --muted: #b1c5b9;
+  --line: #395448;
+  --accent: #92dfb7;
+  --accent-ink: #102c21;
   --danger: #ffaab5;
   --blue: #9dc6ff;
   --warm: #f4bf79;
+  --glow: #345b46;
+  --shadow: #03090755;
 }
 
 * {
@@ -38,11 +47,41 @@
 body {
   margin: 0;
   background: var(--bg);
+  isolation: isolate;
   color: var(--ink);
   font:
     400 15px/1.6 "Inter Variable",
     system-ui,
     sans-serif;
+}
+.ambient {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ambient > span {
+  position: absolute;
+  inset: -18% -20%;
+  background: radial-gradient(ellipse at 67% 34%, var(--glow), transparent 55%);
+  animation: daylight 7s ease-in-out infinite alternate;
+}
+@keyframes daylight {
+  from {
+    transform: translate3d(13%, -8%, 0);
+  }
+  to {
+    transform: translate3d(-16%, 13%, 0);
+  }
+}
+
+.hero h1,
+.page-intro h1,
+.landing-section h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -0.045em;
 }
 button,
 select {
@@ -194,7 +233,6 @@ button:disabled {
 .hero h1 {
   margin: 1.15rem 0;
   font-size: clamp(3rem, 5.3vw, 5.25rem);
-  letter-spacing: -0.073em;
   line-height: 0.98;
 }
 .hero h1 em {
@@ -349,7 +387,8 @@ button:disabled {
   top: 0;
   display: flex;
   flex-direction: column;
-  gap: 1.05rem;
+  gap: 1rem;
+  overflow-y: auto;
   background: var(--surface);
   border-right: 1px solid var(--line);
   padding: 1rem;
@@ -364,24 +403,46 @@ button:disabled {
   width: 2rem;
   height: 2rem;
 }
+.sidebar-scene {
+  flex: 1 0 145px;
+  margin: auto -1rem -1rem;
+  background:
+    linear-gradient(180deg, var(--chrome), transparent 66%),
+    url("/assets/henhouse.png") 59% 65% / cover;
+}
 .nav-caption {
   color: var(--muted);
   font: 600 0.7rem var(--mono);
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  padding: 0.85rem 0.6rem 0;
+  position: relative;
+  padding: 0 0 0.55rem;
 }
 .sidebar nav {
   display: grid;
-  gap: 0.3rem;
+  gap: 1.5rem;
+  padding-top: 0.85rem;
+}
+.nav-group {
+  display: grid;
+  position: relative;
+}
+.nav-group::before {
+  content: "";
+  position: absolute;
+  top: 2.65rem;
+  bottom: 1.35rem;
+  left: 0.75rem;
+  width: 1px;
+  background: var(--line);
 }
 .sidebar nav a {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.61rem 0.7rem;
-  border: 1px solid transparent;
-  border-radius: 0.5rem;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.15rem 0.25rem 0;
   color: var(--muted);
   font-size: 0.88rem;
   line-height: 1.35;
@@ -389,19 +450,40 @@ button:disabled {
 .sidebar nav a svg {
   flex: none;
 }
+.nav-icon {
+  flex: 0 0 1.5rem;
+  height: 1.6rem;
+  display: grid;
+  place-items: center;
+  background: var(--chrome);
+}
+.nav-label {
+  transition: transform var(--motion);
+}
 .sidebar nav a:hover,
 .sidebar nav a[aria-current="page"] {
   color: var(--ink);
-  background: var(--raised);
-  border-color: var(--line);
 }
-.sidebar nav a[aria-current="page"] svg {
+.sidebar nav a:hover .nav-label {
+  transform: translateX(3px);
+}
+.sidebar nav a[aria-current="page"] {
   color: var(--accent);
+  font-weight: 690;
 }
-.sidebar-foot {
-  margin-top: auto;
-  color: var(--muted);
-  font-size: 0.73rem;
+.sidebar nav a[aria-current="page"] .nav-icon {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: 50%;
+}
+.sidebar nav a[aria-current="page"]::after {
+  content: "";
+  align-self: stretch;
+  flex: 1 0 0.35rem;
+  margin-block: auto;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.55;
 }
 .collapsed .sidebar-head {
   flex-direction: column;
@@ -411,8 +493,10 @@ button:disabled {
 }
 .collapsed .brand-name,
 .collapsed .nav-caption,
-.collapsed .sidebar nav a span,
-.collapsed .sidebar-foot {
+.collapsed .nav-label,
+.collapsed .nav-group::before,
+.collapsed .sidebar nav a::after,
+.collapsed .sidebar-scene {
   display: none;
 }
 .workspace-body {
@@ -856,8 +940,10 @@ summary {
   }
   .collapsed .brand-name,
   .collapsed .nav-caption,
-  .collapsed .sidebar nav a span,
-  .collapsed .sidebar-foot {
+  .collapsed .nav-label,
+  .collapsed .nav-group::before,
+  .collapsed .sidebar nav a[aria-current="page"]::after,
+  .collapsed .sidebar-scene {
     display: initial;
   }
   .hero {
@@ -916,7 +1002,86 @@ summary {
   }
 }
 
+/* Shared interaction and surface styles for both themes. */
+.sidebar,
+.topbar,
+.landing-nav {
+  background: var(--chrome);
+}
+.dropzone,
+.canvas,
+.source-video,
+.playback {
+  background: var(--inset);
+}
+.panel,
+.entry-link,
+.evidence-band,
+.hero-media {
+  box-shadow: 0 6px 22px var(--shadow);
+}
+.panel,
+.entry-link,
+.metric,
+.hero-media {
+  border-radius: 1rem;
+}
+.notice.warning,
+.notice.error {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--surface), var(--warm) 7%);
+}
+.notice.error {
+  background: color-mix(in srgb, var(--surface), var(--danger) 8%);
+}
+.recharts-default-tooltip {
+  color: var(--ink);
+  border-radius: 0.65rem;
+  box-shadow: 0 6px 22px var(--shadow);
+}
+.recharts-tooltip-item-list .recharts-tooltip-item {
+  color: var(--ink) !important;
+}
+body,
+.sidebar,
+.topbar,
+.landing-nav,
+.panel,
+.metric,
+.notice,
+.canvas,
+.dropzone,
+.entry-link,
+.sidebar nav a,
+.capabilities a,
+button,
+.button,
+select {
+  transition:
+    background-color var(--motion),
+    border-color var(--motion),
+    color var(--motion),
+    box-shadow var(--motion),
+    transform var(--motion);
+}
+button:disabled {
+  opacity: 1;
+  background: var(--raised);
+  color: var(--muted);
+  border-color: var(--line);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .entry-link:hover,
+  .primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px var(--shadow);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .ambient > span {
+    animation: none;
+  }
   *,
   *::before,
   *::after {

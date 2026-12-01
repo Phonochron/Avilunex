@@ -26,6 +26,10 @@ const paths = [
   ["/lab", "Model Performance Lab", ChartNoAxesCombined],
   ["/system", "System Status", Activity],
 ] as const;
+const navigation = [
+  { label: "Flock monitoring", links: paths.slice(0, 4) },
+  { label: "Lab & system", links: paths.slice(4) },
+];
 const Connection = createContext<ReturnType<typeof useBackend> | null>(null);
 export function useConnection() {
   const connection = useContext(Connection);
@@ -72,33 +76,42 @@ export function Shell({ children }: { children: ReactNode }) {
           <div className="sidebar-head">
             <Brand />
             <button
-              aria-label="Collapse navigation"
+              aria-label={
+                collapsed ? "Expand navigation" : "Collapse navigation"
+              }
+              aria-expanded={!collapsed}
+              aria-controls="workspace-links"
               className="icon-button sidebar-toggle"
               onClick={() => setCollapsed((value) => !value)}
             >
               <PanelLeftClose size={18} />
             </button>
           </div>
-          <p className="nav-caption">Workspace</p>
-          <nav aria-label="Workspace">
-            {paths.map(([path, label, Icon]) => (
-              <Link
-                key={path}
-                href={`/workspace${path}`}
-                title={label}
-                onClick={() => setMobile(false)}
-                aria-current={
-                  current === `/workspace${path}` ? "page" : undefined
-                }
-              >
-                <Icon size={18} />
-                <span>{label}</span>
-              </Link>
+          <nav id="workspace-links" aria-label="Workspace">
+            {navigation.map(({ label: section, links }) => (
+              <div className="nav-group" key={section}>
+                <p className="nav-caption">{section}</p>
+                {links.map(([path, label, Icon]) => (
+                  <Link
+                    key={path}
+                    href={`/workspace${path}`}
+                    title={label}
+                    aria-label={label}
+                    onClick={() => setMobile(false)}
+                    aria-current={
+                      current === `/workspace${path}` ? "page" : undefined
+                    }
+                  >
+                    <span className="nav-icon">
+                      <Icon size={17} aria-hidden="true" />
+                    </span>
+                    <span className="nav-label">{label}</span>
+                  </Link>
+                ))}
+              </div>
             ))}
           </nav>
-          <div className="sidebar-foot">
-            <span>Avilunex · Local workspace</span>
-          </div>
+          <div className="sidebar-scene" aria-hidden="true" />
         </aside>
         <div className="workspace-body">
           <header className="topbar">

@@ -37,8 +37,19 @@ Source and rights details are recorded in the [ChickenDet dataset card](../docs/
 
 Playwright checked viewport widths of 1440, 1280, 768, and 390 px. Manual screenshot inspection covered the landing page, overview in both themes, real image and video results, spatial views, model evidence, and system status. Screenshots remain under the ignored `frontend/test-results/visual/` directory. The Playwright suite checked mobile navigation with the keyboard and theme persistence after reload.
 
+## Follow-up verification
+
+The Phase 7 baseline was pushed to `main` as `bab2a1b`. The interface refinements below were verified in the local workspace.
+
+- The light theme uses a sage palette, and the dark theme uses deeper greens with related accents. The sidebar groups flock monitoring separately from lab and system links. A vertical line connects the navigation icons, the active page has a clear marker, and the henhouse illustration blends into the lower sidebar. Georgia is used for display headings and Inter for interface text.
+- The background light moves between two positions over seven seconds per direction. It eases into each turn and stops when the system requests reduced motion. Edge verification covered both themes, desktop sidebar collapse, keyboard navigation on mobile, and a visible change in background pixels between animation endpoints. The production build passed.
+- A local dashboard build initially contacted the API on the test port `8079` and showed it as offline. After rebuilding and restarting the dashboard, the served frontend used port `8000`, where the readiness endpoint returned `ready`.
+- A source video with the `.mp4` extension had an `IMKH` header and failed upload validation before a job was created. FFmpeg copied its video stream into a separate MP4 container without re-encoding or trimming it. The resulting file was accepted by FastAPI and reached `SUCCEEDED` with 88 sampled frames at 2 FPS and stop reason `end_of_stream`. This was a separate check from the 61-sample browser run above.
+
 ## Limits and next phase
 
 Real inference and playback were verified on local Windows with Edge and ONNX CPU. Other browsers and browser-to-CUDA integration remain unverified in this phase. Browser-compatible playback depends on a local FFmpeg build with VP9 encoding. Analysis artifacts expire under the local service policy. Density and concentration are relative image-space measurements. Field video counting accuracy, physical stocking density, and welfare classification remain unevaluated.
+
+Direct video uploads require a readable MP4 container and are limited by default to 100 MB and 120 seconds per file. The `.mov`, `.avi`, `.mkv`, `.webm`, and `IMKH` input formats remain outside direct upload support. The selected model detects one class, `Chicken`. Footage from new cameras can be processed within the same limits, with accuracy dependent on the footage. Broader upload support and additional detection classes were discussed as future work.
 
 Phase 8 can use the dashboard and test suite as an integration baseline after separate authorization. Production authentication, infrastructure, and public deployment remain future work.
