@@ -39,3 +39,5 @@ uv --no-cache run --locked --no-sync python scripts/analyze_video.py --video PAT
 ```
 
 See the [video specification](docs/VIDEO_INTELLIGENCE_SPEC.md) and [Phase 5 report](reports/phase_05_completion.md).
+
+Phase 5 passed real-video integration on three checksum-verified NESTLER recordings with CPU and CUDA. See the [verification results and provenance](reports/video/real_video_verification.md). Field counting accuracy remains unevaluated.

@@ -1,8 +1,8 @@
 # Phase 5 completion
 
-**Quality gate: PASS WITH DEFERRED REAL-VIDEO VERIFICATION.** The software checks passed and three local hen-house clips exercised inference and export on CPU and CUDA. The supplied archive did not match the published release. All local recordings returned fewer frames than reported, so end-to-end verification of complete, authenticated footage remains open.
+**Quality gate: PASS.** The official NESTLER archive was verified against the published checksum. Three representative videos were completely decoded on CPU and CUDA through verified MP4 remuxes, preserving all decoded pixels and timestamps. All six jobs ended `OK` and their exports reopened in full. See the [final verification report](video/real_video_verification.md) and [dataset provenance](../docs/NESTLER_VIDEO_PROVENANCE.md). Field counting accuracy remains **NOT EVALUATED**.
 
-## Local farm footage follow-up
+## Earlier local farm footage follow-up
 
 Reference citation: NESTLER Horizon Project (Distributor). (2025, March 21). *NESTLER Poultry Video Dataset* (v1). Zenodo. [DOI 10.5281/zenodo.15063494](https://zenodo.org/records/15063494). The publisher describes fixed RGB cameras above poultry in a hen house (EU grant 101060762). The supplied dataset description specifies [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It calls for attribution, a license link and disclosure of changes when sharing adapted footage. The license and release citation cannot independently authenticate the local copy.
 
@@ -66,4 +66,4 @@ PyTorch CUDA peak allocated and reserved memory were 69,124,608 and 92,274,688 b
 - Project Python imported Avilunex 0.6.0 and verified the selected checkpoint. `uv --no-cache lock --check --offline` checked 158 packages.
 - Project Python `-m pytest -q`: 65 passed. `-m ruff check .`, `-m ruff format --check .` (82 files), and `git diff --check` passed.
 - [Notebook](../notebooks/07_video_intelligence.ipynb) execution completed. The sample summary, JSONL, CSV, annotated MP4 and keyframe overlays are local under `artifacts/video/sample_analysis/`.
-- Phase 6 can consume the versioned outputs described in the [video specification](../docs/VIDEO_INTELLIGENCE_SPEC.md). Field validation still needs genuine footage with documented permissions and independent annotations. Visible counts describe each sampled frame; SCI and TVD do not establish welfare, unique animal counts or trajectories.
+- Phase 6 can consume the versioned outputs described in the [video specification](../docs/VIDEO_INTELLIGENCE_SPEC.md). Quantitative field counting evaluation still needs independent annotations. Visible counts describe each sampled frame; SCI and TVD do not establish welfare, unique animal counts or trajectories.
