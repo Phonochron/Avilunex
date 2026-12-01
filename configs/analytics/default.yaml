@@ -1,0 +1,9 @@
+{
+  "rows": 4,
+  "columns": 4,
+  "density_size": 256,
+  "sigma_fraction": 0.04,
+  "opacity": 0.45,
+  "minimum_count": 10,
+  "confidence_labels": false
+}

@@ -1,6 +1,6 @@
 # Avilunex
 
-Computer Vision for Intelligent Poultry Monitoring. Version 0.4.0 includes ChickenDet preparation, baseline training, and benchmarked chicken detection and visible counting. The analytics and application are planned.
+Computer Vision for Intelligent Poultry Monitoring. The project includes ChickenDet preparation, benchmarked chicken detection, and still image analytics for visible counts, spatial grids, relative density, and concentration.
 
 Planned capabilities: chicken detection, visible flock counting, spatial density mapping, crowding indicators, video intelligence, and a model performance lab. Visible counts are not total population estimates; density and crowding are not validated welfare measurements.
 
@@ -22,3 +22,12 @@ The Python package lives under `src/avilunex`; configuration, data, apps, artifa
 The YOLO11n baseline workflow, CUDA setup and reproduction commands are described in the [baseline model card](docs/BASELINE_MODEL_CARD.md). See the [Phase 2 report](reports/phase_02_completion.md) for measured progress.
 
 Phase 3 selected YOLO11n at 640 pixels with confidence 0.45 and NMS IoU 0.50. Use [the selected model configuration](configs/experiments/selected_model.yaml) for downstream inference. See the [selected model card](docs/SELECTED_MODEL_CARD.md) and [Phase 3 report](reports/phase_03_completion.md) for the validation and held-out evidence.
+
+For still images, install the locked training group and run the analysis CLI:
+
+```powershell
+uv sync --locked --no-cache --group training
+uv --no-cache run --locked --no-sync python scripts/analyze_image.py --image PATH --output-dir artifacts/analytics/my_analysis --device cpu --visualize
+```
+
+See the [analytics specification](docs/ANALYTICS_SPEC.md), [Phase 4 report](reports/phase_04_completion.md), and [example notebook](notebooks/06_poultry_intelligence.ipynb).

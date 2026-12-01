@@ -17,6 +17,8 @@ artifacts/models/*
 !artifacts/models/.gitkeep
 artifacts/experiments/*
 !artifacts/experiments/.gitkeep
+artifacts/analytics/*
+!artifacts/analytics/.gitkeep
 .ipynb_checkpoints/
 
 # Local credentials, archives, datasets and model artifacts

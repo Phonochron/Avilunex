@@ -1,0 +1,501 @@
+{
+  "split": "val",
+  "checkpoint_sha256": "73ede7bc2c4aca8aa333985737db81072524564637a038d6677826546cfc4359",
+  "manifest_sha256": "049bb5c70414ad36cd8e3affcb24b7371e23c48f0f8b5342cf3a400cf52e31c9",
+  "sampling": {
+    "seed": 42,
+    "per_group": 8,
+    "annotation_cutoffs": [
+      12.0,
+      27.0
+    ]
+  },
+  "timing": {
+    "warmup_images": 3,
+    "visualizations": true,
+    "cpu_threads": 4,
+    "includes_file_decode": true,
+    "excludes_artifact_writes": true
+  },
+  "runtime": {
+    "torch": "2.9.1+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "devices": {
+    "cpu": {
+      "actual_device": "cpu",
+      "parity": {
+        "images": 24,
+        "mae": 0.0,
+        "rmse": 0.0,
+        "bias": 0.0,
+        "underestimated": 0,
+        "overestimated": 0,
+        "exact_accuracy": 1.0
+      },
+      "per_image": [
+        {
+          "image_id": 5499,
+          "ground_truth": 32,
+          "predicted": 32,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 5501,
+          "ground_truth": 28,
+          "predicted": 28,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 5502,
+          "ground_truth": 33,
+          "predicted": 33,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 5558,
+          "ground_truth": 26,
+          "predicted": 26,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 5569,
+          "ground_truth": 29,
+          "predicted": 29,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 5577,
+          "ground_truth": 23,
+          "predicted": 23,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 5708,
+          "ground_truth": 31,
+          "predicted": 31,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 5726,
+          "ground_truth": 33,
+          "predicted": 33,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 5877,
+          "ground_truth": 26,
+          "predicted": 26,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 5998,
+          "ground_truth": 26,
+          "predicted": 26,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6022,
+          "ground_truth": 29,
+          "predicted": 29,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6043,
+          "ground_truth": 21,
+          "predicted": 21,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6119,
+          "ground_truth": 29,
+          "predicted": 29,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6148,
+          "ground_truth": 26,
+          "predicted": 26,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6216,
+          "ground_truth": 23,
+          "predicted": 23,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6225,
+          "ground_truth": 22,
+          "predicted": 22,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6296,
+          "ground_truth": 7,
+          "predicted": 7,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6318,
+          "ground_truth": 7,
+          "predicted": 7,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6325,
+          "ground_truth": 10,
+          "predicted": 10,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6347,
+          "ground_truth": 12,
+          "predicted": 12,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6352,
+          "ground_truth": 12,
+          "predicted": 12,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6360,
+          "ground_truth": 12,
+          "predicted": 12,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6453,
+          "ground_truth": 9,
+          "predicted": 9,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6479,
+          "ground_truth": 10,
+          "predicted": 10,
+          "signed_error": 0,
+          "absolute_error": 0
+        }
+      ],
+      "annotation_count_metrics": {
+        "images": 24,
+        "mae": 0.75,
+        "rmse": 1.0408329997330663,
+        "bias": 0.25,
+        "underestimated": 6,
+        "overestimated": 8,
+        "exact_accuracy": 0.4166666666666667
+      },
+      "overlapping_image_ids": [
+        6453,
+        6318,
+        6296,
+        6479,
+        6360,
+        6352,
+        6347,
+        6325,
+        6216,
+        5577,
+        6148,
+        6225,
+        5998,
+        5558,
+        6043,
+        5877,
+        5502,
+        5501,
+        5569,
+        5708,
+        5726,
+        6022,
+        6119,
+        5499
+      ],
+      "p50_ms": {
+        "inference": 79.12470000155736,
+        "adaptation": 0.13534999743569642,
+        "decode": 18.167749993153848,
+        "counting": 0.00960000033956021,
+        "spatial": 0.04805000207852572,
+        "density": 1.6444999928353354,
+        "visualization": 49.180350004462525,
+        "total": 156.7817000031937
+      },
+      "p95_ms": {
+        "inference": 107.31395000766494,
+        "adaptation": 0.21212498540990055,
+        "decode": 28.775060021143872,
+        "counting": 0.01503000239608809,
+        "spatial": 0.0662200094666332,
+        "density": 2.461125010449904,
+        "visualization": 94.78549501072847,
+        "total": 223.5434350033756
+      }
+    },
+    "cuda": {
+      "actual_device": "cuda:0",
+      "parity": {
+        "images": 24,
+        "mae": 0.0,
+        "rmse": 0.0,
+        "bias": 0.0,
+        "underestimated": 0,
+        "overestimated": 0,
+        "exact_accuracy": 1.0
+      },
+      "per_image": [
+        {
+          "image_id": 5499,
+          "ground_truth": 32,
+          "predicted": 32,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 5501,
+          "ground_truth": 28,
+          "predicted": 28,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 5502,
+          "ground_truth": 33,
+          "predicted": 33,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 5558,
+          "ground_truth": 26,
+          "predicted": 26,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 5569,
+          "ground_truth": 29,
+          "predicted": 29,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 5577,
+          "ground_truth": 23,
+          "predicted": 23,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 5708,
+          "ground_truth": 31,
+          "predicted": 31,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 5726,
+          "ground_truth": 33,
+          "predicted": 33,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 5877,
+          "ground_truth": 26,
+          "predicted": 26,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 5998,
+          "ground_truth": 26,
+          "predicted": 26,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6022,
+          "ground_truth": 29,
+          "predicted": 29,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6043,
+          "ground_truth": 21,
+          "predicted": 21,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6119,
+          "ground_truth": 29,
+          "predicted": 29,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6148,
+          "ground_truth": 26,
+          "predicted": 26,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6216,
+          "ground_truth": 23,
+          "predicted": 23,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6225,
+          "ground_truth": 22,
+          "predicted": 22,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6296,
+          "ground_truth": 7,
+          "predicted": 7,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6318,
+          "ground_truth": 7,
+          "predicted": 7,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6325,
+          "ground_truth": 10,
+          "predicted": 10,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6347,
+          "ground_truth": 12,
+          "predicted": 12,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6352,
+          "ground_truth": 12,
+          "predicted": 12,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6360,
+          "ground_truth": 12,
+          "predicted": 12,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6453,
+          "ground_truth": 9,
+          "predicted": 9,
+          "signed_error": 0,
+          "absolute_error": 0
+        },
+        {
+          "image_id": 6479,
+          "ground_truth": 10,
+          "predicted": 10,
+          "signed_error": 0,
+          "absolute_error": 0
+        }
+      ],
+      "annotation_count_metrics": {
+        "images": 24,
+        "mae": 0.75,
+        "rmse": 1.0408329997330663,
+        "bias": 0.25,
+        "underestimated": 6,
+        "overestimated": 8,
+        "exact_accuracy": 0.4166666666666667
+      },
+      "overlapping_image_ids": [
+        6453,
+        6318,
+        6296,
+        6479,
+        6360,
+        6352,
+        6347,
+        6325,
+        6216,
+        5577,
+        6148,
+        6225,
+        5998,
+        5558,
+        6043,
+        5877,
+        5502,
+        5501,
+        5569,
+        5708,
+        5726,
+        6022,
+        6119,
+        5499
+      ],
+      "p50_ms": {
+        "inference": 36.07550001470372,
+        "adaptation": 0.192299994523637,
+        "decode": 16.032550018280745,
+        "counting": 0.007700000423938036,
+        "spatial": 0.039099992136470973,
+        "density": 1.4460999955190346,
+        "visualization": 43.41215000022203,
+        "total": 107.67225000017788
+      },
+      "p95_ms": {
+        "inference": 54.84471501840742,
+        "adaptation": 0.2814650011714547,
+        "decode": 26.13108499499503,
+        "counting": 0.011220002488698809,
+        "spatial": 0.055079995945561656,
+        "density": 1.690825012337882,
+        "visualization": 78.04725998430513,
+        "total": 134.25925999181345
+      }
+    }
+  }
+}

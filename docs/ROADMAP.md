@@ -28,8 +28,8 @@ All phases after Phase 0 require separate authorization. Deliverables and gates 
 
 ## 4. Poultry Intelligence Engine
 - Objective: Create visible-count and spatial summaries.
-- Dependencies: Phase 2.
-- Deliverables: Counting and density modules.
+- Dependencies: Phase 3 frozen model and operating point.
+- Deliverables: Still image detector, analytics modules, CLI, and validation notebook. See [Phase 4 evidence](../reports/phase_04_completion.md).
 - Quality gate: Correctness and limitations reviewed.
 
 ## 5. Video Intelligence
