@@ -14,5 +14,6 @@ def video(
     file: Annotated[UploadFile, File()],
     analysis_fps: Annotated[float, Form(ge=0.5, le=5)] = 2,
     export: Annotated[bool, Form()] = True,
+    browser_export: Annotated[bool, Form()] = False,
 ) -> dict:
-    return jobs.submit(file.file, analysis_fps, export)
+    return jobs.submit(file.file, analysis_fps, export, browser_export)

@@ -23,6 +23,12 @@ artifacts/video/*
 !artifacts/video/.gitkeep
 artifacts/api/*
 !artifacts/api/.gitkeep
+frontend/node_modules/
+frontend/.next/
+frontend/next-env.d.ts
+frontend/*.tsbuildinfo
+frontend/playwright-report/
+frontend/test-results/
 .ipynb_checkpoints/
 
 # Local credentials, archives, datasets and model artifacts

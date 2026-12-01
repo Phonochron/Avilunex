@@ -1,8 +1,8 @@
 # Avilunex
 
-Computer Vision for Intelligent Poultry Monitoring. The project includes ChickenDet preparation, benchmarked chicken detection, and still image analytics for visible counts, spatial grids, relative density, and concentration.
+Computer Vision for Intelligent Poultry Monitoring. Avilunex includes ChickenDet preparation, frozen YOLO11n inference, image and video analytics, and a local dashboard.
 
-Planned capabilities: chicken detection, visible flock counting, spatial density mapping, crowding indicators, video intelligence, and a model performance lab. Visible counts are not total population estimates; density and crowding are not validated welfare measurements.
+The dashboard brings together chicken detection, visible flock counting, spatial density, relative concentration, sampled video intelligence, and a model performance lab. Counts cover birds visible in the input. Density and crowding are image-space indicators without physical area calibration or welfare validation.
 
 ## Setup
 
@@ -51,3 +51,20 @@ uv --no-cache run --locked --no-sync python scripts/serve_api.py
 ```
 
 The default CPU backend is ONNX and the default CUDA backend is PyTorch. See the [inference runtime](docs/INFERENCE_RUNTIME_SPEC.md), [API specification](docs/API_SPEC.md), and [Phase 6 report](reports/phase_06_completion.md).
+
+## Local dashboard
+
+Keep the API running on port 8000. For playback of the sampled annotations in browsers, make FFmpeg with the `libvpx-vp9` encoder available on `PATH`, or set `AVILUNEX_FFMPEG` to its executable path before starting the API. The sampled MP4 remains available for download.
+
+In a second terminal, use Node.js 22 or newer and npm.
+
+```powershell
+cd frontend
+npm ci
+Copy-Item .env.example .env.local
+npm run dev
+```
+
+Open the dashboard at [http://127.0.0.1:3000](http://127.0.0.1:3000). Set `NEXT_PUBLIC_API_BASE_URL` in `.env.local` before building if your local FastAPI port differs. For a production-mode local check, run `npm run build` followed by `npm run start`.
+
+See the [frontend specification](docs/FRONTEND_SPEC.md), [design system](docs/DESIGN_SYSTEM.md), and [Phase 7 report](reports/phase_07_completion.md) for browser test setup and integration evidence.

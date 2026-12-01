@@ -1,0 +1,21 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import "@fontsource-variable/inter";
+import "./globals.css";
+import { Theme } from "@/providers/theme";
+
+export const metadata: Metadata = {
+  title: "Avilunex — Poultry Intelligence",
+  description: "Inspect visible flock patterns with image and video analysis.",
+  icons: { icon: "/brand/mark.png" },
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <Theme>{children}</Theme>
+      </body>
+    </html>
+  );
+}

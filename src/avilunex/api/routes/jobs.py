@@ -46,8 +46,9 @@ def artifact(job_id: str, name: str, jobs: JobService) -> FileResponse:
     state = jobs.get(job_id)
     finalized(state)
     # A failed export is not published even when the writer left a file behind.
-    if state["kind"] == "video" and name == "annotated.mp4":
+    if state["kind"] == "video" and name in {"annotated.mp4", "playback.webm"}:
         result_path = jobs.store.artifact(job_id, "video_summary.json")
-        if not json.loads(result_path.read_text(encoding="utf-8")).get("export"):
+        summary = json.loads(result_path.read_text(encoding="utf-8"))
+        if name not in summary.get("artifacts", {}).values():
             raise ApiError(404, "Artifact not found")
     return FileResponse(jobs.store.artifact(job_id, name))

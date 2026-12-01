@@ -20,6 +20,7 @@ def test_image_and_completed_artifacts(api_factory):
         )
         assert response.status_code == 200, response.text
         value = response.json()
+        assert value["exif_orientation"] == 1
         assert value["counting"]["visible_count"] == value["grid"]["total"] == 0
         assert client.get(value["artifact_urls"]["annotated.jpg"]).status_code == 200
         assert (

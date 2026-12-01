@@ -26,11 +26,13 @@ def analyze_image(
             media.verify()
         with Image.open(path) as media:
             media.load()
+            orientation = media.getexif().get(274, 1)
     except Image.DecompressionBombError as error:
         raise ApiError(413, "Decoded image exceeds the pixel limit") from error
     except (OSError, ValueError, SyntaxError, UnidentifiedImageError) as error:
         raise ApiError(422, "Image cannot be decoded") from error
     result, _, rendered = engine.analyze(path, visualize=visualize)
+    result["exif_orientation"] = orientation if isinstance(orientation, int) else 0
     output.mkdir()
     for name, image in rendered.items():
         image.save(output / name, quality=92)

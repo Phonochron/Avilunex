@@ -11,7 +11,7 @@ from uuid import uuid4
 from avilunex.analytics.engine import Engine
 from avilunex.api.errors import ApiError
 from avilunex.api.services.image_service import analyze_image
-from avilunex.api.services.video_service import validate_video, video_engine
+from avilunex.api.services.video_service import browser_playback, validate_video, video_engine
 from avilunex.api.settings import Settings
 from avilunex.api.storage.artifact_store import ArtifactStore
 from avilunex.api.storage.job_repository import JobRepository
@@ -25,7 +25,7 @@ class Jobs:
         self.store = ArtifactStore(settings.storage, settings.quota_bytes)
         self.repo = JobRepository(self.store.root / "jobs.db")
         self.repo.recover()
-        self.queue: Queue[tuple[str, Path, float, bool]] = Queue(settings.queue_capacity)
+        self.queue: Queue[tuple[str, Path, float, bool, bool]] = Queue(settings.queue_capacity)
         self.closed = Event()
         self.guard = Lock()
         self.cancelled: dict[str, Event] = {}
@@ -82,7 +82,9 @@ class Jobs:
             finally:
                 self.image_slot.release()
 
-    def submit(self, stream: BinaryIO, fps: float, export: bool) -> dict:
+    def submit(
+        self, stream: BinaryIO, fps: float, export: bool, browser_export: bool = False
+    ) -> dict:
         with self.guard:
             self._cleanup()
             if self.queue.full() or self.closed.is_set():
@@ -93,7 +95,7 @@ class Jobs:
                 validate_video(path, self.settings)
                 self.repo.create(job, "video", "QUEUED")
                 self.cancelled[job] = Event()
-                self.queue.put_nowait((job, path, fps, export))
+                self.queue.put_nowait((job, path, fps, export, browser_export))
             except Exception:
                 self.repo.transition(job, "QUEUED", "FAILED", "submission_failed")
                 self.cancelled.pop(job, None)
@@ -113,12 +115,12 @@ class Jobs:
     def _work(self) -> None:
         while not self.closed.is_set():
             try:
-                job, path, fps, export = self.queue.get(timeout=0.2)
+                job, path, fps, export, browser_export = self.queue.get(timeout=0.2)
             except Empty:
                 continue
             try:
                 if self.repo.transition(job, "QUEUED", "RUNNING"):
-                    self._run_video(job, path, fps, export)
+                    self._run_video(job, path, fps, export, browser_export)
             except Exception:
                 LOG.exception("Video job failed")
                 self.repo.transition(job, "RUNNING", "FAILED", "processing_error")
@@ -135,7 +137,9 @@ class Jobs:
         except OSError:
             LOG.warning("Could not remove job upload; retention will retry")
 
-    def _run_video(self, job: str, path: Path, fps: float, export: bool) -> None:
+    def _run_video(
+        self, job: str, path: Path, fps: float, export: bool, browser_export: bool
+    ) -> None:
         started = monotonic()
         event = self.cancelled[job]
         next_quota = started
@@ -182,6 +186,32 @@ class Jobs:
             if status != "SUCCEEDED"
             else []
         )
+        if browser_export and result["export"] and status in {"SUCCEEDED", "PARTIAL"}:
+            output = path.parent / "output"
+            if (
+                browser_playback(
+                    output,
+                    result["export"]["decoded_frames"],
+                    result["export"]["timing_fps"],
+                    min(90, self.settings.max_job_seconds - (monotonic() - started)),
+                )
+                and self.store.available() >= 0
+            ):
+                result["artifacts"]["browser_video"] = "playback.webm"
+                result["browser_playback"] = {
+                    "codec": "vp9",
+                    "derived_from": "annotated.mp4",
+                    "timing_fps": result["export"]["timing_fps"],
+                    "decoded_frames": result["export"]["decoded_frames"],
+                }
+            else:
+                (output / "playback.webm").unlink(missing_ok=True)
+                result["warnings"].append(
+                    "Browser companion unavailable; the original export is downloadable"
+                )
+            if event.is_set():
+                reason = result["stop_reason"] = "cancelled"
+                status = "CANCELLED"
         summary = path.parent / "output" / "video_summary.json"
         temporary = summary.with_suffix(".tmp")
         from avilunex.api.storage.artifact_store import write_json

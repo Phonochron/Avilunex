@@ -18,6 +18,7 @@ NAMES = {
     "frame_analytics.jsonl",
     "timeseries.csv",
     "annotated.mp4",
+    "playback.webm",
 }
 
 

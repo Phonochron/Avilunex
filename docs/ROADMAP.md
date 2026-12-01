@@ -48,8 +48,9 @@ All phases after Phase 0 require separate authorization. Deliverables and gates 
 ## 7. Dashboard Development
 - Objective: Present analysis and evaluation.
 - Dependencies: Phase 6.
-- Deliverables: Dashboard.
-- Quality gate: Usability and accessibility checks pass.
+- Deliverables: Local dashboard for image, video, spatial, benchmark, and service workflows.
+- Quality gate: Real browser integration and playback, usability, accessibility, and regression checks.
+- Evidence: [Frontend report](../reports/phase_07_completion.md).
 
 ## 8. System Integration & Testing
 - Objective: Verify complete workflows.

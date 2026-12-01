@@ -1,0 +1,133 @@
+﻿"use client";
+
+import {
+  Activity,
+  Aperture,
+  ChartNoAxesCombined,
+  Contrast,
+  Grid2X2,
+  House,
+  Menu,
+  PanelLeftClose,
+  Video,
+} from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useTheme } from "next-themes";
+import { createContext, useContext, useState, type ReactNode } from "react";
+import { useBackend } from "@/hooks/useBackend";
+import { Brand } from "./brand";
+
+const paths = [
+  ["", "Overview", House],
+  ["/image", "Image Intelligence", Aperture],
+  ["/video", "Video Intelligence", Video],
+  ["/spatial", "Spatial Analytics", Grid2X2],
+  ["/lab", "Model Performance Lab", ChartNoAxesCombined],
+  ["/system", "System Status", Activity],
+] as const;
+const Connection = createContext<ReturnType<typeof useBackend> | null>(null);
+export function useConnection() {
+  const connection = useContext(Connection);
+  if (!connection)
+    throw new Error("Workspace connection provider unavailable.");
+  return connection;
+}
+
+export function ThemeButton() {
+  const { resolvedTheme, setTheme } = useTheme();
+  return (
+    <button
+      className="icon-button"
+      title="Toggle light and dark theme"
+      aria-label="Toggle light and dark theme"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+    >
+      <Contrast size={19} />
+    </button>
+  );
+}
+
+export function Shell({ children }: { children: ReactNode }) {
+  const connection = useBackend();
+  const current = usePathname();
+  const [collapsed, setCollapsed] = useState(false);
+  const [mobile, setMobile] = useState(false);
+  const status = {
+    checking: "Checking API",
+    ready: "API ready",
+    waiting: "Model unavailable",
+    offline: "API offline",
+  }[connection.backend.status];
+  return (
+    <Connection.Provider value={connection}>
+      <div className={`workspace ${collapsed ? "collapsed" : ""}`}>
+        <a className="skip-link" href="#workspace-main">
+          Skip to content
+        </a>
+        <aside
+          id="workspace-nav"
+          className={`sidebar ${mobile ? "shown" : ""}`}
+        >
+          <div className="sidebar-head">
+            <Brand />
+            <button
+              aria-label="Collapse navigation"
+              className="icon-button sidebar-toggle"
+              onClick={() => setCollapsed((value) => !value)}
+            >
+              <PanelLeftClose size={18} />
+            </button>
+          </div>
+          <p className="nav-caption">Workspace</p>
+          <nav aria-label="Workspace">
+            {paths.map(([path, label, Icon]) => (
+              <Link
+                key={path}
+                href={`/workspace${path}`}
+                title={label}
+                onClick={() => setMobile(false)}
+                aria-current={
+                  current === `/workspace${path}` ? "page" : undefined
+                }
+              >
+                <Icon size={18} />
+                <span>{label}</span>
+              </Link>
+            ))}
+          </nav>
+          <div className="sidebar-foot">
+            <span>Avilunex · Local workspace</span>
+          </div>
+        </aside>
+        <div className="workspace-body">
+          <header className="topbar">
+            <button
+              className="icon-button mobile-toggle"
+              aria-label="Toggle workspace navigation"
+              aria-controls="workspace-nav"
+              aria-expanded={mobile}
+              onClick={() => setMobile((value) => !value)}
+            >
+              <Menu size={21} />
+            </button>
+            <span className="breadcrumb">
+              {paths.find(([path]) => current === `/workspace${path}`)?.[1]}
+            </span>
+            <Link
+              href="/workspace/system"
+              className={`connection ${connection.backend.status}`}
+            >
+              <span className="dot" />
+              {status}
+            </Link>
+            <ThemeButton />
+          </header>
+          <main id="workspace-main" className="work-content">
+            {children}
+          </main>
+        </div>
+      </div>
+    </Connection.Provider>
+  );
+}

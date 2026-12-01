@@ -1,5 +1,8 @@
 """Adapt a bounded API job to the existing video engine."""
 
+import os
+import shutil
+import subprocess
 from dataclasses import replace
 from pathlib import Path
 
@@ -36,3 +39,60 @@ def validate_video(path: Path, settings: Settings) -> None:
 def video_engine(analytics: Engine, fps: float) -> VideoEngine:
     defaults = VideoSettings.load(ROOT / "configs/video/default.yaml")
     return VideoEngine(analytics, replace(defaults, analysis_fps=fps))
+
+
+def playback_encoder() -> str | None:
+    return shutil.which(os.getenv("AVILUNEX_FFMPEG", "ffmpeg"))
+
+
+def browser_playback(folder: Path, frames: int, fps: float, timeout: float) -> bool:
+    """Produce a verified VP9 companion from the completed sampled MP4."""
+    encoder = playback_encoder()
+    if not encoder or timeout <= 0:
+        return False
+    output = folder / "playback.webm"
+    success = False
+    try:
+        subprocess.run(
+            [
+                encoder,
+                "-nostdin",
+                "-v",
+                "error",
+                "-xerror",
+                "-i",
+                str(folder / "annotated.mp4"),
+                "-an",
+                "-c:v",
+                "libvpx-vp9",
+                "-b:v",
+                "0",
+                "-crf",
+                "32",
+                "-cpu-used",
+                "5",
+                "-threads",
+                "2",
+                "-pix_fmt",
+                "yuv420p",
+                "-n",
+                str(output),
+            ],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=timeout,
+            check=True,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+        with Decoder(output) as decoder:
+            success = (
+                abs(decoder.fps - fps) <= 0.02
+                and sum(1 for _ in decoder) == frames
+                and decoder.status == "EOF"
+            )
+        return success
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return False
+    finally:
+        if not success:
+            output.unlink(missing_ok=True)

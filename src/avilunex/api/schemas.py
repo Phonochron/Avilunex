@@ -30,6 +30,7 @@ class ImageAnalysis(BaseModel):
     model_id: str
     device: str
     image: dict[str, int]
+    exif_orientation: int | None = None
     detections: list[dict]
     counting: dict
     grid: dict

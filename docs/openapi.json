@@ -366,6 +366,11 @@
             "type": "boolean",
             "title": "Export",
             "default": true
+          },
+          "browser_export": {
+            "type": "boolean",
+            "title": "Browser Export",
+            "default": false
           }
         },
         "type": "object",
@@ -417,6 +422,17 @@
             },
             "type": "object",
             "title": "Image"
+          },
+          "exif_orientation": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exif Orientation"
           },
           "detections": {
             "items": {

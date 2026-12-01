@@ -1,0 +1,82 @@
+{
+  "phase": 7,
+  "quality_gate": "PASS",
+  "release": "0.8.0",
+  "environment": {
+    "platform": "Windows",
+    "browser": "Microsoft Edge 158.0.4370.45",
+    "node": "26.1.0",
+    "npm": "11.13.0",
+    "python": "3.11.9",
+    "api_version": "1.0",
+    "runtime": "ONNX Runtime CPUExecutionProvider"
+  },
+  "model": {
+    "id": "chickendet-yolo11n-640-calibrated",
+    "checkpoint_sha256": "73ede7bc2c4aca8aa333985737db81072524564637a038d6677826546cfc4359",
+    "input_px": 640,
+    "precision": "FP32",
+    "confidence": 0.45,
+    "nms_iou": 0.5,
+    "max_detections": 150
+  },
+  "image": {
+    "source": "Local ChickenDet held-out fixture",
+    "dimensions": [1280, 720],
+    "visible_detections": 52,
+    "grid_total": 52,
+    "inference_ms": 72.08899999386631,
+    "pipeline_ms": 111.3074999593664,
+    "artifact_switch_and_download": "pass",
+    "invalid_media_http_status": 422
+  },
+  "video": {
+    "source": "Local NESTLER verification footage",
+    "submit_http_status": 202,
+    "job_status": "SUCCEEDED",
+    "source_duration_seconds": 30.273,
+    "source_frames_decoded": 603,
+    "sample_fps": 2.0,
+    "samples": 61,
+    "failed_samples": 0,
+    "truncated_samples": 0,
+    "observed_count_minimum": 12,
+    "observed_count_maximum": 16,
+    "observed_count_mean": 13.475409836065573,
+    "analysis_seconds": 10.255732799996622,
+    "analysis_real_time_factor": 0.3386607575187929,
+    "job_seconds_including_browser_export": 23.6543203,
+    "sampled_mp4_preserved": true,
+    "browser_export_container": "WebM",
+    "browser_export_codec": "VP9",
+    "browser_export_bytes": 5404957,
+    "browser_export_frames": 61,
+    "browser_export_duration_seconds": 30.5,
+    "browser_metadata_playback_and_seek": "pass",
+    "artifact_byte_range_http_status": 206,
+    "source_timestamps_grid_totals_and_concentration": "pass"
+  },
+  "checks": {
+    "clean_offline_npm_ci_installed_packages": 451,
+    "typecheck": "pass",
+    "frontend_lint": "pass",
+    "production_build": "pass",
+    "application_routes": 7,
+    "frontend_unit_tests_passed": 7,
+    "playwright_tests_passed": 7,
+    "playwright_seconds": 39.5,
+    "python_tests_passed": 83,
+    "python_tests_seconds": 13.27,
+    "ruff_lint_and_format": "pass",
+    "uv_offline_lock_check": "pass",
+    "viewports": [[1440, 900], [1280, 800], [768, 1024], [390, 844]],
+    "themes": ["dark", "light"],
+    "local_screenshot_directory": "frontend/test-results/visual"
+  },
+  "limitations": [
+    "Browser integration was verified on Edge with ONNX CPU.",
+    "Offline, partial, failed, and cancellation UI states were exercised with deterministic browser fixtures.",
+    "WebM requires local FFmpeg with VP9 encoding.",
+    "Field video counting accuracy and welfare classification remain unevaluated."
+  ]
+}
