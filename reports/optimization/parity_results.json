@@ -1,0 +1,170 @@
+{
+  "split": "val",
+  "images": 1067,
+  "protocol_sha256": "9aec10ff6ad925f94439ad7750d6048a976ba6f0016ec17db20a9fa349b076e9",
+  "reference": {
+    "model_id": "chickendet-yolo11n-640-calibrated",
+    "checkpoint_sha256": "73ede7bc2c4aca8aa333985737db81072524564637a038d6677826546cfc4359",
+    "dataset_manifest_sha256": "049bb5c70414ad36cd8e3affcb24b7371e23c48f0f8b5342cf3a400cf52e31c9",
+    "inference": {
+      "imgsz": 640,
+      "conf": 0.45,
+      "iou": 0.5,
+      "max_det": 150,
+      "rect": false,
+      "half": false,
+      "batch": 1
+    },
+    "class_names": {
+      "0": "Chicken"
+    },
+    "device": "cuda:0",
+    "backend": "pytorch",
+    "threads": 4,
+    "provider": "cuda:0"
+  },
+  "candidate": {
+    "backend": "onnx",
+    "provider": "CPUExecutionProvider",
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "device": "cpu",
+    "threads": 4,
+    "model_id": "chickendet-yolo11n-640-calibrated",
+    "checkpoint_sha256": "73ede7bc2c4aca8aa333985737db81072524564637a038d6677826546cfc4359",
+    "onnx_sha256": "b1634d812acd9a4a179b24373b39845658726d6e312633171bc64da8f9cc071e",
+    "dataset_manifest_sha256": "049bb5c70414ad36cd8e3affcb24b7371e23c48f0f8b5342cf3a400cf52e31c9",
+    "class_names": {
+      "0": "Chicken"
+    },
+    "inference": {
+      "imgsz": 640,
+      "conf": 0.45,
+      "iou": 0.5,
+      "max_det": 150,
+      "rect": false,
+      "half": false,
+      "batch": 1
+    }
+  },
+  "tensor_max_abs_error": 5.960464477539063e-08,
+  "raw_max_abs_error": 2.050048828125,
+  "calibration": {
+    "rows": 4,
+    "columns": 4,
+    "density_size": 256,
+    "sigma_fraction": 0.04,
+    "opacity": 0.45,
+    "minimum_count": 10,
+    "confidence_labels": false
+  },
+  "valid_finite_fraction": 1.0,
+  "class_mapping_fraction": 1.0,
+  "grid_count_conservation": 1.0,
+  "exact_grid_images": 1061,
+  "exact_density_images": 1043,
+  "exact_concentration_images": 1061,
+  "fixed_point": [
+    {
+      "tp": 24069,
+      "fp": 802,
+      "fn": 746,
+      "precision": 0.9677536086204817,
+      "recall": 0.9699375377795688,
+      "f1": 0.9688443424707162
+    },
+    {
+      "tp": 24069,
+      "fp": 798,
+      "fn": 746,
+      "precision": 0.9679092773555314,
+      "recall": 0.9699375377795688,
+      "f1": 0.9689223461213318
+    }
+  ],
+  "counting_vs_ground_truth": [
+    {
+      "images": 1067,
+      "mae": 0.8003748828491096,
+      "rmse": 1.2013737840789456,
+      "bias": 0.05248359887535145,
+      "underestimated": 305,
+      "overestimated": 289,
+      "exact_accuracy": 0.44329896907216493
+    },
+    {
+      "images": 1067,
+      "mae": 0.8022492970946579,
+      "rmse": 1.202932997952613,
+      "bias": 0.04873477038425492,
+      "underestimated": 307,
+      "overestimated": 288,
+      "exact_accuracy": 0.4423617619493908
+    }
+  ],
+  "count_difference": {
+    "images": 1067,
+    "mae": 0.005623242736644799,
+    "rmse": 0.07498828399586698,
+    "bias": -0.0037488284910965324,
+    "underestimated": 5,
+    "overestimated": 1,
+    "exact_accuracy": 0.9943767572633552
+  },
+  "matched_iou_mean": 0.999876666345169,
+  "matched_iou_min": 0.9224911332130432,
+  "matched_confidence_abs_max": 0.002283930778503418,
+  "matched_confidence_abs_mean": 7.258354419006247e-05,
+  "unmatched_reference": 5,
+  "unmatched_onnx": 1,
+  "differences": [
+    {
+      "image_id": 5559,
+      "count_delta": -1,
+      "unmatched_reference": 1,
+      "unmatched_onnx": 0
+    },
+    {
+      "image_id": 5818,
+      "count_delta": 1,
+      "unmatched_reference": 0,
+      "unmatched_onnx": 1
+    },
+    {
+      "image_id": 5847,
+      "count_delta": -1,
+      "unmatched_reference": 1,
+      "unmatched_onnx": 0
+    },
+    {
+      "image_id": 6026,
+      "count_delta": -1,
+      "unmatched_reference": 1,
+      "unmatched_onnx": 0
+    },
+    {
+      "image_id": 6085,
+      "count_delta": -1,
+      "unmatched_reference": 1,
+      "unmatched_onnx": 0
+    },
+    {
+      "image_id": 6226,
+      "count_delta": -1,
+      "unmatched_reference": 1,
+      "unmatched_onnx": 0
+    }
+  ],
+  "ap": [
+    {
+      "map50": 0.9883377119069241,
+      "map50_95": 0.8997627377837933
+    },
+    {
+      "map50": 0.9883406747162259,
+      "map50_95": 0.8997785247444459
+    }
+  ],
+  "accepted": true
+}

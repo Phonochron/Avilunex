@@ -87,4 +87,7 @@ class Detector:
         return detections, {
             "inference": 1000 * (inferred - started),
             "adaptation": 1000 * (perf_counter() - inferred),
+            "preprocessing": float(result.speed["preprocess"]),
+            "model_only": float(result.speed["inference"]),
+            "postprocessing": float(result.speed["postprocess"]),
         }

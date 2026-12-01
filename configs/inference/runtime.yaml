@@ -1,0 +1,6 @@
+{
+  "default": {"backend": "onnx", "device": "cpu"},
+  "profiles": {"cpu": "onnx", "cuda": "pytorch"},
+  "cpu_threads": 4,
+  "onnx": "artifacts/models/onnx/selected.onnx"
+}

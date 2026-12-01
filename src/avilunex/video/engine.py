@@ -36,6 +36,9 @@ class VideoEngine:
         max_seconds: float | None = None,
         fallback_fps: float | None = None,
         progress: Callable[[int, float, float], None] | None = None,
+        stop: Callable[[], str | None] | None = None,
+        max_pixels: int | None = None,
+        max_samples: int | None = None,
     ) -> dict:
         if max_frames is not None and (type(max_frames) is not int or max_frames < 1):
             raise ValueError("Frame limit must be a positive integer")
@@ -60,6 +63,17 @@ class VideoEngine:
                     fps = min(self.settings.analysis_fps or decoder.fps, decoder.fps)
                     writer = VideoWriter(output / "annotated.mp4", fps)
                 for frame in decoder:
+                    reason = stop() if stop else None
+                    if reason:
+                        stop_reason = reason
+                        fault = reason
+                        break
+                    if (
+                        max_pixels is not None
+                        and frame.bgr.shape[0] * frame.bgr.shape[1] > max_pixels
+                    ):
+                        stop_reason = fault = "pixel_limit"
+                        break
                     if first is None:
                         first = frame.timestamp
                     if max_seconds is not None and frame.timestamp - first >= max_seconds:
@@ -79,6 +93,12 @@ class VideoEngine:
                                 frame.timestamp,
                                 temporal.count.samples / (perf_counter() - started),
                             )
+                        if (
+                            max_samples is not None
+                            and temporal.count.samples + temporal.failed >= max_samples
+                        ):
+                            stop_reason = "sample_limit"
+                            break
                     if max_frames is not None and decoder.decoded >= max_frames:
                         stop_reason = "frame_limit"
                         break

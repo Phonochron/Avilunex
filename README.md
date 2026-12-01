@@ -41,3 +41,13 @@ uv --no-cache run --locked --no-sync python scripts/analyze_video.py --video PAT
 See the [video specification](docs/VIDEO_INTELLIGENCE_SPEC.md) and [Phase 5 report](reports/phase_05_completion.md).
 
 Phase 5 passed real-video integration on three checksum-verified NESTLER recordings with CPU and CUDA. See the [verification results and provenance](reports/video/real_video_verification.md). Field counting accuracy remains unevaluated.
+
+## Local API
+
+Install CPU ONNX and API dependencies with `uv --no-cache sync --locked --group api --group onnx-cpu`. To build the local ONNX artifact from the frozen checkpoint, add `--group training --group onnx-export` and run `scripts/export_onnx.py` with the project Python. Then start the API on loopback:
+
+```powershell
+uv --no-cache run --locked --no-sync python scripts/serve_api.py
+```
+
+The default CPU backend is ONNX and the default CUDA backend is PyTorch. See the [inference runtime](docs/INFERENCE_RUNTIME_SPEC.md), [API specification](docs/API_SPEC.md), and [Phase 6 report](reports/phase_06_completion.md).

@@ -43,6 +43,7 @@ All phases after Phase 0 require separate authorization. Deliverables and gates 
 - Dependencies: Phases 2 and 4.
 - Deliverables: API and export evaluation.
 - Quality gate: Contract, accuracy and latency checks pass.
+- Completion evidence: [Phase 6 report](../reports/phase_06_completion.md) and [OpenAPI contract](openapi.json).
 
 ## 7. Dashboard Development
 - Objective: Present analysis and evaluation.

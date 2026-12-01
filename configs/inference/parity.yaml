@@ -1,0 +1,11 @@
+{
+  "split": "val",
+  "debug_samples": 24,
+  "seed": 42,
+  "count_agreement_min": 0.99,
+  "mean_count_delta_max": 0.05,
+  "matched_iou_min": 0.99,
+  "mae_degradation_max": 0.05,
+  "map_degradation_max": 0.002,
+  "matching_iou": 0.5
+}

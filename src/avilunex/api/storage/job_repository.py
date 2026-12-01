@@ -1,0 +1,73 @@
+"""SQLite job state with guarded transitions."""
+
+import sqlite3
+from contextlib import closing, contextmanager
+from pathlib import Path
+from time import time
+
+
+class JobRepository:
+    def __init__(self, path: Path) -> None:
+        self.path = path
+        with self.connection() as db:
+            db.execute("""CREATE TABLE IF NOT EXISTS jobs (
+                id TEXT PRIMARY KEY, kind TEXT NOT NULL, status TEXT NOT NULL,
+                analyzed_frames INTEGER NOT NULL DEFAULT 0, progress REAL,
+                reason TEXT, created_at REAL NOT NULL, updated_at REAL NOT NULL
+            )""")
+
+    @contextmanager
+    def connection(self):
+        with closing(sqlite3.connect(self.path, timeout=10)) as db, db:
+            db.row_factory = sqlite3.Row
+            yield db
+
+    def create(self, job: str, kind: str, status: str) -> None:
+        now = time()
+        with self.connection() as db:
+            db.execute(
+                "INSERT INTO jobs(id, kind, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?)",
+                (job, kind, status, now, now),
+            )
+
+    def get(self, job: str) -> dict | None:
+        with self.connection() as db:
+            row = db.execute("SELECT * FROM jobs WHERE id = ?", (job,)).fetchone()
+        return dict(row) if row is not None else None
+
+    def transition(self, job: str, previous: str, status: str, reason: str | None = None) -> bool:
+        with self.connection() as db:
+            result = db.execute(
+                "UPDATE jobs SET status=?, reason=?, updated_at=? WHERE id=? AND status=?",
+                (status, reason, time(), job, previous),
+            )
+            return result.rowcount == 1
+
+    def update_progress(self, job: str, count: int, progress: float | None) -> None:
+        with self.connection() as db:
+            db.execute(
+                "UPDATE jobs SET analyzed_frames=?, progress=?, updated_at=? WHERE id=? AND status='RUNNING'",
+                (count, progress, time(), job),
+            )
+
+    def recover(self) -> None:
+        with self.connection() as db:
+            db.execute(
+                "UPDATE jobs SET status='FAILED', reason='restart_interrupted', updated_at=? "
+                "WHERE status IN ('QUEUED', 'RUNNING')",
+                (time(),),
+            )
+
+    def expired(self, cutoff: float) -> list[str]:
+        with self.connection() as db:
+            rows = db.execute(
+                "SELECT id FROM jobs WHERE updated_at < ? AND status NOT IN ('QUEUED', 'RUNNING')",
+                (cutoff,),
+            ).fetchall()
+        return [row["id"] for row in rows]
+
+    def delete(self, job: str) -> None:
+        with self.connection() as db:
+            db.execute(
+                "DELETE FROM jobs WHERE id=? AND status NOT IN ('QUEUED', 'RUNNING')", (job,)
+            )

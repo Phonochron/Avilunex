@@ -20,3 +20,27 @@ def video_fixture(tmp_path):
         return path
 
     return create
+
+
+@pytest.fixture
+def api_factory(tmp_path):
+    pytest.importorskip("httpx")
+    pytest.importorskip("fastapi")
+    pytest.importorskip("cv2")
+    from fastapi.testclient import TestClient
+
+    from avilunex.api.main import create_app
+    from avilunex.api.settings import Settings
+
+    class EmptyDetector:
+        def __init__(self):
+            self.metadata = {"model_id": "test", "device": "cpu", "inference": {"max_det": 150}}
+
+        def detect(self, _):
+            return [], {"inference": 0.0}
+
+    def create(detector=EmptyDetector, **overrides):
+        settings = Settings.load().model_copy(update={"storage": tmp_path / "api", **overrides})
+        return TestClient(create_app(settings, detector), raise_server_exceptions=False)
+
+    return create

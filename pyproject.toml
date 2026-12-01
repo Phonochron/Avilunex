@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "avilunex"
-version = "0.6.0"
+version = "0.7.0"
 description = "Computer Vision for Intelligent Poultry Monitoring"
 requires-python = ">=3.11,<3.12"
 dependencies = [
@@ -14,6 +14,17 @@ dependencies = [
 ]
 
 [dependency-groups]
+api = [
+    "fastapi==0.165.0",
+    "uvicorn==0.55.0",
+    "python-multipart==0.0.34",
+    "opencv-python==5.1.0.95",
+]
+onnx-export = ["onnx==1.20.1"]
+onnx-cpu = ["onnxruntime==1.23.2"]
+onnx-cuda = ["onnxruntime-gpu==1.23.2"]
+api-test = ["httpx==0.28.1"]
+benchmark = ["psutil==7.2.2"]
 training = [
     "torch==2.9.1",
     "torchvision==0.24.1",
@@ -27,6 +38,9 @@ dev = [
     "pytest>=9,<10",
     "ruff>=0.11,<1",
 ]
+
+[tool.uv]
+conflicts = [[{ group = "onnx-cpu" }, { group = "onnx-cuda" }]]
 
 [tool.uv.sources]
 torch = { index = "pytorch-cu128" }
