@@ -1,0 +1,273 @@
+{
+  "status": "FAIL",
+  "host": {
+    "os": "Windows",
+    "arch": "amd64",
+    "docker_cli": "29.8.1",
+    "compose": "5.5.1",
+    "context": "desktop-linux",
+    "engine": "Docker Desktop Linux 29.8.1, x86_64",
+    "wsl": "Ubuntu and docker-desktop running with WSL 2",
+    "engine_logical_cpus": 16,
+    "engine_memory_bytes": 6050156544,
+    "available_disk_bytes": 30648061952,
+    "physical_ram_bytes": 12554305536,
+    "available_ram_bytes": 1929166848
+  },
+  "checks": {
+    "linux_container_runtime": "PASS",
+    "compose_config": "PASS",
+    "base_image_registry_manifests": "PASS",
+    "windows_frozen_checksums": "PASS",
+    "backend_build": "PASS",
+    "frontend_build": "PASS",
+    "linux_model_mount": "PASS",
+    "linux_image_inference": "PASS",
+    "linux_video_inference": "PASS",
+    "cross_platform_parity": "PASS for the representative fixture pair",
+    "invalid_model_readiness": "PASS, missing and incorrect checksum returned health 200 and ready 503",
+    "container_browser": "PASS, 7 Edge tests",
+    "container_security_controls": "PASS",
+    "container_resource_testing": "PASS for the bounded fixture workload",
+    "native_package_scan": "FAIL, both images have high and critical advisories"
+  },
+  "base_manifest_digests": {
+    "python": "sha256:65a93d69fa75478d554f4ad27c85c1e69fa184956261b4301ebaf6dbb0a3543d",
+    "node": "sha256:2c87ef9bd3c6a3bd4b472b4bec2ce9d16354b0c574f736c476489d09f560a203",
+    "uv": "sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f"
+  },
+  "image_sizes_bytes": {
+    "api": 1375662882,
+    "frontend": 388802456
+  },
+  "compose_readiness_seconds": 18.678,
+  "restart_readiness_seconds": 11.155,
+  "image_layers": {
+    "api": 20,
+    "frontend": 9
+  },
+  "image_archive_content_bytes": {
+    "api": 356209442,
+    "frontend": 96102296
+  },
+  "idle_memory_mib": {
+    "api": 142.5,
+    "frontend": 42.76
+  },
+  "idle_cpu_percent": {
+    "api": 0.24,
+    "frontend": 0
+  },
+  "configured_limits": {
+    "api": {
+      "memory_mib": 1024,
+      "cpus": 2,
+      "pids": 128
+    },
+    "frontend": {
+      "memory_mib": 512,
+      "cpus": 1,
+      "pids": 128
+    }
+  },
+  "application_hardening": {
+    "read_only_root": true,
+    "capabilities_dropped": "ALL",
+    "no_new_privileges": true,
+    "model_mount_read_only": true,
+    "write_open_error": "EROFS",
+    "seccomp_mode": 2,
+    "uid": {
+      "api": 10001,
+      "frontend": 1000
+    }
+  },
+  "recovery": {
+    "interrupted_job_status": "FAILED",
+    "reason": "restart_interrupted",
+    "temporary_upload_removed": true,
+    "successful_jobs_retained": 13
+  },
+  "resource_protection": {
+    "oversize_image_http": 413,
+    "video_submission_http": [
+      202,
+      202,
+      202,
+      202,
+      202,
+      503
+    ],
+    "concurrent_image_http": 200
+  },
+  "protected_api_http": {
+    "same_session_range": 206,
+    "cross_session_range": 404,
+    "without_csrf": 403
+  },
+  "trivy": {
+    "version": "0.69.3",
+    "scope": "HIGH and CRITICAL package-advisory matches in full image archives, including bundled tooling",
+    "api": {
+      "high": 491,
+      "critical": 24,
+      "with_reported_fix": 50,
+      "debian_matches": 512,
+      "python_matches": 3
+    },
+    "frontend": {
+      "high": 76,
+      "critical": 5,
+      "with_reported_fix": 48,
+      "debian_matches": 52,
+      "npm_matches": 29
+    }
+  },
+  "benchmark": {
+    "image_request_count": 10,
+    "image_http_median_ms": 176.25,
+    "image_http_p95_ms": 275.286,
+    "artifact_range_http_p95_ms": 9.445,
+    "storage_before_bytes": 5557381,
+    "storage_after_bytes": 7997196,
+    "sampled_peak": {
+      "api": {
+        "cpu_percent": 204.86,
+        "memory_mib": 401.0,
+        "pids": 47
+      },
+      "frontend": {
+        "cpu_percent": 88.84,
+        "memory_mib": 151.8,
+        "pids": 18
+      }
+    }
+  },
+  "linux_inference": {
+    "provider": "CPUExecutionProvider",
+    "python_packages": 27,
+    "python": "3.11.14",
+    "model_initialization_seconds": 0.391,
+    "image_analysis_ms": 414.421,
+    "video_analysis_seconds": 3.08
+  },
+  "parity": {
+    "image_detections": [
+      22,
+      22
+    ],
+    "video_samples": [
+      12,
+      12
+    ],
+    "minimum_box_iou": 1.0,
+    "maximum_confidence_difference": 0,
+    "maximum_timestamp_difference_seconds": 0,
+    "decoded_image_matches": true,
+    "density_raster_matches": true
+  },
+  "security_remediation": {
+    "gate": "FAIL",
+    "trivy_version": "0.69.3",
+    "scan_exit_codes": {
+      "api": 1,
+      "frontend": 1
+    },
+    "scope": "Existing HIGH and CRITICAL release gate, no exclusions",
+    "targeted_edge": {
+      "passed": 1,
+      "failed": 0
+    },
+    "parity": {
+      "status": "PASS",
+      "detections": 22,
+      "sampled_video_frames": 12,
+      "minimum_box_iou": 1.0,
+      "maximum_confidence_difference": 0,
+      "maximum_timestamp_difference_seconds": 0,
+      "density_raster_matches": true
+    },
+    "runtime": {
+      "python": "3.11.18",
+      "ffmpeg": "7.1.5-0+deb13u1",
+      "node": "24.23.0",
+      "frontend_absent": [
+        "npm",
+        "yarn",
+        "gcc",
+        "make"
+      ],
+      "api_absent": [
+        "pip",
+        "uv"
+      ]
+    },
+    "images": {
+      "api": {
+        "high": 382,
+        "critical": 10,
+        "with_reported_fix": 0,
+        "size_bytes": 1301117152,
+        "critical_matches": [
+          {
+            "package": "ffmpeg",
+            "cve": "CVE-2026-135736",
+            "fixed_version": null
+          },
+          {
+            "package": "libavcodec61",
+            "cve": "CVE-2026-135736",
+            "fixed_version": null
+          },
+          {
+            "package": "libavdevice61",
+            "cve": "CVE-2026-135736",
+            "fixed_version": null
+          },
+          {
+            "package": "libavfilter10",
+            "cve": "CVE-2026-135736",
+            "fixed_version": null
+          },
+          {
+            "package": "libavformat61",
+            "cve": "CVE-2026-135736",
+            "fixed_version": null
+          },
+          {
+            "package": "libavutil59",
+            "cve": "CVE-2026-135736",
+            "fixed_version": null
+          },
+          {
+            "package": "libpostproc58",
+            "cve": "CVE-2026-135736",
+            "fixed_version": null
+          },
+          {
+            "package": "libswresample5",
+            "cve": "CVE-2026-135736",
+            "fixed_version": null
+          },
+          {
+            "package": "libswscale8",
+            "cve": "CVE-2026-135736",
+            "fixed_version": null
+          },
+          {
+            "package": "libxml2",
+            "cve": "CVE-2026-6653",
+            "fixed_version": null
+          }
+        ]
+      },
+      "frontend": {
+        "high": 50,
+        "critical": 0,
+        "with_reported_fix": 0,
+        "size_bytes": 359222749,
+        "critical_matches": []
+      }
+    }
+  }
+}

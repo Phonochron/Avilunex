@@ -1,5 +1,8 @@
 "use client";
 
+import { Recorded } from "@/features/showcase/recorded";
+import { showcase } from "@/lib/evidence/mode";
+
 import { RefreshCw } from "lucide-react";
 import { useConnection } from "@/components/layout/shell";
 import {
@@ -23,6 +26,10 @@ const limitNames: Record<string, string> = {
 };
 
 export default function Page() {
+  return showcase ? <Recorded page="system" /> : <LocalSystem />;
+}
+
+function LocalSystem() {
   const { backend, refresh } = useConnection();
   const model = backend.model;
   const health = backend.status === "ready" || backend.status === "waiting";

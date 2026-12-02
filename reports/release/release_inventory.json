@@ -1,0 +1,21 @@
+{
+  "status": "CONDITIONAL",
+  "source_commit": "c5b3ec69a34819483af615c7b026c2b27dfefad1",
+  "version": "0.9.0",
+  "scope": "Tracked and historical paths, build contexts, Linux image archives, native package inventories and showcase source.",
+  "source_only_checks": "PASS",
+  "historical_prohibited_filename_matches": [],
+  "frontend_graphics": [
+    "frontend/public/assets/henhouse.png",
+    "frontend/public/brand/mark.png"
+  ],
+  "proposed_notices": "docs/THIRD_PARTY_NOTICES.md",
+  "production_reference_inventory": "reports/release/dependency_audit.json",
+  "linux_runtime_inventory": {"api_debian_packages": 298, "frontend_debian_packages": 88, "api_python_packages": 27},
+  "layer_audit": {"api_layers": 20, "frontend_layers": 9, "restricted_matches": [], "known_distribution_files": ["public CA trust bundle from certifi", "three bundled ONNX Runtime sample models"]},
+  "git_history_secret_scan": {"gitleaks_version": "8.28.0", "commits_scanned": 16, "findings": 0},
+  "source_license": "UNRESOLVED",
+  "showcase_publication": "UNRESOLVED",
+  "model_distribution": "UNRESOLVED",
+  "public_inference": "UNRESOLVED"
+}

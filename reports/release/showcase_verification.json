@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "build_mode": "showcase",
+  "build_command": "npm run build",
+  "startup_command": "node start-standalone.mjs",
+  "browser_command": "npm run e2e -- showcase.spec.ts",
+  "browser": "Microsoft Edge",
+  "test_counts": {"passed": 1, "failed": 0, "skipped": 0},
+  "routes": ["/", "/workspace", "/workspace/image", "/workspace/video", "/workspace/spatial", "/workspace/lab", "/workspace/system"],
+  "network": {"inference_requests_observed": 0, "offline_backend_verified": true, "port_8079_static_bundle_matches": 0},
+  "checks": ["no file inputs", "historical lab evidence", "responsive navigation", "persisted theme", "standalone production server"],
+  "evidence_schema": "1.0",
+  "evidence_source_commit": "c5b3ec69a34819483af615c7b026c2b27dfefad1",
+  "recorded_media": "Unavailable pending clearance"
+}

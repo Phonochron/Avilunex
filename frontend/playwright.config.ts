@@ -2,6 +2,7 @@ import { defineConfig } from "@playwright/test";
 
 const frontend = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3000";
 const channel = process.env.PLAYWRIGHT_CHANNEL ?? "chromium";
+const port = new URL(frontend).port || "80";
 
 export default defineConfig({
   testDir: "tests/e2e",
@@ -19,7 +20,9 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   webServer: {
-    command: "npm run start",
+    command: process.env.PLAYWRIGHT_SHOWCASE === "1"
+      ? `python -m http.server ${port} --bind 127.0.0.1 --directory out`
+      : "npm run start",
     url: frontend,
     reuseExistingServer: true,
   },

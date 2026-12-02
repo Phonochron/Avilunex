@@ -21,6 +21,8 @@ import {
 import { useResource } from "@/hooks/useResource";
 import { api } from "@/lib/api/endpoints";
 import type { Row } from "@/types/analysis";
+import { showcase } from "@/lib/evidence/mode";
+import snapshot from "@/lib/evidence/snapshot.json";
 
 const names: Record<string, string> = {
   original_baseline: "YOLO11n original",
@@ -97,6 +99,7 @@ export function LabWorkspace() {
         Inspect model selection, calibration, and runtime experiments recorded
         during development.
       </PageIntro>
+      {showcase && <p>Recorded benchmarks · Evidence schema {snapshot.schema_version} · {snapshot.generated_on}. <a href={`https://github.com/Phonochron/Avilunex/tree/${snapshot.source_commit}/reports`}>Source reports</a></p>}
       <div className="lab-nav tabs" aria-label="Benchmark view">
         {tabs.map((value) => (
           <button
@@ -130,7 +133,8 @@ function Evidence({
   setLatency: (value: "total_p50_ms" | "total_p95_ms") => void;
   retry: () => void;
 }) {
-  const evidence = useResource(api.benchmarks);
+  const live = useResource(api.benchmarks, !showcase);
+  const evidence = showcase ? { data: snapshot.benchmarks, error: undefined } : live;
   if (!evidence) return <Notice>Loading historical benchmark reports…</Notice>;
   if (!evidence.data)
     return (

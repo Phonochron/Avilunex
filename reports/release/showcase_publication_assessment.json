@@ -1,0 +1,130 @@
+{
+  "version": "0.9.0",
+  "candidate": "B",
+  "static_export_verification": {
+    "decision": "PASS",
+    "output": "frontend/out",
+    "routes_passed": 7,
+    "browser_requests": 202,
+    "unexpected_requests": 0,
+    "excluded_assets_returning_404": 4,
+    "inventory": {"files": 249, "bytes": 2170808, "notice_files": 179},
+    "advisories": "npm bulk endpoint returned no matches for 45 package versions and the Next.js vendored React canary cohort identified in browser chunks.",
+    "scope": "Static files only. Filename and targeted credential-pattern checks returned no matches for prohibited content. Browser package inventory is conservative."
+  },
+  "current_build_verification": {
+    "build_id": "cL-5AA_UpzqdVl85ytV53",
+    "decision": "HOLD publication",
+    "output": "frontend/.next/cache/candidate-b/standalone",
+    "build": "Showcase production build passed in isolated output after the default directory was locked (EBUSY).",
+    "routes_passed": 7,
+    "requests": 152,
+    "unexpected_requests": 0,
+    "asset_http_status": {"/assets/henhouse.png": 404, "/brand/mark.png": 404, "/assets/poultry-pasture.webp": 404, "/assets/poultry-sidebar.webp": 404},
+    "inventory": {"files": 1808, "bytes": 24351422, "notice_files": 145, "excluded_filename_matches": 0},
+    "charts": "Image, video and spatial charts rendered. Spatial shows recorded aggregate grid totals against detections. No cleared cell-level data supports a density map.",
+    "security": "The npm bulk advisory service returned no matches for all 12 traced artifact package versions. The single Sharp addon matched the installed package SHA-256. Its import failed with ERR_DLOPEN_FAILED, and both upstream libvips DLLs are absent. Native vulnerability coverage remains unverified.",
+    "notices": "THIRD_PARTY_LICENSES includes 14 package notices and 131 matching Next.js compiled notices. Exact browser bundle mapping and direct attribution for @next/env and client-only remain open. Review native notices and distribution obligations against the exact binaries to be shipped."
+  },
+  "retained_build_verification": {
+    "build_id": "okK_4gEL_fcTMRd3IFk6j",
+    "platform": "Windows x64, Node.js v26.1.0",
+    "decision": "HOLD publication",
+    "browser": "Edge on the existing standalone server at 127.0.0.1:3000",
+    "routes_passed": 7,
+    "browser_requests": 218,
+    "unexpected_browser_requests": 0,
+    "file_upload_controls": 0,
+    "inference_backend": "No listeners on local ports 8000 or 8079 at inspection",
+    "standalone_tree": {"files": 1668, "bytes": 26573205},
+    "excluded_asset_checks": {
+      "/assets/henhouse.png": 200,
+      "/brand/mark.png": 200,
+      "decision": "FAIL. Both files remain publicly reachable in the retained bundle and are outside the current image-free inventory."
+    },
+    "restricted_extension_scan": "No matches for model, listed media, database, archive, private-key, or .env filename patterns in the standalone file inventory.",
+    "dependency_and_notice_assessment": "The observed traced package inventory below applies to this Windows build. No LICENSE, NOTICE or COPYING files were found by filename in the standalone tree. Complete bundled browser, font and platform-native notices and an exact-artifact vulnerability assessment remain pending."
+  },
+  "scope": "Standalone frontend, project text, approved historical metrics and individually cleared graphics",
+  "decisions": {
+    "local_functional_readiness": "PASS on previously verified Windows and Linux",
+    "public_backend_container_security": "FAIL",
+    "public_inference": "BLOCKED",
+    "historical_standalone_showcase_functionality": "PASS",
+    "standalone_showcase_publication": "BLOCKED"
+  },
+  "artifact": {
+    "server": "frontend/.next/standalone/frontend/server.js",
+    "static": "frontend/.next/static",
+    "public_assets": ["assets/henhouse.png", "brand/mark.png"],
+    "confirmed_profile": "Local workspace HTML. Exact publication showcase bundle unavailable for inspection.",
+    "platform": "Windows x64 traced output",
+    "restricted_file_extension_matches": [],
+    "inspection_scope": "File names and extensions across retained standalone, static and public directories. This is not a content or vulnerability scan of a future bundle.",
+    "fonts": "Seven Inter variable WOFF2 subsets, OFL-1.1",
+    "historical_evidence": "Schema 1.0, source commit c5b3ec69a34819483af615c7b026c2b27dfefad1. Current snapshot text inspection found no image, video or model filename extensions or Windows drive paths."
+  },
+  "observed_traced_dependencies": {
+    "next": "16.4.6 MIT",
+    "@next/env": "16.4.6 MIT",
+    "react": "19.3.1 MIT",
+    "react-dom": "19.3.1 MIT",
+    "sharp": "0.35.6 Apache-2.0",
+    "@img/sharp-win32-x64": "0.35.6 Apache-2.0 AND LGPL-3.0-or-later",
+    "@img/colour": "1.1.0 MIT",
+    "@swc/helpers": "0.5.23 Apache-2.0",
+    "client-only": "0.0.1 MIT",
+    "detect-libc": "2.1.2 Apache-2.0",
+    "semver": "7.8.6 ISC",
+    "styled-jsx": "5.1.6 MIT"
+  },
+  "showcase_notice_review_inputs": {
+    "client_and_style_sources": ["next-themes 0.4.6 MIT", "lucide-react 1.85.0 ISC", "recharts 3.11.3 MIT", "Tailwind CSS 4.3.5 MIT"],
+    "font_source": "@fontsource-variable/inter 5.3.0 OFL-1.1",
+    "hosting_runtime": "Confirm supported Node.js and platform-specific native Sharp/libvips packages and their notices against the exact selected artifact."
+  },
+  "publication_blockers": [
+    "Owner approval for publication and confirmation of rights for project code, copy, graphics and benchmark excerpts",
+    "Exact showcase artifact and hosting runtime identification with mode, content and security verification",
+    "Third-party notices for shipped server and browser code, fonts and native components"
+  ],
+  "owner_review": {
+    "decision": "HOLD publication",
+    "preparation_authority": "Owner authorized preparation limited to code, original text and historical metrics with confirmed publication rights. Repository visibility and project license are unchanged.",
+    "notice_packet": "../../docs/SHOWCASE_PUBLICATION_NOTICES.md",
+    "approval_required": [
+      "Confirm ownership and grant publication permission for the showcase code, copy, branding and historical metric excerpts.",
+      "Decide separately whether to publish source and under what terms. Record any corresponding-source obligations identified for shipped components.",
+      "Approve the final artifact inventory and notice packet after target verification."
+    ]
+  },
+  "publication_build_attempt": {
+    "command": "NEXT_PUBLIC_APP_MODE=showcase NEXT_TELEMETRY_DISABLED=1 npm.cmd run build",
+    "exit_code": 1,
+    "result": "Next.js 16.4.6 compiled successfully, then failed at Running TypeScript with spawn EPERM.",
+    "verified": "Showcase source excludes the landing illustration, sidebar illustration and brand favicon. The showcase test launcher omits the local public assets directory.",
+    "pending": "Completed standalone artifact, shipped dependency and security audit, exact license notices, and browser verification of all seven routes."
+  },
+  "proposed_public_inventory": {
+    "include_only": [
+      "Showcase-mode frontend server and required browser assets",
+      "Approved project text and historical metric summaries labeled as recorded evidence",
+      "Inter font subsets and matching copyright and OFL text",
+      "Required third-party license and notice files from the target artifact"
+    ],
+    "excluded": [
+      "assets/henhouse.png and replacement farm photographs",
+      "brand/mark.png",
+      "Source or annotated dataset media and any other uncleared graphics",
+      "Backend, inference endpoints, upload controls, checkpoints, ONNX models, datasets, job artifacts, credentials and private metadata"
+    ],
+    "verification": "The retained build is in showcase mode. It fails the current asset exclusions as recorded above."
+  },
+  "required_target_verification": [
+    "Inspect the exact target bundle and generated HTML, including referenced graphics, browser assets and embedded evidence. Verify the inventory exclusions and showcase mode.",
+    "Verify the target serves only the showcase, with no upload or inference endpoints, backend proxy, or browser requests to an inference service.",
+    "Inventory the shipped server, browser, font and native dependencies and supported Node.js runtime. Scan the exact target artifact and resolve any findings that fail the applicable security gate.",
+    "Match all shipped components to their authoritative license and copyright notices, including native components, and complete the obligations identified for that target."
+  ],
+  "preserved_evidence": ["showcase_verification.json", "container_verification.json", "container_advisories_baseline.json", "container_advisories_candidate.json"]
+}

@@ -6,6 +6,7 @@
     "test": "vitest run tests/unit",
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
+    "build:showcase": "node export-showcase.mjs",
     "start": "next start --hostname 127.0.0.1",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",

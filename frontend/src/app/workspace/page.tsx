@@ -14,8 +14,14 @@ import {
 import { useRecent } from "@/hooks/session";
 import { useResource } from "@/hooks/useResource";
 import { api } from "@/lib/api/endpoints";
+import { Recorded } from "@/features/showcase/recorded";
+import { showcase } from "@/lib/evidence/mode";
 
 export default function Page() {
+  return showcase ? <Recorded page="overview" /> : <LocalOverview />;
+}
+
+function LocalOverview() {
   const { backend } = useConnection();
   const evidence = useResource(api.benchmarks);
   const recent = useRecent();

@@ -16,6 +16,7 @@ import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { useBackend } from "@/hooks/useBackend";
+import { showcase } from "@/lib/evidence/mode";
 import { Brand } from "./brand";
 
 const paths = [
@@ -53,7 +54,22 @@ export function ThemeButton() {
 }
 
 export function Shell({ children }: { children: ReactNode }) {
+  return showcase ? <Frame>{children}</Frame> : <ConnectedShell>{children}</ConnectedShell>;
+}
+
+function ConnectedShell({ children }: { children: ReactNode }) {
   const connection = useBackend();
+  return (
+    <Connection.Provider value={connection}>
+      <Frame backendStatus={connection.backend.status}>{children}</Frame>
+    </Connection.Provider>
+  );
+}
+
+function Frame({ children, backendStatus }: {
+  children: ReactNode;
+  backendStatus?: ReturnType<typeof useBackend>["backend"]["status"];
+}) {
   const current = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   const [mobile, setMobile] = useState(false);
@@ -62,9 +78,8 @@ export function Shell({ children }: { children: ReactNode }) {
     ready: "API ready",
     waiting: "Model unavailable",
     offline: "API offline",
-  }[connection.backend.status];
+  }[backendStatus ?? "offline"];
   return (
-    <Connection.Provider value={connection}>
       <div className={`workspace ${collapsed ? "collapsed" : ""}`}>
         <a className="skip-link" href="#workspace-main">
           Skip to content
@@ -111,7 +126,6 @@ export function Shell({ children }: { children: ReactNode }) {
               </div>
             ))}
           </nav>
-          <div className="sidebar-scene" aria-hidden="true" />
         </aside>
         <div className="workspace-body">
           <header className="topbar">
@@ -129,10 +143,10 @@ export function Shell({ children }: { children: ReactNode }) {
             </span>
             <Link
               href="/workspace/system"
-              className={`connection ${connection.backend.status}`}
+              className={`connection ${backendStatus ?? ""}`}
             >
               <span className="dot" />
-              {status}
+              {backendStatus ? status : "Standalone showcase"}
             </Link>
             <ThemeButton />
           </header>
@@ -141,6 +155,5 @@ export function Shell({ children }: { children: ReactNode }) {
           </main>
         </div>
       </div>
-    </Connection.Provider>
   );
 }

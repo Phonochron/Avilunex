@@ -221,14 +221,12 @@ button:disabled {
   color: var(--accent);
 }
 .hero {
-  display: grid;
-  grid-template-columns: 1fr 1.17fr;
-  align-items: center;
-  gap: clamp(28px, 5vw, 85px);
-  padding: clamp(55px, 7vw, 100px) 0;
+  padding: clamp(42px, 6vw, 80px) 0;
+  text-align: center;
 }
 .hero-copy {
-  min-width: 0;
+  max-width: 54rem;
+  margin-inline: auto;
 }
 .hero h1 {
   margin: 1.15rem 0;
@@ -240,39 +238,17 @@ button:disabled {
   color: var(--accent);
 }
 .hero-description {
-  max-width: 32ch;
+  max-width: 50ch;
+  margin-inline: auto;
   color: var(--muted);
   font-size: 1.03rem;
 }
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.6rem;
   margin-top: 1.8rem;
-}
-.hero-media {
-  position: relative;
-  isolation: isolate;
-  margin: 0;
-  min-height: 360px;
-  aspect-ratio: 1.27;
-  border-radius: 1.15rem;
-  overflow: hidden;
-  border: 1px solid var(--line);
-}
-.hero-media img {
-  object-fit: cover;
-}
-.hero-media figcaption {
-  position: absolute;
-  bottom: 1rem;
-  left: 1rem;
-  max-width: calc(100% - 2rem);
-  padding: 0.32rem 0.6rem;
-  background: #0b1516e8;
-  color: #eef7f3;
-  font: 0.68rem var(--mono);
-  border-radius: 0.33rem;
 }
 .evidence-band,
 .capabilities {
@@ -382,6 +358,7 @@ button:disabled {
   --sidebar-width: 78px;
 }
 .sidebar {
+  align-self: start;
   height: 100dvh;
   position: sticky;
   top: 0;
@@ -402,13 +379,6 @@ button:disabled {
 .sidebar-toggle {
   width: 2rem;
   height: 2rem;
-}
-.sidebar-scene {
-  flex: 1 0 145px;
-  margin: auto -1rem -1rem;
-  background:
-    linear-gradient(180deg, var(--chrome), transparent 66%),
-    url("/assets/henhouse.png") 59% 65% / cover;
 }
 .nav-caption {
   color: var(--muted);
@@ -495,8 +465,7 @@ button:disabled {
 .collapsed .nav-caption,
 .collapsed .nav-label,
 .collapsed .nav-group::before,
-.collapsed .sidebar nav a::after,
-.collapsed .sidebar-scene {
+.collapsed .sidebar nav a::after {
   display: none;
 }
 .workspace-body {
@@ -894,12 +863,6 @@ summary {
   .landing-inner {
     width: calc(100% - 48px);
   }
-  .hero {
-    gap: 24px;
-  }
-  .hero-media {
-    min-height: 300px;
-  }
   .workspace {
     --sidebar-width: 196px;
   }
@@ -921,6 +884,7 @@ summary {
     position: fixed;
     z-index: 9;
     inset: 64px auto 0 0;
+    max-height: calc(100dvh - 64px);
     width: min(260px, 85vw);
     height: auto;
     overflow: auto;
@@ -942,19 +906,8 @@ summary {
   .collapsed .nav-caption,
   .collapsed .nav-label,
   .collapsed .nav-group::before,
-  .collapsed .sidebar nav a[aria-current="page"]::after,
-  .collapsed .sidebar-scene {
+  .collapsed .sidebar nav a[aria-current="page"]::after {
     display: initial;
-  }
-  .hero {
-    grid-template-columns: 1fr;
-  }
-  .hero-break {
-    display: none;
-  }
-  .hero-media {
-    min-height: 0;
-    aspect-ratio: 1.35;
   }
   .nav-inner .wide-link {
     display: none;
@@ -1003,10 +956,28 @@ summary {
 }
 
 /* Shared interaction and surface styles for both themes. */
-.sidebar,
 .topbar,
 .landing-nav {
   background: var(--chrome);
+}
+.sidebar {
+  background:
+    radial-gradient(ellipse 115% 48% at 88% 100%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 76%),
+    radial-gradient(ellipse 80% 32% at 0 92%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 80%),
+    var(--chrome);
+  background-repeat: no-repeat;
+  background-size: 130% 112%, 100% 100%;
+  background-position: 88% 100%, center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar {
+    animation: sidebar-glow 9s ease-in-out infinite alternate;
+  }
+}
+@keyframes sidebar-glow {
+  to {
+    background-position: 40% 84%, center;
+  }
 }
 .dropzone,
 .canvas,
@@ -1016,14 +987,12 @@ summary {
 }
 .panel,
 .entry-link,
-.evidence-band,
-.hero-media {
+.evidence-band {
   box-shadow: 0 6px 22px var(--shadow);
 }
 .panel,
 .entry-link,
-.metric,
-.hero-media {
+.metric {
   border-radius: 1rem;
 }
 .notice.warning,

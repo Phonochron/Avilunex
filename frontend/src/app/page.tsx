@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -13,6 +12,7 @@ import {
 import { Brand } from "@/components/layout/brand";
 import { ThemeButton } from "@/components/layout/shell";
 import { number, percent } from "@/components/ui/primitives";
+import { showcase } from "@/lib/evidence/mode";
 import parity from "../../../reports/optimization/parity_results.json";
 import generalization from "../../../reports/frontend/generalization.json";
 
@@ -89,12 +89,13 @@ export default function Home() {
               <br />
               <em>
                 Understand
-                <br className="hero-break" /> the patterns.
+                {" "}the patterns.
               </em>
             </h1>
             <p className="hero-description">
-              Avilunex turns poultry images and video into visible counts,
-              spatial density, and evidence you can inspect.
+              {showcase
+                ? "Explore historical results from local poultry-vision research."
+                : "Avilunex turns poultry images and video into visible counts, spatial density, and evidence you can inspect."}
             </p>
             <div className="hero-actions">
               <Link className="button primary" href="/workspace">
@@ -108,16 +109,6 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <figure className="hero-media">
-            <Image
-              src="/assets/henhouse.png"
-              alt="Illustration of hens in a research hen house"
-              fill
-              priority
-              sizes="(max-width: 800px) 100vw, 48vw"
-            />
-            <figcaption>Hen house illustration</figcaption>
-          </figure>
         </section>
         <section
           className="evidence-band"
