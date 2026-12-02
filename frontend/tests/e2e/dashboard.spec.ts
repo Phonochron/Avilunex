@@ -357,13 +357,13 @@ test("real video job, persistence, artifacts, playback and source-time seeking",
     });
 });
 
-test("mocked partial, failed and cancelled job states", async ({ page }) => {
+test("mocked partial, failed and cancelled job states", async ({ page, baseURL }) => {
   let status = "PARTIAL";
   let cancelCalled = false;
   const endpoint = `${api}/api/v1/jobs/${jobId}`;
   await page.route(`${endpoint}**`, async (route) => {
     const path = new URL(route.request().url()).pathname;
-    const headers = { "Access-Control-Allow-Origin": "http://127.0.0.1:3000" };
+    const headers = { "Access-Control-Allow-Origin": new URL(baseURL!).origin };
     if (path.endsWith("/result"))
       return route.fulfill({
         status: 404,

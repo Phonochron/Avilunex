@@ -10,6 +10,7 @@ from uuid import uuid4
 
 from avilunex.analytics.engine import Engine
 from avilunex.api.errors import ApiError
+from avilunex.api.security.authorization import authorize_job
 from avilunex.api.services.image_service import analyze_image
 from avilunex.api.services.video_service import browser_playback, validate_video, video_engine
 from avilunex.api.settings import Settings
@@ -53,15 +54,15 @@ class Jobs:
             if job not in self.cancelled and self.store.delete(job):
                 self.repo.delete(job)
 
-    def get(self, job: str) -> dict:
-        self.store.folder(job)
+    def get(self, job: str, owner: str | None = None) -> dict:
         result = self.repo.get(job)
-        if result is None:
-            raise ApiError(404, "Job not found")
+        authorize_job(result, owner)
+        self.store.folder(job)
+        result.pop("owner", None)
         url = f"/api/v1/jobs/{job}"
         return result | {"status_url": url, "result_url": f"{url}/result"}
 
-    def image(self, stream: BinaryIO, visualize: bool) -> dict:
+    def image(self, stream: BinaryIO, visualize: bool, owner: str | None = None) -> dict:
         if not self.image_slot.acquire(blocking=False):
             raise ApiError(503, "Image analysis is busy")
         job = uuid4().hex
@@ -69,7 +70,7 @@ class Jobs:
             with self.guard:
                 self._cleanup()
                 path = self.store.upload(job, stream, "upload.image", self.settings.max_image_bytes)
-                self.repo.create(job, "image", "RUNNING")
+                self.repo.create(job, "image", "RUNNING", owner)
             result = analyze_image(
                 self.analytics, path, path.parent / "output", self.settings.max_pixels, visualize
             )
@@ -93,17 +94,28 @@ class Jobs:
                 self.image_slot.release()
 
     def submit(
-        self, stream: BinaryIO, fps: float, export: bool, browser_export: bool = False
+        self,
+        stream: BinaryIO,
+        fps: float,
+        export: bool,
+        browser_export: bool = False,
+        owner: str | None = None,
     ) -> dict:
+        if fps > self.settings.max_video_fps:
+            raise ApiError(422, "Sampling rate exceeds the service limit")
         with self.guard:
             self._cleanup()
+            if owner is not None and self.repo.has_active_video(owner):
+                raise ApiError(
+                    429, "Finish the active video job first", headers={"Retry-After": "5"}
+                )
             if self.queue.full() or self.closed.is_set():
                 raise ApiError(503, "Video queue is full")
             job = uuid4().hex
             try:
                 path = self.store.upload(job, stream, "upload.mp4", self.settings.max_video_bytes)
                 validate_video(path, self.settings)
-                self.repo.create(job, "video", "QUEUED")
+                self.repo.create(job, "video", "QUEUED", owner)
                 self.cancelled[job] = Event()
                 self.queue.put_nowait((job, path, fps, export, browser_export))
             except Exception:
@@ -111,19 +123,28 @@ class Jobs:
                 self.cancelled.pop(job, None)
                 self.store.delete(job)
                 raise
-            return self.get(job)
+            return self.get(job, owner)
 
-    def cancel(self, job: str) -> dict:
+    def cancel(self, job: str, owner: str | None = None) -> dict:
         with self.guard:
-            state = self.get(job)
+            state = self.get(job, owner)
             event = self.cancelled.get(job)
             if event is not None and state["status"] in {"QUEUED", "RUNNING"}:
                 event.set()
                 self.repo.transition(job, "QUEUED", "CANCELLED", "cancelled")
-            return self.get(job)
+            return self.get(job, owner)
 
     def _work(self) -> None:
+        interval = self.settings.cleanup_interval_seconds
+        next_cleanup = monotonic()
         while not self.closed.is_set():
+            if interval and monotonic() >= next_cleanup:
+                try:
+                    with self.guard:
+                        self._cleanup()
+                except (ApiError, OSError):
+                    LOG.warning("Periodic job retention cleanup could not complete")
+                next_cleanup = monotonic() + interval
             try:
                 job, path, fps, export, browser_export = self.queue.get(timeout=0.2)
             except Empty:

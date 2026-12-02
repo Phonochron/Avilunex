@@ -1,16 +1,27 @@
 "use client";
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { portfolioMode } from "@/lib/api/client";
 
 const key = "avilunex:recent";
 export type Recent = { id: string; kind: "image" | "video"; time: number };
 const empty = "[]";
+let recent = empty;
+let demoRevision: string | null = null;
 function snapshot() {
+  if (portfolioMode) return recent;
   try {
     return localStorage.getItem(key) ?? empty;
   } catch {
     return empty;
   }
+}
+
+export function scopeDemoHistory(revision: string | null) {
+  if (revision === demoRevision) return;
+  demoRevision = revision;
+  recent = empty;
+  window.dispatchEvent(new Event(key));
 }
 function subscribe(callback: () => void) {
   window.addEventListener("storage", callback);
@@ -44,15 +55,14 @@ export function useRecent(): Recent[] {
 export function remember(id: string, kind: Recent["kind"]) {
   try {
     const previous: Recent[] = JSON.parse(snapshot());
-    localStorage.setItem(
-      key,
-      JSON.stringify(
-        [
-          { id, kind, time: Date.now() },
-          ...previous.filter((r) => r.id !== id),
-        ].slice(0, 12),
-      ),
+    const value = JSON.stringify(
+      [
+        { id, kind, time: Date.now() },
+        ...previous.filter((r) => r.id !== id),
+      ].slice(0, 12),
     );
+    if (portfolioMode) recent = value;
+    else localStorage.setItem(key, value);
     window.dispatchEvent(new Event(key));
   } catch {
     /* The current session still works with storage disabled. */

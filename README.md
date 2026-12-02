@@ -2,6 +2,8 @@
 
 Version 0.9.0 passed Phase 8 verification for the trusted local CPU profile. See the [system integration report](reports/phase_08_completion.md).
 
+Phase 9A adds a locked CPU serving environment and a protected portfolio profile for controlled loopback verification. Public inference rights remain unresolved. See [Production runtime](docs/PRODUCTION_RUNTIME.md) and the [Phase 9A report](reports/phase_09a_completion.md).
+
 Computer Vision for Intelligent Poultry Monitoring. Avilunex includes ChickenDet preparation, frozen YOLO11n inference, image and video analytics, and a local dashboard.
 
 The dashboard brings together chicken detection, visible flock counting, spatial density, relative concentration, sampled video intelligence, and a model performance lab. Counts cover birds visible in the input. Density and crowding are image-space indicators without physical area calibration or welfare validation.

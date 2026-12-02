@@ -8,19 +8,14 @@ import numpy as np
 
 from avilunex.analytics.schemas import Detection
 from avilunex.inference.result_adapter import adapt
-from avilunex.training.config import ROOT, sha256
+from avilunex.repository import ROOT, sha256
 
 SELECTION = ROOT / "configs/experiments/selected_model.yaml"
 
 
-def load_selected() -> tuple[dict, Path]:
+def read_selected() -> dict:
     config = json.loads(SELECTION.read_text(encoding="utf-8"))
     selected = config["selected"]
-    checkpoint = (ROOT / selected["checkpoint"].replace("\\", "/")).resolve()
-    if not checkpoint.is_relative_to(ROOT / "artifacts"):
-        raise ValueError("Frozen checkpoint must be within the artifacts directory")
-    if sha256(checkpoint) != selected["checkpoint_sha256"]:
-        raise ValueError("Frozen checkpoint checksum mismatch")
     metadata = config["inference_metadata"]
     if (
         metadata["precision"] != "FP32"
@@ -29,6 +24,17 @@ def load_selected() -> tuple[dict, Path]:
         or config["class_names"] != {"0": "Chicken"}
     ):
         raise ValueError("Unsupported frozen inference contract")
+    return config
+
+
+def load_selected() -> tuple[dict, Path]:
+    config = read_selected()
+    selected = config["selected"]
+    checkpoint = (ROOT / selected["checkpoint"].replace("\\", "/")).resolve()
+    if not checkpoint.is_relative_to(ROOT / "artifacts"):
+        raise ValueError("Frozen checkpoint must be within the artifacts directory")
+    if sha256(checkpoint) != selected["checkpoint_sha256"]:
+        raise ValueError("Frozen checkpoint checksum mismatch")
     return config, checkpoint
 
 

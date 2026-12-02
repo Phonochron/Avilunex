@@ -25,6 +25,7 @@ import {
   uploadIssue,
 } from "@/lib/api/endpoints";
 import { ApiError, errorMessage } from "@/lib/api/errors";
+import { portfolioMode } from "@/lib/api/client";
 
 export function VideoWorkspace() {
   const { backend } = useConnection();
@@ -161,7 +162,7 @@ export function VideoWorkspace() {
               >
                 <option value={0.5}>Eco · 0.5 FPS</option>
                 <option value={2}>Standard · 2 FPS</option>
-                <option value={5}>Detailed · 5 FPS</option>
+                {!portfolioMode && <option value={5}>Detailed · 5 FPS</option>}
               </select>
             </label>
             <button

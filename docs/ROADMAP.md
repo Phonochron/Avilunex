@@ -64,6 +64,7 @@ All phases after Phase 0 require separate authorization. Deliverables and gates 
 - Dependencies: Phase 8.
 - Deliverables: Deployment documentation and portfolio.
 - Quality gate: Approval, operational checks and evidence review.
+- Phase 9A records production CPU and protected demo evidence. Public inference authorization is unresolved, and public deployment remains a separate decision. [Phase 9A report](../reports/phase_09a_completion.md)
 
 ## Accelerated MVP path
 After approval, proceed 1 ? 2 ? 4 ? 6 ? 7 ? targeted integration from 8. Defer Phase 3 advanced benchmarking and Phase 5 video; retain a held-out baseline evaluation and explicit limitations. Deployment remains a separate authorized decision.

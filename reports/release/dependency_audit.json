@@ -1,0 +1,332 @@
+{
+  "reviewed_on": "2026-12-02",
+  "locked_cpu_production": {
+    "command": "uv --no-cache audit --locked --only-group production --output-format json",
+    "exit_code": 0,
+    "packages_audited": 26,
+    "findings": 0,
+    "adverse_statuses": 0,
+    "installed_inventory": {
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "avilunex": "0.9.0",
+      "click": "8.5.1",
+      "coloredlogs": "15.0.1",
+      "fastapi": "0.165.0",
+      "flatbuffers": "25.12.19",
+      "h11": "0.16.0",
+      "humanfriendly": "10.0",
+      "idna": "3.20",
+      "mpmath": "1.3.0",
+      "numpy": "2.4.6",
+      "onnxruntime": "1.23.2",
+      "opencv-python-headless": "5.1.0.95",
+      "opentelemetry-api": "1.45.2",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "protobuf": "7.36.2",
+      "pydantic": "2.14.4",
+      "pydantic_core": "2.50.5",
+      "pyreadline3": "3.5.6",
+      "python-multipart": "0.0.34",
+      "starlette": "1.10.0",
+      "sympy": "1.14.0",
+      "typing_extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "uvicorn": "0.55.0"
+    },
+    "non_production_imports": []
+  },
+  "npm_production": {
+    "command": "npm audit --omit=dev --json --offline=false",
+    "exit_code": 0,
+    "findings": 0,
+    "npm_report_production_count": 80
+  },
+  "nonserving_profiles": {
+    "onnx_export": {
+      "command": "uv --no-cache audit --locked --only-group onnx-export --output-format json",
+      "exit_code": 1,
+      "audited_packages": 5,
+      "vulnerabilities": 12,
+      "adverse_statuses": 0,
+      "findings": [
+        {
+          "id": "GHSA-48m4-24cq-37qf",
+          "package": "onnx",
+          "installed": "1.20.1",
+          "affected_ranges": [
+            "<= 1.21.0"
+          ],
+          "severity": "medium",
+          "fixed_versions": [
+            "1.22.0"
+          ],
+          "advisory_component": "ONNX: Out-of-Bounds Read in RNN/GRU/LSTM Shape Inference (Old Opsets, Missing Rank Check)",
+          "reachable_in_cpu_serving": false,
+          "mitigation": "Excluded from the serving environment. Keep it in a trusted offline export workflow. Recheck parity before updating the exporter.",
+          "source": "https://github.com/advisories/GHSA-48m4-24cq-37qf"
+        },
+        {
+          "id": "GHSA-6pwm-x34p-fvj2",
+          "package": "onnx",
+          "installed": "1.20.1",
+          "affected_ranges": [
+            ">= 1.2.1, <= 1.21.0"
+          ],
+          "severity": "medium",
+          "fixed_versions": [
+            "1.22.0"
+          ],
+          "advisory_component": "ONNX: Out-of-bounds read in ConvTranspose shape inference via undersized weight rank",
+          "reachable_in_cpu_serving": false,
+          "mitigation": "Excluded from the serving environment. Keep it in a trusted offline export workflow. Recheck parity before updating the exporter.",
+          "source": "https://github.com/advisories/GHSA-6pwm-x34p-fvj2"
+        },
+        {
+          "id": "GHSA-m4pr-6v3c-6fgr",
+          "package": "onnx",
+          "installed": "1.20.1",
+          "affected_ranges": [
+            ">= 1.4.0, <= 1.21.0"
+          ],
+          "severity": "medium",
+          "fixed_versions": [
+            "1.22.0"
+          ],
+          "advisory_component": "ONNX: Null Pointer Dereference in ScanInferenceFunction Due to Missing Required Attribute",
+          "reachable_in_cpu_serving": false,
+          "mitigation": "Excluded from the serving environment. Keep it in a trusted offline export workflow. Recheck parity before updating the exporter.",
+          "source": "https://github.com/advisories/GHSA-m4pr-6v3c-6fgr"
+        },
+        {
+          "id": "GHSA-q69g-f4f5-v8m7",
+          "package": "onnx",
+          "installed": "1.20.1",
+          "affected_ranges": [
+            "<= 1.21.0"
+          ],
+          "severity": "medium",
+          "fixed_versions": [
+            "1.22.0"
+          ],
+          "advisory_component": "ONNX: Denial of service via unchecked expansion of packed sub-byte tensors in ONNX Python APIs",
+          "reachable_in_cpu_serving": false,
+          "mitigation": "Excluded from the serving environment. Keep it in a trusted offline export workflow. Recheck parity before updating the exporter.",
+          "source": "https://github.com/advisories/GHSA-q69g-f4f5-v8m7"
+        },
+        {
+          "id": "GHSA-hqmj-h5c6-369m",
+          "package": "onnx",
+          "installed": "1.20.1",
+          "affected_ranges": [
+            "<= 1.20.1"
+          ],
+          "severity": "high",
+          "fixed_versions": [
+            "1.21.0rc1"
+          ],
+          "advisory_component": "ONNX Untrusted Model Repository Warnings Suppressed by silent=True in onnx.hub.load() \u2014 Silent Supply-Chain Attack",
+          "reachable_in_cpu_serving": false,
+          "mitigation": "Excluded from the serving environment. Keep it in a trusted offline export workflow. Recheck parity before updating the exporter.",
+          "source": "https://github.com/advisories/GHSA-hqmj-h5c6-369m"
+        },
+        {
+          "id": "GHSA-p433-9wv8-28xj",
+          "package": "onnx",
+          "installed": "1.20.1",
+          "affected_ranges": [
+            "< 1.21.0"
+          ],
+          "severity": "medium",
+          "fixed_versions": [
+            "1.21.0"
+          ],
+          "advisory_component": "ONNX: External Data Symlink Traversal",
+          "reachable_in_cpu_serving": false,
+          "mitigation": "Excluded from the serving environment. Keep it in a trusted offline export workflow. Recheck parity before updating the exporter.",
+          "source": "https://github.com/advisories/GHSA-p433-9wv8-28xj"
+        },
+        {
+          "id": "GHSA-3r9x-f23j-gc73",
+          "package": "onnx",
+          "installed": "1.20.1",
+          "affected_ranges": [
+            "<= 1.20.0"
+          ],
+          "severity": "high",
+          "fixed_versions": [
+            "1.21.0"
+          ],
+          "advisory_component": "onnx Vulnerable to Path Traversal via Symlink",
+          "reachable_in_cpu_serving": false,
+          "mitigation": "Excluded from the serving environment. Keep it in a trusted offline export workflow. Recheck parity before updating the exporter.",
+          "source": "https://github.com/advisories/GHSA-3r9x-f23j-gc73"
+        },
+        {
+          "id": "GHSA-538c-55jv-c5g9",
+          "package": "onnx",
+          "installed": "1.20.1",
+          "affected_ranges": [
+            "<= 1.20.1"
+          ],
+          "severity": "high",
+          "fixed_versions": [
+            "1.21.0"
+          ],
+          "advisory_component": "ONNX: Malicious ONNX models can crash servers by exploiting unprotected object settings.",
+          "reachable_in_cpu_serving": false,
+          "mitigation": "Excluded from the serving environment. Keep it in a trusted offline export workflow. Recheck parity before updating the exporter.",
+          "source": "https://github.com/advisories/GHSA-538c-55jv-c5g9"
+        },
+        {
+          "id": "GHSA-cmw6-hcpp-c6jp",
+          "package": "onnx",
+          "installed": "1.20.1",
+          "affected_ranges": [
+            "<= 1.20.1"
+          ],
+          "severity": "medium",
+          "fixed_versions": [
+            "1.21.0"
+          ],
+          "advisory_component": "ONNX: Arbitrary File Read via ExternalData Hardlink Bypass in ONNX load",
+          "reachable_in_cpu_serving": false,
+          "mitigation": "Excluded from the serving environment. Keep it in a trusted offline export workflow. Recheck parity before updating the exporter.",
+          "source": "https://github.com/advisories/GHSA-cmw6-hcpp-c6jp"
+        },
+        {
+          "id": "GHSA-hwpq-hmq9-wj77",
+          "package": "onnx",
+          "installed": "1.20.1",
+          "affected_ranges": [
+            ">= 1.9.0, < 1.22.0"
+          ],
+          "severity": "medium",
+          "fixed_versions": [
+            "1.22.0"
+          ],
+          "advisory_component": "ONNX has Null Pointer Dereference in Upsample Version Converter Adapter (Zero Inputs)",
+          "reachable_in_cpu_serving": false,
+          "mitigation": "Excluded from the serving environment. Keep it in a trusted offline export workflow. Recheck parity before updating the exporter.",
+          "source": "https://github.com/advisories/GHSA-hwpq-hmq9-wj77"
+        },
+        {
+          "id": "GHSA-p893-rvq9-2xf9",
+          "package": "onnx",
+          "installed": "1.20.1",
+          "affected_ranges": [
+            ">= 1.3.0, <= 1.21.0"
+          ],
+          "severity": "low",
+          "fixed_versions": [
+            "1.22.0"
+          ],
+          "advisory_component": "ONNX: Heap-Buffer-Overflow READ in Gemm Version Converter Adapter via Undersized Input Shape",
+          "reachable_in_cpu_serving": false,
+          "mitigation": "Excluded from the serving environment. Keep it in a trusted offline export workflow. Recheck parity before updating the exporter.",
+          "source": "https://github.com/advisories/GHSA-p893-rvq9-2xf9"
+        },
+        {
+          "id": "GHSA-q56x-g2fj-4rj6",
+          "package": "onnx",
+          "installed": "1.20.1",
+          "affected_ranges": [
+            "<= 1.20.1"
+          ],
+          "severity": "high",
+          "fixed_versions": [
+            "1.21.0"
+          ],
+          "advisory_component": "ONNX: TOCTOU arbitrary file read/write in save_external_dat ",
+          "reachable_in_cpu_serving": false,
+          "mitigation": "Excluded from the serving environment. Keep it in a trusted offline export workflow. Recheck parity before updating the exporter.",
+          "source": "https://github.com/advisories/GHSA-q56x-g2fj-4rj6"
+        }
+      ]
+    },
+    "research_training_cuda": {
+      "command": "uv --no-cache audit --locked --only-group training --only-group dev --only-group api --only-group onnx-cuda --output-format json",
+      "exit_code": 1,
+      "audited_packages": 162,
+      "vulnerabilities": 4,
+      "adverse_statuses": 0,
+      "findings": [
+        {
+          "id": "GHSA-rrmf-rvhw-rf47",
+          "package": "torch",
+          "installed": "2.9.1+cu128",
+          "affected_ranges": [
+            "<= 2.12.1"
+          ],
+          "severity": "low",
+          "fixed_versions": [
+            "2.13.0"
+          ],
+          "advisory_component": "PyTorch is vulnerable to memory corruption through its torch.jit.script function",
+          "reachable_in_cpu_serving": false,
+          "mitigation": "Excluded from the serving environment. Restrict local research to trusted inputs and frozen artifacts. Review compatible patched builds before releasing the profile.",
+          "source": "https://github.com/advisories/GHSA-rrmf-rvhw-rf47"
+        },
+        {
+          "id": "GHSA-qfhq-4f3w-5fph",
+          "package": "torch",
+          "installed": "2.9.1+cu128",
+          "affected_ranges": [
+            "< 2.10.0"
+          ],
+          "severity": "low",
+          "fixed_versions": [
+            "2.10.0"
+          ],
+          "advisory_component": "PyTorch is vulnerable to memory corruption through its torch.lstm_cell function",
+          "reachable_in_cpu_serving": false,
+          "mitigation": "Excluded from the serving environment. Restrict local research to trusted inputs and frozen artifacts. Review compatible patched builds before releasing the profile.",
+          "source": "https://github.com/advisories/GHSA-qfhq-4f3w-5fph"
+        },
+        {
+          "id": "PYSEC-2026-139",
+          "package": "torch",
+          "installed": "2.9.1+cu128",
+          "affected_ranges": [
+            "<=2.10.0"
+          ],
+          "severity": "high (CVSS 7.8, scored from published CVSS v3 vector)",
+          "fixed_versions": [],
+          "advisory_component": "PyTorch PT2 deserialization",
+          "reachable_in_cpu_serving": false,
+          "mitigation": "Excluded from the serving environment. Restrict local research to trusted inputs and frozen artifacts. Review compatible patched builds before releasing the profile.",
+          "source": "https://raw.githubusercontent.com/pypa/advisory-database/main/vulns/torch/PYSEC-2026-139.yaml"
+        },
+        {
+          "id": "GHSA-63cw-57p8-fm3p",
+          "package": "torch",
+          "installed": "2.9.1+cu128",
+          "affected_ranges": [
+            "< 2.10.0"
+          ],
+          "severity": "high",
+          "fixed_versions": [
+            "2.10.0"
+          ],
+          "advisory_component": "PyTorch Vulnerable to Remote Code Execution via Untrusted Checkpoint Files",
+          "reachable_in_cpu_serving": false,
+          "mitigation": "Excluded from the serving environment. Restrict local research to trusted inputs and frozen artifacts. Review compatible patched builds before releasing the profile.",
+          "source": "https://github.com/advisories/GHSA-63cw-57p8-fm3p"
+        }
+      ]
+    }
+  },
+  "native_scope": {
+    "opencv_ffmpeg": {
+      "avcodec": "63.1.102",
+      "avformat": "63.1.102",
+      "avutil": "61.1.102"
+    },
+    "sqlite": "3.45.1",
+    "external_ffmpeg_test_build": "Gyan 9.0.2 essentials; optional VP9 export of service-generated MP4",
+    "upstream_security": "https://www.ffmpeg.org/security.html",
+    "limitations": "Checked installed versions and upstream FFmpeg security listings. No complete native wheel SBOM or CVE mapping exists for this target. Require verified native package inventory, current host platform patches and decoder process isolation before public use. The Python/npm scans do not cover an operating-system codec stack."
+  }
+}

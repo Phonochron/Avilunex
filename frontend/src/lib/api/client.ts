@@ -1,12 +1,18 @@
 import { ApiError } from "./errors";
 
-const base = new URL(
-  process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8000",
-);
+const configuredBase = process.env.NEXT_PUBLIC_API_BASE_URL;
+export const portfolioMode = configuredBase === "/";
+export const demoExpired = "avilunex:demo-expired";
+
+function apiOrigin() {
+  return portfolioMode
+    ? window.location.origin
+    : new URL(configuredBase ?? "http://127.0.0.1:8000").origin;
+}
 const artifactPath =
   /^\/api\/v1\/jobs\/[a-f0-9]{32}\/artifacts\/[a-z_]+\.(jpg|json|jsonl|csv|mp4|webm)$/;
 
-export function artifactUrl(reference: string, origin = base.origin): string {
+export function artifactUrl(reference: string, origin = apiOrigin()): string {
   const url = new URL(reference, origin);
   if (
     url.origin !== origin ||
@@ -30,14 +36,21 @@ async function fetchChecked(
   const signal = init.signal
     ? AbortSignal.any([deadline, init.signal])
     : deadline;
+  const headers = new Headers(init.headers);
+  if (portfolioMode && !["GET", "HEAD"].includes(init.method ?? "GET")) {
+    headers.set("X-Avilunex-CSRF", "1");
+  }
   const response = await fetch(url, {
     ...init,
+    headers,
     signal,
     cache: "no-store",
     redirect: "error",
-    credentials: "omit",
+    credentials: portfolioMode ? "same-origin" : "omit",
   });
   if (!response.ok) {
+    if (portfolioMode && response.status === 401)
+      window.dispatchEvent(new Event(demoExpired));
     const body = await response.json().catch(() => null);
     const message = body?.error?.message;
     throw new ApiError(
@@ -56,7 +69,7 @@ export async function request<T>(
   timeout = 8000,
 ): Promise<T> {
   const response = await fetchChecked(
-    new URL(path, base.origin),
+    new URL(path, apiOrigin()),
     init,
     timeout,
   );

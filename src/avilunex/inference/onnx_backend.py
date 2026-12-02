@@ -8,23 +8,42 @@ from time import perf_counter
 import numpy as np
 
 from avilunex.analytics.schemas import Detection
-from avilunex.inference.detector import load_selected
+from avilunex.inference.detector import load_selected, read_selected
 from avilunex.inference.postprocessing import postprocess
 from avilunex.inference.preprocessing import preprocess
-from avilunex.training.config import sha256
+from avilunex.repository import ROOT, sha256
+
+
+def verify_provisioned(path: Path) -> dict:
+    frozen = read_selected()
+    evidence = json.loads(
+        (ROOT / "reports/optimization/runtime_selection.json").read_text(encoding="utf-8")
+    )["export"]
+    manifest = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
+    if (
+        evidence["source_sha256"] != frozen["selected"]["checkpoint_sha256"]
+        or manifest["source_sha256"] != evidence["source_sha256"]
+        or manifest["onnx_sha256"] != evidence["onnx_sha256"]
+        or sha256(path) != evidence["onnx_sha256"]
+    ):
+        raise ValueError("Provisioned ONNX artifact identity mismatch")
+    return manifest
 
 
 class OnnxBackend:
-    def __init__(self, path: Path, device: str, threads: int) -> None:
+    def __init__(self, path: Path, device: str, threads: int, *, provisioned: bool = False) -> None:
         import onnxruntime as ort
 
-        frozen, _ = load_selected()
+        frozen = read_selected() if provisioned else load_selected()[0]
         selected = frozen["selected"]
-        manifest = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
-        if manifest["source_sha256"] != selected["checkpoint_sha256"] or manifest[
-            "onnx_sha256"
-        ] != sha256(path):
-            raise ValueError("ONNX artifact identity mismatch")
+        if provisioned:
+            manifest = verify_provisioned(path)
+        else:
+            manifest = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
+            if manifest["source_sha256"] != selected["checkpoint_sha256"] or manifest[
+                "onnx_sha256"
+            ] != sha256(path):
+                raise ValueError("ONNX artifact identity mismatch")
         if device not in {"cpu", "cuda"}:
             raise ValueError("Unsupported ONNX device")
         provider = {"cpu": "CPUExecutionProvider", "cuda": "CUDAExecutionProvider"}[device]

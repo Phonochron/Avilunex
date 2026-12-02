@@ -6,7 +6,7 @@ from pathlib import Path
 from pydantic import BaseModel, Field
 
 from avilunex.inference.backend import RUNTIME
-from avilunex.training.config import ROOT
+from avilunex.repository import ROOT
 
 
 class Settings(BaseModel):
@@ -22,10 +22,13 @@ class Settings(BaseModel):
     queue_capacity: int = Field(gt=0)
     quota_bytes: int = Field(gt=0)
     retention_seconds: int = Field(gt=0)
+    max_video_fps: float = Field(default=5, ge=0.5, le=5)
+    cleanup_interval_seconds: int | None = Field(default=None, gt=0)
 
     @classmethod
-    def load(cls) -> "Settings":
-        return cls(**json.loads((ROOT / "configs/api/default.yaml").read_text(encoding="utf-8")))
+    def load(cls, profile: str = "local") -> "Settings":
+        name = "portfolio.yaml" if profile == "portfolio" else "default.yaml"
+        return cls(**json.loads((ROOT / "configs/api" / name).read_text(encoding="utf-8")))
 
 
 def runtime_defaults(device: str | None = None) -> dict:

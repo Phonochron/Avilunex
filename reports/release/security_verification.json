@@ -1,0 +1,30 @@
+{
+  "scope": "Controlled single-process Windows loopback and HTTPS-cookie integration tests",
+  "session": {
+    "identifier": "Opaque 32-byte random token in HttpOnly SameSite=Strict cookie",
+    "secure": "Required for HTTPS origins and verified by TestClient. Browser suite uses explicit local HTTP.",
+    "server_state": "SHA-256 token key, session owner and fixed 30-minute expiry",
+    "tests": ["missing and invalid credentials", "successful login", "token rotation", "logout and revocation", "expired session", "origin and CSRF requirements", "login throttling"]
+  },
+  "ownership": {
+    "controls": "Private/unknown/foreign job IDs return the same 404 after sign-in. Authorization precedes artifact resolution.",
+    "tests": ["own image and video results", "foreign status, result and cancellation denial", "foreign image and video artifact and Range denial", "legacy unowned job denial", "authorized HTTP 206 and no-store"]
+  },
+  "quotas": {
+    "submission": "10 images and 2 videos per session/hour, 40 images and 8 videos globally/hour, and 1 active video per session",
+    "response": "HTTP 429 and Retry-After",
+    "tests": ["submission limits", "global limits across session rotation", "5 MB image and 25 MB video body guards", "2 FPS cap", "running job stays accessible", "periodic expiry after completion"]
+  },
+  "inherited_controls": ["bounded multipart slots", "bounded worker queue", "serialized inference", "decoded pixel and duration limits", "artifact allowlist and path resolution", "global storage quota"],
+  "restart": "Revokes all in-memory sessions and limits. SQLite owner rows persist and interrupted jobs are recovered.",
+  "protected_browser": {
+    "browser": "Microsoft Edge",
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "profile": "Production-build dashboard and actual ONNX CPU API behind a same-origin local gateway",
+    "media": "One local ChickenDet validation image and a six-second stream-copy segment of a verified NESTLER remux",
+    "checks": ["public benchmark page", "anonymous denial", "real image and video uploads", "independent browser contexts", "authenticated native WebM playback and seeking", "CSV download", "foreign image and recording artifact denial", "logout"]
+  },
+  "limits": ["No per-session byte reservation", "No distributed rate limiter", "Video work and disk limits are cooperative", "Native decoder sandbox and HTTPS gateway validation are pending on the deployment host"]
+}

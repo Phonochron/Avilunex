@@ -9,7 +9,7 @@ from pathlib import Path
 from avilunex.analytics.engine import Engine
 from avilunex.api.errors import ApiError
 from avilunex.api.settings import Settings
-from avilunex.training.config import ROOT
+from avilunex.repository import ROOT
 from avilunex.video.decoder import Decoder
 from avilunex.video.engine import VideoEngine
 from avilunex.video.schemas import VideoSettings

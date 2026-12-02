@@ -36,3 +36,5 @@ flowchart LR
 
 ## Dependency decision
 Use uv with `uv.lock` and Python 3.11 for the project-local environment. The lock is consistent with `pyproject.toml`. The Phase 0 environment and development tools were also verified in a clean Windows installation. Conda is not the selected project environment manager.
+
+Phase 9A adds a clean `production` dependency group for ONNX CPU serving and a [protected portfolio profile](DEMO_ACCESS_SPEC.md) with a private API listener, server-side sessions and job ownership in SQLite. The [runtime guide](PRODUCTION_RUNTIME.md) describes the local verification topology and the target-host requirements.

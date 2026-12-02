@@ -25,7 +25,10 @@ def register_errors(app: FastAPI) -> None:
         detail = error.detail if isinstance(error, ApiError) else "Request could not be processed"
         if error.status_code == 400 and str(error.detail) == "Upload too large":
             return error_response(413, "Upload too large")
-        return error_response(error.status_code, detail)
+        response = error_response(error.status_code, detail)
+        if error.headers:
+            response.headers.update(error.headers)
+        return response
 
     @app.exception_handler(RequestValidationError)
     async def validation_error(_: Request, __: RequestValidationError) -> JSONResponse:

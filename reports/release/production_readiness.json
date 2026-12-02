@@ -1,0 +1,189 @@
+{
+  "version": "0.9.0",
+  "starting_commit": "73f9664d43a7e516d2f600255504acdbca6d853b",
+  "verification_scope": "Controlled Windows x86_64 loopback. Target hosting platform and native isolation are deployment prerequisites.",
+  "phase_09a_technical_gate": "PASS",
+  "technical_readiness_for_hosting": "CONDITIONAL",
+  "public_inference_authorization": "UNRESOLVED",
+  "candidate": "B",
+  "verification": {
+    "python": {"passed": 103, "failed": 0, "skipped": 0, "blocked": 0},
+    "frontend_unit": {"passed": 7, "failed": 0, "skipped": 0, "blocked": 0},
+    "edge_playwright_local": {"passed": 7, "failed": 0, "skipped": 0, "blocked": 0},
+    "edge_playwright_portfolio": {"passed": 1, "failed": 0, "skipped": 0, "blocked": 0},
+    "production_builds": ["local", "portfolio"],
+    "npm_clean_install_packages": 451
+  },
+  "clean_python": {
+    "version": "3.11.9",
+    "uv": "0.13.10",
+    "exit_code": 0,
+    "command": "uv --no-cache sync --locked --no-default-groups --group production",
+    "python_lock_check_exit_code": 0,
+    "installed_packages": 28,
+    "production_environment_bytes": 280224087,
+    "existing_research_site_packages_bytes": 5611714120,
+    "byte_count_scope": "Sum of logical file lengths. Existing research figure scopes to site-packages; production figure covers the entire new venv.",
+    "provider": "CPUExecutionProvider"
+  },
+  "frozen_contract": {
+    "architecture": "YOLO11n",
+    "image_size": 640,
+    "precision": "FP32",
+    "confidence": 0.45,
+    "nms_iou": 0.5,
+    "max_det": 150,
+    "classes": {
+      "0": "Chicken"
+    },
+    "checkpoint_sha256": "73ede7bc2c4aca8aa333985737db81072524564637a038d6677826546cfc4359",
+    "onnx_sha256": "b1634d812acd9a4a179b24373b39845658726d6e312633171bc64da8f9cc071e",
+    "approved_local_copy_startup_exit_code": 0,
+    "clean_runtime_requires_checkpoint": false,
+    "authorized_artifact_channel": "UNRESOLVED"
+  },
+  "parity": {
+    "protocol": "Two deterministically chosen ChickenDet validation images from different camera groups and two verified local NESTLER remuxes. Compare frozen ONNX CPU and exact analytics fields; omit timing columns. Samples cover software parity, not field counting accuracy.",
+    "fixtures": [
+      {
+        "image_sha256": "177acd9cd80224099ee96c21a4a101aae7651790ee23f08969905a0e26c7b2fe",
+        "decoded_image_sha256": "306073f95c68b40bae8e62ee2162064d0cd047291d13f1e4ec9e01b5f51a5a01",
+        "video_sha256": "ff365264b28127fa7d67620ee25dcfb95860b0c66c5cd7fb10a1f8c54d82c2c5",
+        "detections": 22,
+        "grid_total": 22,
+        "video_sample_frames": 61,
+        "parity_mismatches": [],
+        "phase8_profile_timings": {
+          "startup_seconds": 1.3200316999864299,
+          "image_ms": 855.734200013103,
+          "video_seconds": 21.443136799993226
+        },
+        "production_profile_timings": {
+          "startup_seconds": 0.41608029999770224,
+          "image_ms": 327.01110001653433,
+          "video_seconds": 18.167863899987424
+        }
+      },
+      {
+        "image_sha256": "d1132cb523541b04964b484f2380076ca686ad39a27b288e4b0e43ddb27ae80a",
+        "decoded_image_sha256": "d47c6443564d020b0ac34c044b1d21ab8f6d58e21fcbf793ca7a644be76b6659",
+        "video_sha256": "8c1351efd1f208f8f9fd8193bd5938b263b81bd58a0d600298a210b26e54c349",
+        "detections": 29,
+        "grid_total": 29,
+        "video_sample_frames": 140,
+        "parity_mismatches": [],
+        "phase8_profile_timings": {
+          "startup_seconds": 0.3887864999996964,
+          "image_ms": 226.06839999207295,
+          "video_seconds": 9.030631200002972
+        },
+        "production_profile_timings": {
+          "startup_seconds": 0.28176680000615306,
+          "image_ms": 119.97129998053424,
+          "video_seconds": 9.629558200016618
+        }
+      }
+    ]
+  },
+  "http_loopback": {
+    "protocol": "Sequential profiles with same production interpreter and fixtures, 10 analysis requests per profile, MP4 exported without WebM companion for comparable measurements. Timings include HTTP and request handling. Peak RSS is request sampled. Single trial.",
+    "phase8_historical_sequential_image_p95_ms": 370,
+    "phase8_historical_image_requests": 50,
+    "workloads": [
+      {
+        "profile": "local",
+        "peak_sampled_rss_mib": 434.67578125,
+        "retry_after_seconds": null,
+        "metrics": {
+          "image": {
+            "count": 10,
+            "median_ms": 117.18119999568444,
+            "p95_ms": 251.72880000900477
+          },
+          "job_status": {
+            "count": 15,
+            "median_ms": 4.00619997526519,
+            "p95_ms": 11.75199999124743
+          },
+          "video_submission": {
+            "count": 1,
+            "median_ms": 146.72680001240224,
+            "p95_ms": 146.72680001240224
+          },
+          "video_poll": {
+            "count": 13,
+            "median_ms": 8.215700014261529,
+            "p95_ms": 13.10630000079982
+          },
+          "video_result": {
+            "count": 1,
+            "median_ms": 17.152199987322092,
+            "p95_ms": 17.152199987322092
+          },
+          "artifact_range": {
+            "count": 15,
+            "median_ms": 6.848899996839464,
+            "p95_ms": 83.57930000056513
+          }
+        }
+      },
+      {
+        "profile": "portfolio",
+        "peak_sampled_rss_mib": 414.47265625,
+        "retry_after_seconds": 3599,
+        "metrics": {
+          "login": {
+            "count": 1,
+            "median_ms": 2.141700009815395,
+            "p95_ms": 2.141700009815395
+          },
+          "session_status": {
+            "count": 15,
+            "median_ms": 1.4605000033043325,
+            "p95_ms": 1.9788999925367534
+          },
+          "image": {
+            "count": 10,
+            "median_ms": 116.50759998883586,
+            "p95_ms": 228.55850000632927
+          },
+          "job_status": {
+            "count": 15,
+            "median_ms": 4.22999999136664,
+            "p95_ms": 11.267199995927513
+          },
+          "image_quota": {
+            "count": 1,
+            "median_ms": 1.8238999764434993,
+            "p95_ms": 1.8238999764434993
+          },
+          "video_submission": {
+            "count": 1,
+            "median_ms": 178.960699995514,
+            "p95_ms": 178.960699995514
+          },
+          "video_poll": {
+            "count": 13,
+            "median_ms": 7.6883000147063285,
+            "p95_ms": 16.386900009820238
+          },
+          "video_result": {
+            "count": 1,
+            "median_ms": 17.86980000906624,
+            "p95_ms": 17.86980000906624
+          },
+          "artifact_range": {
+            "count": 15,
+            "median_ms": 7.439399982104078,
+            "p95_ms": 75.46570000704378
+          }
+        }
+      }
+    ]
+  },
+  "outstanding": [
+    "Verify native decoder isolation and dependency inventory on the eventual host.",
+    "Establish approved source, checkpoint, ONNX and hosted inference rights.",
+    "Establish an authorized acquisition channel for new operators."
+  ]
+}

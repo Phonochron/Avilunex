@@ -39,8 +39,14 @@ def api_factory(tmp_path):
         def detect(self, _):
             return [], {"inference": 0.0}
 
-    def create(detector=EmptyDetector, **overrides):
-        settings = Settings.load().model_copy(update={"storage": tmp_path / "api", **overrides})
-        return TestClient(create_app(settings, detector), raise_server_exceptions=False)
+    def create(detector=EmptyDetector, *, demo=None, **overrides):
+        settings = Settings.load("portfolio" if demo else "local").model_copy(
+            update={"storage": tmp_path / "api", **overrides}
+        )
+        return TestClient(
+            create_app(settings, detector, demo=demo),
+            base_url=demo[0] if demo else "http://testserver",
+            raise_server_exceptions=False,
+        )
 
     return create

@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import os
 import shutil
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -17,6 +18,97 @@ import psutil
 from avilunex.training.config import ROOT
 
 
+def benchmark_release(
+    args: argparse.Namespace, image: bytes, process: psutil.Process | None
+) -> int:
+    """Use the same bounded workload for trusted local and protected portfolio profiles."""
+    origin = f"http://127.0.0.1:{args.port}"
+    portfolio = args.release_profile == "portfolio"
+    headers = {"Origin": origin, "X-Avilunex-CSRF": "1"} if portfolio else {}
+    with httpx.Client(base_url=origin, timeout=30, trust_env=False) as client:
+        client.get("/ready").raise_for_status()
+        samples: dict[str, list[float]] = {}
+        peak = 0
+
+        def measure(label: str, expected: int, method: str, path: str, **kwargs):
+            nonlocal peak
+            started = perf_counter()
+            response = client.request(method, path, **kwargs)
+            elapsed = (perf_counter() - started) * 1000
+            if process is not None:
+                peak = max(peak, process.memory_info().rss)
+            if response.status_code != expected:
+                raise RuntimeError(f"{label}: expected {expected}, got {response.status_code}")
+            samples.setdefault(label, []).append(elapsed)
+            return response
+
+        if portfolio:
+            code = os.environ["AVILUNEX_DEMO_CODE"]
+            measure("login", 200, "POST", "/api/v1/demo", headers=headers, json={"code": code})
+            for _ in range(15):
+                measure("session_status", 200, "GET", "/api/v1/demo")
+        for _ in range(10):
+            result = measure(
+                "image",
+                200,
+                "POST",
+                "/api/v1/analyze/image",
+                headers=headers,
+                files={"file": ("fixture.jpg", image)},
+            ).json()
+            assert result["grid"]["total"] == result["counting"]["visible_count"]
+        endpoint = f"/api/v1/jobs/{result['job_id']}"
+        for _ in range(15):
+            measure("job_status", 200, "GET", endpoint)
+        quota = None
+        if portfolio:
+            limited = measure("image_quota", 429, "POST", "/api/v1/analyze/image", headers=headers)
+            quota = int(limited.headers["retry-after"])
+        with args.video.open("rb") as stream:
+            job = measure(
+                "video_submission",
+                202,
+                "POST",
+                "/api/v1/analyze/video",
+                headers=headers,
+                files={"file": ("fixture.mp4", stream)},
+            ).json()
+        deadline = monotonic() + 120
+        while monotonic() < deadline:
+            state = measure("video_poll", 200, "GET", job["status_url"]).json()
+            if state["status"] not in {"QUEUED", "RUNNING"}:
+                break
+            sleep(0.2)
+        if state["status"] != "SUCCEEDED":
+            raise RuntimeError(f"Video did not succeed: {state['status']}")
+        result = measure("video_result", 200, "GET", job["result_url"]).json()
+        for _ in range(15):
+            result_range = measure(
+                "artifact_range",
+                206,
+                "GET",
+                result["artifact_urls"]["annotated_video"],
+                headers={"Range": "bytes=0-255"},
+            )
+            assert len(result_range.content) == 256
+    evidence = {
+        "profile": args.release_profile,
+        "peak_sampled_rss_mib": peak / 2**20 if process else None,
+        "retry_after_seconds": quota,
+        "metrics": {
+            label: {
+                "count": len(values),
+                "median_ms": median(values),
+                "p95_ms": sorted(values)[ceil(0.95 * len(values)) - 1],
+            }
+            for label, values in samples.items()
+        },
+    }
+    with args.output.open("x", encoding="utf-8") as stream:
+        json.dump(evidence, stream, indent=2)
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8000)
@@ -25,10 +117,15 @@ def main() -> int:
     parser.add_argument("--pid", type=int)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--soak", action="store_true", help="Run the configured sustained workload")
+    parser.add_argument("--release-profile", choices=("local", "portfolio"))
     args = parser.parse_args()
     protocol = json.loads((ROOT / "configs/testing/system_test.yaml").read_text(encoding="utf-8"))
     image = args.image.read_bytes()
     process = psutil.Process(args.pid) if args.pid else None
+    if args.release_profile:
+        if args.video is None:
+            parser.error("--release-profile requires --video")
+        return benchmark_release(args, image, process)
     results = []
     stopped_for_resources = False
 

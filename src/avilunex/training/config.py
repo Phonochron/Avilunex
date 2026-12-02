@@ -1,19 +1,14 @@
 """Baseline configuration and frozen train/validation inputs."""
 
-import hashlib
 import json
 import os
 import random
 import shutil
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+from avilunex.repository import ROOT, sha256
+
 CONFIG = ROOT / "configs/experiments/baseline_yolo11n_640.yaml"
-
-
-def sha256(path: Path) -> str:
-    with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def load_config(path: Path = CONFIG) -> dict:

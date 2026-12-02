@@ -18,10 +18,11 @@ from avilunex.analytics.schemas import Settings as AnalyticsSettings
 from avilunex.api.dependencies import LockedDetector
 from avilunex.api.errors import error_response, register_errors
 from avilunex.api.routes import health, images, jobs, models, videos
+from avilunex.api.security.authentication import DemoAccess
 from avilunex.api.services.job_service import Jobs
 from avilunex.api.settings import Settings, runtime_defaults
 from avilunex.inference.backend import create_detector
-from avilunex.training.config import ROOT
+from avilunex.repository import ROOT
 
 LOG = logging.getLogger(__name__)
 
@@ -78,8 +79,12 @@ class UploadLimits:
 def create_app(
     settings: Settings | None = None,
     detector_factory: Callable[[], ImageDetector] | None = None,
+    *,
+    demo: tuple[str, str] | None = None,
 ) -> FastAPI:
-    settings = settings or Settings.load()
+    settings = settings or Settings.load("portfolio" if demo is not None else "local")
+    if demo is not None:
+        settings = settings.model_copy(update={"origins": [demo[0]]})
     config = runtime_defaults()
     if "*" in settings.origins:
         raise ValueError("Wildcard CORS origins are not allowed")
@@ -108,9 +113,11 @@ def create_app(
     app.state.jobs = None
     register_errors(app)
     app.add_middleware(UploadLimits, settings=settings)
+    if demo is not None:
+        app.add_middleware(DemoAccess, origin=demo[0], code=demo[1])
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=settings.origins,
+        allow_origins=[] if demo is not None else settings.origins,
         allow_methods=["GET", "POST"],
         allow_headers=["Content-Type"],
     )

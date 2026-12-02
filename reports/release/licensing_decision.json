@@ -1,0 +1,27 @@
+{
+  "reviewed_on": "2026-12-02",
+  "public_inference_authorization": "UNRESOLVED",
+  "recommended_release_candidate": "B",
+  "release_candidate_scope": "Prepare a showcase with verified historical metrics, permitted assets, labeled recordings and local inference instructions. Public inference and release authorization are separate.",
+  "rights": {
+    "local_research": {"status": "PERMITTED WITH CONDITIONS", "conditions": "Authorized inputs, noncommercial use and retained provenance."},
+    "local_inference": {"status": "PERMITTED WITH CONDITIONS", "conditions": "Private reviewed workflow and authorized frozen artifacts."},
+    "public_source_code": {"status": "UNRESOLVED", "condition": "Confirm project source license, corresponding-source obligations and notices."},
+    "dataset_redistribution": {"status": "PERMITTED WITH CONDITIONS", "conditions": "ChickenVerse CC BY-NC-SA 4.0 and NESTLER CC BY 4.0 obligations apply separately."},
+    "checkpoint_redistribution": {"status": "UNRESOLVED", "condition": "Confirm terms covering pretrained weights, fine-tuning and dataset lineage."},
+    "onnx_redistribution": {"status": "UNRESOLVED", "condition": "Confirm covered rights and obligations for the ONNX export."},
+    "hosted_noncommercial_inference": {"status": "UNRESOLVED", "condition": "Establish purpose and applicable model, dataset and network terms independently."},
+    "hosted_commercial_inference": {"status": "UNRESOLVED", "condition": "Obtain any additional applicable rights. The ChickenVerse grant is noncommercial."},
+    "annotated_media_and_demo_video": {"status": "PERMITTED WITH CONDITIONS", "conditions": "Clear each asset and any privacy restrictions. Credit the underlying source and mark changes."}
+  },
+  "sources": {
+    "chickenverse_chickendet": "https://zenodo.org/records/20672799",
+    "nestler": "https://zenodo.org/records/15063494",
+    "chickenverse_license_deed": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "chickenverse_license_code": "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en",
+    "ultralytics_policy": "https://www.ultralytics.com/license",
+    "ultralytics_source_license": "https://github.com/ultralytics/ultralytics/blob/v8.3.235/LICENSE",
+    "ffmpeg": "https://www.ffmpeg.org/legal.html",
+    "asset_and_dependency_inventory": "docs/LICENSE_COMPLIANCE.md"
+  }
+}

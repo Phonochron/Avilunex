@@ -1,0 +1,16 @@
+{
+  "storage": "artifacts/api/portfolio",
+  "origins": [],
+  "max_image_bytes": 5000000,
+  "max_video_bytes": 25000000,
+  "max_pixels": 4000000,
+  "max_video_seconds": 30,
+  "max_video_fps": 2,
+  "max_frames": 1800,
+  "max_samples": 60,
+  "max_job_seconds": 120,
+  "queue_capacity": 2,
+  "quota_bytes": 500000000,
+  "retention_seconds": 1800,
+  "cleanup_interval_seconds": 30
+}

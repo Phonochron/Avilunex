@@ -7,7 +7,7 @@ from fastapi import APIRouter
 from avilunex import __version__
 from avilunex.api.dependencies import JobService
 from avilunex.api.services.video_service import playback_encoder
-from avilunex.training.config import ROOT
+from avilunex.repository import ROOT
 
 router = APIRouter()
 
@@ -27,6 +27,7 @@ def model(jobs: JobService) -> dict:
             "max_video_bytes",
             "max_pixels",
             "max_video_seconds",
+            "max_video_fps",
             "max_frames",
             "max_samples",
             "max_job_seconds",

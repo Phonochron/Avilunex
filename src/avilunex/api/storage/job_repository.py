@@ -15,6 +15,10 @@ class JobRepository:
                 analyzed_frames INTEGER NOT NULL DEFAULT 0, progress REAL,
                 reason TEXT, created_at REAL NOT NULL, updated_at REAL NOT NULL
             )""")
+            db.execute("BEGIN IMMEDIATE")
+            if "owner" not in {row["name"] for row in db.execute("PRAGMA table_info(jobs)")}:
+                db.execute("ALTER TABLE jobs ADD COLUMN owner TEXT")
+            db.execute("CREATE INDEX IF NOT EXISTS jobs_owner_status ON jobs(owner, status)")
 
     @contextmanager
     def connection(self):
@@ -22,12 +26,24 @@ class JobRepository:
             db.row_factory = sqlite3.Row
             yield db
 
-    def create(self, job: str, kind: str, status: str) -> None:
+    def create(self, job: str, kind: str, status: str, owner: str | None = None) -> None:
         now = time()
         with self.connection() as db:
             db.execute(
-                "INSERT INTO jobs(id, kind, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?)",
-                (job, kind, status, now, now),
+                "INSERT INTO jobs(id, kind, status, created_at, updated_at, owner) "
+                "VALUES (?, ?, ?, ?, ?, ?)",
+                (job, kind, status, now, now, owner),
+            )
+
+    def has_active_video(self, owner: str) -> bool:
+        with self.connection() as db:
+            return (
+                db.execute(
+                    "SELECT 1 FROM jobs WHERE owner=? AND kind='video' "
+                    "AND status IN ('QUEUED','RUNNING') LIMIT 1",
+                    (owner,),
+                ).fetchone()
+                is not None
             )
 
     def get(self, job: str) -> dict | None:
