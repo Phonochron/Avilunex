@@ -1,0 +1,33 @@
+{
+  "starting_commit": "a6c4eeda91594709c708b111a7a2ef5146c3f826",
+  "version": "0.8.0",
+  "profile": "Windows loopback, ONNX Runtime CPU, 4 runtime threads",
+  "frozen_artifacts": {
+    "checkpoint_sha256": "73ede7bc2c4aca8aa333985737db81072524564637a038d6677826546cfc4359",
+    "onnx_sha256": "b1634d812acd9a4a179b24373b39845658726d6e312633171bc64da8f9cc071e",
+    "verification": "scripts/verify_release.py"
+  },
+  "installation": {
+    "python_fresh_download": {"exit_code": 0, "packages": 75, "runtime_import": "pass", "onnxruntime": "1.23.2"},
+    "npm_fresh_download": {"exit_code": 0, "packages": 451, "cache": "new empty temporary directory", "command": "npm ci --offline=false --no-audit --no-fund --fetch-retries=0"},
+    "model_provisioning": "Existing private checkpoint and existing matching ONNX export verified. Acquisition on a clean machine was not tested."
+  },
+  "first_browser_attempt": {
+    "browser": "Edge",
+    "passed": 6, "failed": 1, "skipped": 0,
+    "failure": "Existing port 8000 instance had no configured browser encoder. Real video analysis finished, but the expected WebM companion was absent."
+  },
+  "browser_with_ffmpeg": {
+    "api_origin": "http://127.0.0.1:8078",
+    "edge": {"version": "158.0.4370.45", "passed": 7, "failed": 0, "skipped": 0},
+    "chrome": {"version": "158.0.8127.89", "passed": 7, "failed": 0, "skipped": 0},
+    "firefox": {"engine": "Playwright Firefox 159.0", "passed": 7, "failed": 0, "skipped": 0}
+  },
+  "live_media": {
+    "image": {"split": "ChickenDet validation", "visible_count": 22, "grid_total": 22},
+    "video": {"source": "NESTLER clip 2 remux", "samples": 61, "source_decoded_frames": 603, "job_status": "SUCCEEDED", "webm_codec": "vp9", "range_status": 206},
+    "original_imkh_upload_status": 415,
+    "running_job_cancellation": "CANCELLED"
+  },
+  "visual_trace_directory": "frontend/test-results"
+}

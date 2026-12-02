@@ -1,0 +1,71 @@
+{
+  "synthetic_regression_cases": [
+    "EXIF mirror and rotation metadata with a valid portrait JPEG and zero detections",
+    "IMKH rejection and rejected-upload cleanup",
+    "FFmpeg timeout and partial WebM cleanup",
+    "Expired artifact removal on the next submission",
+    "Interrupted-job uploads removed during startup recovery",
+    "Decoded-video pixel limit produces HTTP 413",
+    "Video duration cap preserves partial results",
+    "Unavailable decoder codec produces HTTP 422 and an actionable message",
+    "Mid-upload ASGI disconnection releases request capacity",
+    "Missing checkpoint and missing ONNX file keep liveness while blocking readiness"
+  ],
+  "existing_suite_coverage": [
+    "PNG and malformed images",
+    "decoded image dimensions and upload body limits",
+    "video decoder short reads and partial output",
+    "queue exhaustion, running and queued cancellation",
+    "storage exhaustion and worker recovery",
+    "SQLite interrupted-job reconciliation"
+  ],
+  "historical_media": {
+    "source": "../phase_07_completion.md#follow-up-verification",
+    "imkh_mp4_remux_samples": 88,
+    "imkh_mp4_remux_fps": 2
+  },
+  "live_image_probe": {
+    "fixture": "One ChickenDet validation image with in-memory perturbations and a synthetic gray blank",
+    "client_mime": "application/octet-stream",
+    "all_http_status": 200,
+    "grid_and_detection_counts_conserved": true,
+    "concentration_finite_and_bounded_where_defined": true,
+    "visible_detections": {"jpeg": 22, "png_misnamed_jpg": 23, "dimmed": 23, "blur": 20, "half_occluded": 11, "tiled": 89, "synthetic_empty": 0},
+    "synthetic_empty_concentration": null
+  },
+  "live_video_and_mixed_load": {
+    "fixture": "Temporary benchmark derivative of NESTLER clip 2 remux, stream-copied with repeated input to reach the intended test duration",
+    "original_file_modified": false,
+    "duration_seconds": 115.013,
+    "sampled_frames": 230,
+    "decoded_frames": 2290,
+    "stop_reason": "end_of_stream",
+    "upload_http_ms": 8187,
+    "job_and_result_http_ms": 134328,
+    "image_http_ms_during_video": [2609, 625, 406, 750, 500],
+    "successful_image_requests": 5,
+    "artifact_range_status": 206,
+    "annotated_mp4_bytes": 49133634,
+    "peak_sampled_process_rss_mib": 379.227,
+    "peak_sampled_process_cpu_percent": 370.8,
+    "pipeline_seconds": {"inference": 18.151, "analytics": 0.472, "rendering": 22.470, "encoding": 9.822, "decoding": 11.728, "total": 124.065}
+  },
+  "live_process_restart": {
+    "before": "RUNNING",
+    "after": "FAILED",
+    "reason": "restart_interrupted",
+    "original_job_upload_removed": true
+  },
+  "synthetic_variable_frame_rate": {
+    "codec": "H.264",
+    "decoded_frames": 22,
+    "distinct_frame_intervals": 3,
+    "sampled_frames": 8,
+    "status": "SUCCEEDED",
+    "reason": "end_of_stream"
+  },
+  "pending_fixture_coverage": [
+    "a representative unsupported video codec fixture",
+    "multi-scene generalization and natural non-chicken footage"
+  ]
+}

@@ -24,7 +24,7 @@ class Jobs:
         self.analytics, self.settings = analytics, settings
         self.store = ArtifactStore(settings.storage, settings.quota_bytes)
         self.repo = JobRepository(self.store.root / "jobs.db")
-        self.repo.recover()
+        self._recover()
         self.queue: Queue[tuple[str, Path, float, bool, bool]] = Queue(settings.queue_capacity)
         self.closed = Event()
         self.guard = Lock()
@@ -36,7 +36,17 @@ class Jobs:
     def close(self) -> None:
         self.closed.set()
         self.worker.join()
-        self.repo.recover()
+        self._recover()
+
+    def _recover(self) -> None:
+        for job, kind in self.repo.recover():
+            try:
+                folder = self.store.folder(job)
+            except ApiError:
+                LOG.warning("Skipped upload cleanup for invalid job storage")
+                continue
+            name = "upload.image" if kind == "image" else "upload.mp4"
+            self._remove_upload(folder / name)
 
     def _cleanup(self) -> None:
         for job in self.repo.expired(time() - self.settings.retention_seconds):

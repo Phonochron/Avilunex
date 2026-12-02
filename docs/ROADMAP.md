@@ -57,6 +57,7 @@ All phases after Phase 0 require separate authorization. Deliverables and gates 
 - Dependencies: Phases 5, 6 and 7.
 - Deliverables: Integration tests and operational report.
 - Quality gate: End-to-end quality and security gates pass.
+- Status: PASS for trusted local CPU use in 0.9.0. Public deployment remains blocked. [Phase 8 system verification](../reports/phase_08_completion.md).
 
 ## 9. Deployment & Portfolio
 - Objective: Prepare authorized deployment and truthful evidence.

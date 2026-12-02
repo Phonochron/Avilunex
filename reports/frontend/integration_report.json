@@ -73,6 +73,21 @@
     "themes": ["dark", "light"],
     "local_screenshot_directory": "frontend/test-results/visual"
   },
+  "follow_up": {
+    "evidence_type": "historical Phase 7 verification",
+    "source": "../phase_07_completion.md#follow-up-verification",
+    "appearance": ["sage light theme", "deeper green dark theme", "Georgia headings", "Inter interface", "redesigned sidebar"],
+    "motion": { "background_light_seconds_per_direction": 7, "both_themes": true, "reduced_motion_disables_animation": true },
+    "api_origin": { "stale_test_port": 8079, "corrected_port": 8000, "readiness": "ready" },
+    "imkh": {
+      "original_upload": "rejected during container validation",
+      "derivative": "MP4 remux without re-encoding or trimming",
+      "job_status": "SUCCEEDED",
+      "sample_fps": 2,
+      "sampled_frames": 88,
+      "stop_reason": "end_of_stream"
+    }
+  },
   "limitations": [
     "Browser integration was verified on Edge with ONNX CPU.",
     "Offline, partial, failed, and cancellation UI states were exercised with deterministic browser fixtures.",

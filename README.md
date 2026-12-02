@@ -1,5 +1,7 @@
 # Avilunex
 
+Version 0.9.0 passed Phase 8 verification for the trusted local CPU profile. See the [system integration report](reports/phase_08_completion.md).
+
 Computer Vision for Intelligent Poultry Monitoring. Avilunex includes ChickenDet preparation, frozen YOLO11n inference, image and video analytics, and a local dashboard.
 
 The dashboard brings together chicken detection, visible flock counting, spatial density, relative concentration, sampled video intelligence, and a model performance lab. Counts cover birds visible in the input. Density and crowding are image-space indicators without physical area calibration or welfare validation.
@@ -68,3 +70,5 @@ npm run dev
 Open the dashboard at [http://127.0.0.1:3000](http://127.0.0.1:3000). Set `NEXT_PUBLIC_API_BASE_URL` in `.env.local` before building if your local FastAPI port differs. For a production-mode local check, run `npm run build` followed by `npm run start`.
 
 See the [frontend specification](docs/FRONTEND_SPEC.md), [design system](docs/DESIGN_SYSTEM.md), and [Phase 7 report](reports/phase_07_completion.md) for browser test setup and integration evidence.
+
+See the [supported media guide](docs/SUPPORTED_MEDIA.md) for upload limits and the [system test plan](docs/SYSTEM_TEST_PLAN.md) for release checks. The supplied API launcher supports trusted loopback use. Public deployment remains blocked pending the [release checklist](docs/RELEASE_CHECKLIST.md).

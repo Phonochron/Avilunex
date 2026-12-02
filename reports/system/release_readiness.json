@@ -1,0 +1,20 @@
+{
+  "phase": 8,
+  "scope": "trusted local CPU",
+  "phase_gate": "PASS",
+  "public_deployment": "BLOCKED",
+  "version": "0.9.0",
+  "starting_commit": "a6c4eeda91594709c708b111a7a2ef5146c3f826",
+  "local_limitations": [
+    "The 15-minute soak covers one Windows host and a bounded image workload",
+    "An unavailable codec was simulated; native codec coverage beyond the tested fixtures remains open",
+    "Model acquisition independent of the existing authorized artifacts was not tested"
+  ],
+  "public_blockers": [
+    "No protected job ownership and access controls",
+    "Trained model redistribution and public inference rights unresolved",
+    "Release notice inventory and deployment architecture remain open",
+    "Optional PyTorch and ONNX export dependency advisories need disposition before distributing those profiles"
+  ],
+  "local_gate_evidence": ["test_matrix.json", "integration_results.json", "performance_results.csv", "security_results.json", "robustness_results.json"]
+}

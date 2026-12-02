@@ -48,6 +48,27 @@ test("landing, application routes, theme and responsive navigation", async ({
     .getByRole("button", { name: "Toggle light and dark theme" })
     .click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  const collapse = page.getByRole("button", { name: "Collapse navigation" });
+  await page.keyboard.press("Tab");
+  await collapse.focus();
+  expect(
+    await collapse.evaluate((button) => button.matches(":focus-visible")),
+  ).toBe(true);
+  await collapse.press("Enter");
+  await expect(
+    page.getByRole("button", { name: "Expand navigation" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Expand navigation" }).click();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(page.locator(".ambient > span")).toHaveCSS(
+    "animation-name",
+    "daylight",
+  );
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator(".ambient > span")).toHaveCSS(
+    "animation-name",
+    "none",
+  );
 
   const pages = [
     ["/workspace/image", "Image Intelligence"],
@@ -123,20 +144,23 @@ test("model lab and system status use the running API", async ({ page }) => {
   await capture(page, "system-desktop");
 });
 
-test("backend offline has explicit state and disables submission", async ({
+test("backend offline disables submission and recovers after reconnection", async ({
   page,
 }) => {
   await page.route(`${api}/health`, (route) => route.abort());
   await page.goto("/workspace/image");
   await expect(page.getByRole("link", { name: "API offline" })).toBeVisible();
-  await page
-    .getByLabel("image file")
-    .setInputFiles({
-      name: "test.jpg",
-      mimeType: "image/jpeg",
-      buffer: Buffer.from("invalid"),
-    });
+  await page.getByLabel("image file").setInputFiles({
+    name: "test.jpg",
+    mimeType: "image/jpeg",
+    buffer: Buffer.from("invalid"),
+  });
   await expect(page.getByRole("button", { name: /^Analyze/ })).toBeDisabled();
+  await page.unroute(`${api}/health`);
+  await expect(page.getByRole("link", { name: "API ready" })).toBeVisible({
+    timeout: 25_000,
+  });
+  await expect(page.getByRole("button", { name: /^Analyze/ })).toBeEnabled();
 });
 
 test("valid image inference, artifact switching and spatial exploration", async ({

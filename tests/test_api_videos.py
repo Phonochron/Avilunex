@@ -40,3 +40,25 @@ def test_video_limits_and_validation(api_factory, video_fixture):
         response = client.post(url, files=data, data={"export": "false"})
         job = wait_job(client, response.json())
         assert (job["status"], job["reason"]) == ("PARTIAL", "frame_limit")
+
+
+def test_video_rejects_excessive_dimensions(api_factory, video_fixture):
+    with api_factory(max_pixels=100) as client:
+        response = client.post(
+            "/api/v1/analyze/video", files={"file": ("a.mp4", video_fixture().read_bytes())}
+        )
+        assert response.status_code == 413
+
+
+def test_video_duration_limit_preserves_partial_result(api_factory, video_fixture):
+    with api_factory(max_video_seconds=0.8) as client:
+        response = client.post(
+            "/api/v1/analyze/video",
+            files={"file": ("a.mp4", video_fixture().read_bytes())},
+            data={"export": "false"},
+        )
+        assert response.status_code == 202
+        job = wait_job(client, response.json())
+        assert (job["status"], job["reason"]) == ("PARTIAL", "duration_limit")
+        assert job["analyzed_frames"] > 0
+        assert client.get(job["result_url"]).is_success

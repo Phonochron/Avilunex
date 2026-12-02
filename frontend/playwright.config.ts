@@ -1,6 +1,7 @@
 import { defineConfig } from "@playwright/test";
 
 const frontend = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3000";
+const channel = process.env.PLAYWRIGHT_CHANNEL ?? "chromium";
 
 export default defineConfig({
   testDir: "tests/e2e",
@@ -11,7 +12,9 @@ export default defineConfig({
   outputDir: "test-results/runs",
   use: {
     baseURL: frontend,
-    channel: process.env.PLAYWRIGHT_CHANNEL ?? "chromium",
+    ...(channel === "firefox" || channel === "webkit"
+      ? { browserName: channel }
+      : { channel }),
     viewport: { width: 1440, height: 900 },
     trace: "retain-on-failure",
   },

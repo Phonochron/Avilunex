@@ -1,0 +1,48 @@
+{
+  "profile": "trusted loopback",
+  "npm_audit": {"command": "npm audit --json --fetch-retries=0", "exit_code": 0, "findings": 0},
+  "uv_audit_cpu": {
+    "command": "uv --no-cache audit --locked --no-group training --no-group onnx-cuda --no-group onnx-export --output-format json",
+    "exit_code": 0,
+    "packages": 79,
+    "findings": 0
+  },
+  "uv_audit_with_onnx_export": {
+    "command": "uv --no-cache audit --locked --no-group training --no-group onnx-cuda --output-format json",
+    "exit_code": 1,
+    "package": "onnx",
+    "version": "1.20.1",
+    "findings": 12,
+    "github_severity": {"high": 4, "medium": 7, "low": 1},
+    "advisories": {
+      "1.21.0rc1": ["GHSA-hqmj-h5c6-369m"],
+      "1.21.0": ["GHSA-p433-9wv8-28xj", "GHSA-3r9x-f23j-gc73", "GHSA-538c-55jv-c5g9", "GHSA-cmw6-hcpp-c6jp", "GHSA-q56x-g2fj-4rj6"],
+      "1.22.0": ["GHSA-48m4-24cq-37qf", "GHSA-6pwm-x34p-fvj2", "GHSA-m4pr-6v3c-6fgr", "GHSA-q69g-f4f5-v8m7", "GHSA-hwpq-hmq9-wj77", "GHSA-p893-rvq9-2xf9"]
+    },
+    "exposure": "The exporter uses onnx. The CPU API opens a checksum-verified artifact with onnxruntime and accepts no model uploads.",
+    "remediation": "Keep export separate from serving. Evaluate an upgraded exporter against the frozen model contract before distribution."
+  },
+  "uv_audit_training_and_cuda": {
+    "command": "uv --no-cache audit --locked --no-group onnx-cpu --no-group onnx-export --output-format json",
+    "exit_code": 1,
+    "packages": 164,
+    "package": "torch",
+    "version": "2.9.1+cu128",
+    "findings": 4,
+    "github_severity": {"high": 1, "low": 2, "unclassified_pysec": 1},
+    "advisories": {
+      "GHSA-rrmf-rvhw-rf47": ["2.13.0"],
+      "GHSA-qfhq-4f3w-5fph": ["2.10.0"],
+      "GHSA-63cw-57p8-fm3p": ["2.10.0"],
+      "PYSEC-2026-139": []
+    },
+    "exposure": "The high-severity advisory concerns untrusted checkpoints. Model uploads are outside the API contract and the selected local checkpoint is checksum-verified.",
+    "remediation": "Exclude training and PyTorch CUDA groups from the CPU serving environment. Review applicable advisories, patched wheels, and parity before approving that profile for release."
+  },
+  "deployment": {
+    "activation": "disabled in the launcher",
+    "high": ["authentication and job/artifact ownership are not implemented"],
+    "medium": ["per-client rate limiting and traffic-independent retention are not implemented"],
+    "unavailable_cases": ["protected submission", "cross-owner job and artifact reads", "cross-owner cancellation", "per-client rate enforcement"]
+  }
+}

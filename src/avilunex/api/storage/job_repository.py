@@ -50,13 +50,14 @@ class JobRepository:
                 (count, progress, time(), job),
             )
 
-    def recover(self) -> None:
+    def recover(self) -> list[tuple[str, str]]:
         with self.connection() as db:
-            db.execute(
+            rows = db.execute(
                 "UPDATE jobs SET status='FAILED', reason='restart_interrupted', updated_at=? "
-                "WHERE status IN ('QUEUED', 'RUNNING')",
+                "WHERE status IN ('QUEUED', 'RUNNING') RETURNING id, kind",
                 (time(),),
             )
+            return [(row["id"], row["kind"]) for row in rows]
 
     def expired(self, cutoff: float) -> list[str]:
         with self.connection() as db:

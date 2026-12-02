@@ -1,0 +1,31 @@
+{
+  "starting_commit": "a6c4eeda91594709c708b111a7a2ef5146c3f826",
+  "profiles": ["trusted loopback CPU", "disabled deployment candidate"],
+  "suites": {
+    "python_baseline": {"passed": 83, "failed": 0, "skipped": 0},
+    "python_final": {"passed": 96, "failed": 0, "skipped": 0, "new_cases": 13},
+    "python_intermediate_attempts": [
+      {"passed": 88, "failed": 1, "skipped": 0, "failure": "environment-report timeout under concurrent checks"},
+      {"passed": 87, "failed": 2, "skipped": 0, "failures": ["environment-report timeout", "Windows temporary-directory rename denied"]}
+    ],
+    "frontend_unit": {"passed": 7, "failed": 0, "skipped": 0},
+    "initial_edge_on_existing_api": {"passed": 6, "failed": 1, "skipped": 0},
+    "edge_with_ffmpeg": {"passed": 7, "failed": 0, "skipped": 0},
+    "chrome_with_ffmpeg": {"passed": 7, "failed": 0, "skipped": 0},
+    "playwright_firefox_with_ffmpeg": {"passed": 7, "failed": 0, "skipped": 0}
+  },
+  "targeted_browser_reruns": {
+    "edge": {"passed": 2, "failed": 0, "skipped": 0},
+    "chrome": {"passed": 2, "failed": 0, "skipped": 0},
+    "playwright_firefox": {"passed": 2, "failed": 0, "skipped": 0},
+    "coverage": ["keyboard focus", "sidebar collapse", "background motion", "reduced motion", "temporary network failure and recovery"]
+  },
+  "protected_mode_cases_blocked": 4,
+  "evidence": {
+    "browser_and_reproducibility": "integration_results.json",
+    "numerical_benchmarks": "performance_results.csv",
+    "media_and_recovery": "robustness_results.json",
+    "security": "security_results.json",
+    "release_gate": "release_readiness.json"
+  }
+}

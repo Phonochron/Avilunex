@@ -20,7 +20,7 @@ def validate_video(path: Path, settings: Settings) -> None:
 
     with path.open("rb") as file:
         if file.read(8)[4:8] != b"ftyp":
-            raise ApiError(415, "Only MP4 container uploads are supported")
+            raise ApiError(415, "Only MP4 container uploads are supported. Export a readable MP4.")
     try:
         with Decoder(path) as decoder:
             width = decoder.capture.get(cv2.CAP_PROP_FRAME_WIDTH)
@@ -33,7 +33,9 @@ def validate_video(path: Path, settings: Settings) -> None:
             if first.bgr.shape[0] * first.bgr.shape[1] > settings.max_pixels:
                 raise ApiError(413, "Video frame exceeds decoded pixel limit")
     except (ValueError, OSError, cv2.error) as error:
-        raise ApiError(422, "Video cannot be decoded") from error
+        raise ApiError(
+            422, "Video cannot be decoded. Export a readable MP4, for example H.264."
+        ) from error
 
 
 def video_engine(analytics: Engine, fps: float) -> VideoEngine:

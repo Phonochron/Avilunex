@@ -1,0 +1,12 @@
+{
+  "health_requests": 20,
+  "sequential_image_requests": 50,
+  "concurrent_clients": [2, 4],
+  "requests_per_client": 5,
+  "health_p95_budget_ms": 100,
+  "single_image_p95_budget_ms": 500,
+  "soak_seconds": 900,
+  "soak_interval_seconds": 10,
+  "minimum_available_ram_mib": 1024,
+  "minimum_free_disk_mib": 2048
+}

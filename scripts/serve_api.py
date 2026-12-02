@@ -16,7 +16,12 @@ def main() -> None:
     parser.add_argument("--device", choices=("cpu", "cuda"))
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--storage", type=Path)
+    parser.add_argument("--profile", choices=("local", "deployment"), default="local")
     args = parser.parse_args()
+    if args.profile == "deployment":
+        parser.error(
+            "Deployment is disabled until authentication and job ownership are configured."
+        )
     settings = Settings.load()
     if args.storage:
         settings = settings.model_copy(update={"storage": args.storage})
