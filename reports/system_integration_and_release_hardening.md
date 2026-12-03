@@ -1,4 +1,4 @@
-# Phase 8 · System integration and release hardening
+# System Integration and Release Hardening
 
 **Phase gate: PASS for trusted local CPU. Public deployment: BLOCKED. Release version: 0.9.0.**
 

@@ -1,4 +1,4 @@
-# Phase 3 completion
+# Model Benchmarking and Improvement
 
 **Quality gate: PASS.** Experiments and closure checks use the existing artifacts. Release version 0.4.0.
 

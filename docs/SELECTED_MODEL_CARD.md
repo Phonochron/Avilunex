@@ -52,7 +52,7 @@ YOLO11s achieved higher validation AP, with a larger checkpoint and slower CPU i
 | higher_resolution_baseline | 272.73560000321595 | 295.8814750076271 | 61.79230000998359 | 74.39662499527913 | 5450842 |
 | yolo11s_validation | 285.5860499985283 | 308.2907100018929 | 62.81144999957178 | 75.02376500924584 | 19156058 |
 
-Latency measures batch one on the Ryzen 7 7435HS and RTX 4060 Laptop in FP32. GPU timing is synchronized. Model-only timings, throughput, memory and the sampling protocol are recorded in the [efficiency table](../reports/benchmarking/efficiency_results.csv) and [completion report](../reports/phase_03_completion.md).
+Latency measures batch one on the Ryzen 7 7435HS and RTX 4060 Laptop in FP32. GPU timing is synchronized. Model-only timings, throughput, memory and the sampling protocol are recorded in the [efficiency table](../reports/benchmarking/efficiency_results.csv) and [completion report](../reports/model_benchmarking_and_improvement.md).
 
 ## Intended use and limits
 
@@ -62,4 +62,4 @@ Review [ChickenDet attribution and distribution terms](DATASET_CARD.md) and the 
 
 ## Reproduction
 
-Use Python 3.11 and the locked training group (`uv sync --locked --no-cache --group training`). Follow the [baseline model card](BASELINE_MODEL_CARD.md) to obtain the checkpoint, and verify the SHA-256 before using it. Run the validation commands in the [Phase 3 report](../reports/phase_03_completion.md) against separate output paths for independent reproductions. The original held-out run is archived. Preserve the freeze and avoid changing thresholds based on test results.
+Use Python 3.11 and the locked training group (`uv sync --locked --no-cache --group training`). Follow the [baseline model card](BASELINE_MODEL_CARD.md) to obtain the checkpoint, and verify the SHA-256 before using it. Run the validation commands in the [Phase 3 report](../reports/model_benchmarking_and_improvement.md) against separate output paths for independent reproductions. The original held-out run is archived. Preserve the freeze and avoid changing thresholds based on test results.

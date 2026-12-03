@@ -21,7 +21,7 @@ The [experiment config](../configs/experiments/baseline_yolo11n_640.yaml) uses 6
 
 Detection AP uses confidence-ranked predictions above 0.001 and IoU thresholds from 0.50 to 0.95 in increments of 0.05. Reported precision, recall and F1 use the framework's operating point that maximizes the smoothed F1 curve at comparison IoU 0.50. Counting uses confidence 0.25, NMS IoU 0.70 and a cap of 150. Both runs use NMS IoU 0.70. The main counting result uses Phase 1 annotation counts, with a sensitivity result using the framework's actual label counts. Test images and labels are reserved for a later phase.
 
-Pipeline latency includes image loading, preprocessing, inference and postprocessing with CUDA synchronization at batch 1. Model-only timing uses a resident square input and excludes preprocessing and NMS. Peak allocated memory is a PyTorch measurement. Phase status and measured results are maintained in the [completion report](../reports/phase_02_completion.md).
+Pipeline latency includes image loading, preprocessing, inference and postprocessing with CUDA synchronization at batch 1. Model-only timing uses a resident square input and excludes preprocessing and NMS. Peak allocated memory is a PyTorch measurement. Phase status and measured results are maintained in the [completion report](../reports/baseline_model_development.md).
 
 ## License
 

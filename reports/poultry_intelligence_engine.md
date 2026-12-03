@@ -1,4 +1,4 @@
-# Phase 4 completion
+# Poultry Intelligence Engine
 
 **Quality gate: PASS.** Avilunex 0.5.0 provides still image inference and analytics through a reusable engine, CLI and executed notebook.
 

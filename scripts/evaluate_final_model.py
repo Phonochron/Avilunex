@@ -21,7 +21,7 @@ def load_freeze(config: dict) -> tuple[dict, dict]:
         or selection["split"] != "val"
         or selection["selection"] != frozen["selection"]
         or not selection["finalists"][frozen["selection"]]["eligible"]
-        or frozen["rubric_sha256"] != sha256(path.with_name("phase3_benchmark.yaml"))
+        or frozen["rubric_sha256"] != sha256(path.with_name("model_selection_rubric.yaml"))
         or frozen["dataset_manifest_sha256"] != config["manifest_sha256"]
         or frozen["class_names"] != {"0": "Chicken"}
         or protocol

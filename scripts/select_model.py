@@ -41,7 +41,7 @@ def main() -> None:
     selection = reports / "selection_report.json"
     if target.exists() or selection.exists():
         raise FileExistsError("Selection is already recorded")
-    rubric_path = target.with_name("phase3_benchmark.yaml")
+    rubric_path = target.with_name("model_selection_rubric.yaml")
     rubric = json.loads(rubric_path.read_text())
     data = {name: json.loads((reports / f"{name}.json").read_text()) for name in FINALISTS}
     config = load_config()

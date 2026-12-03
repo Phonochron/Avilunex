@@ -1,4 +1,4 @@
-# Phase 9C static showcase deployment
+# Static Showcase Deployment
 
 **PASS for the public static showcase.** The owner approved the inventory and target. Candidate B v0.9.0 passed Phase 9B for the static export. The earlier standalone audits retain their original results. Backend security is **FAIL** and public inference is **BLOCKED**.
 

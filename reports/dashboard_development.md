@@ -1,4 +1,4 @@
-# Phase 7 · Dashboard development
+# Dashboard Development
 
 Quality gate **PASS**. Local release version **0.8.0**.
 

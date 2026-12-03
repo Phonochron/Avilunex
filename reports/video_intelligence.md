@@ -1,4 +1,4 @@
-# Phase 5 completion
+# Video Intelligence
 
 **Quality gate: PASS.** The official NESTLER archive was verified against the published checksum. Three representative videos were completely decoded on CPU and CUDA through verified MP4 remuxes, preserving all decoded pixels and timestamps. All six jobs ended `OK` and their exports reopened in full. See the [final verification report](video/real_video_verification.md) and [dataset provenance](../docs/NESTLER_VIDEO_PROVENANCE.md). Field counting accuracy remains **NOT EVALUATED**.
 

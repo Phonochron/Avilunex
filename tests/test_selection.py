@@ -8,7 +8,7 @@ from avilunex.training.config import ROOT
 
 @pytest.fixture
 def rubric():
-    return json.loads((ROOT / "configs/experiments/phase3_benchmark.yaml").read_text())
+    return json.loads((ROOT / "configs/experiments/model_selection_rubric.yaml").read_text())
 
 
 def test_score_prefers_lower_count_error_and_rejects_missing_data(rubric):

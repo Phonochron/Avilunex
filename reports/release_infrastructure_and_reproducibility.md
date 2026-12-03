@@ -1,4 +1,4 @@
-# Phase 9B release infrastructure and reproducibility
+# Release Infrastructure and Reproducibility
 
 ## Final assessment for Candidate B
 

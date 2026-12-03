@@ -23,7 +23,7 @@ The pipeline uses the publisher's train, validation and test membership. The pub
 
 Valid COCO boxes are converted from pixel xywh to normalized YOLO center xywh using the decoded image dimensions. Category IDs are mapped by sorted source ID. The image and label trees preserve splits, and the manifest keeps portable paths, hashes and counts. The converter verifies the serialized labels and round-trip error before publishing the local output. It stops on integrity failures and never silently drops or modifies annotations.
 
-See the [Phase 1 report](../reports/phase_01_completion.md) for observed counts, findings, conversion outcome and storage use.
+See the [Phase 1 report](../reports/dataset_engineering.md) for observed counts, findings, conversion outcome and storage use.
 
 ## Observed release
 

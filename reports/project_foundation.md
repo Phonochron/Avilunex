@@ -1,4 +1,4 @@
-# Phase 0 completion report
+# Project Foundation
 
 ## Status
 

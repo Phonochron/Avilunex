@@ -1,4 +1,4 @@
-# Phase 9A production readiness
+# Production Readiness
 
 Version 0.9.0. Starting commit `73f9664d43a7e516d2f600255504acdbca6d853b`.
 

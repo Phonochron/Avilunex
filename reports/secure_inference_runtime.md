@@ -1,4 +1,4 @@
-# Phase 9C.1B secure inference runtime
+# Secure Inference Runtime
 
 **BLOCKED.** v0.9.0. Backend security remains **FAIL** and public inference remains **BLOCKED**. The Candidate B deployment was left in place.
 

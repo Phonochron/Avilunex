@@ -75,7 +75,7 @@
   },
   "follow_up": {
     "evidence_type": "historical Phase 7 verification",
-    "source": "../phase_07_completion.md#follow-up-verification",
+    "source": "../dashboard_development.md#follow-up-verification",
     "appearance": ["sage light theme", "deeper green dark theme", "Georgia headings", "Inter interface", "redesigned sidebar"],
     "motion": { "background_light_seconds_per_direction": 7, "both_themes": true, "reduced_motion_disables_animation": true },
     "api_origin": { "stale_test_port": 8079, "corrected_port": 8000, "readiness": "ready" },

@@ -1,4 +1,4 @@
-# Phase 6 — Inference optimization and local API
+# Inference Optimization and Local API
 
 **Quality gate: PASS.** The CPU ONNX candidate passed every predeclared validation gate. PyTorch remains the default for CUDA. Avilunex 0.7.0 provides a local FastAPI interface for image analysis and bounded, asynchronous video jobs.
 

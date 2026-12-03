@@ -11,7 +11,7 @@ Playwright uses `PLAYWRIGHT_CHANNEL` to select Edge, Chrome, or Playwright Firef
 
 The [frozen workload](../configs/testing/system_test.yaml) defines loopback health probes, 50 sequential image requests, and concurrency up to four. The benchmark records HTTP latency for successful requests and separates expected overload responses. One short video measurement includes upload, queue, service, and polling. Sampled RSS is a lower bound on peak usage. The workload budgets are 100 ms for idle health P95 and 500 ms for a representative image HTTP request. A single image trial cannot establish a statistically useful P95.
 
-Track near-limit video, mixed load, sustained soak, and process restarts separately. Stop bounded local tests if the host approaches disk or memory capacity. Preserve fixture provenance and report skipped, blocked, and failed cases separately. See the [Phase 8 report](../reports/phase_08_completion.md).
+Track near-limit video, mixed load, sustained soak, and process restarts separately. Stop bounded local tests if the host approaches disk or memory capacity. Preserve fixture provenance and report skipped, blocked, and failed cases separately. See the [Phase 8 report](../reports/system_integration_and_release_hardening.md).
 
 Use `--soak` for the configured 15-minute run. It sends one image request at a time with a ten-second pause and stops if available physical memory falls below 1 GiB or free disk falls below 2 GiB. Set `--output` to a fresh file in an ignored directory during testing.
 

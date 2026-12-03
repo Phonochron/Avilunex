@@ -20,7 +20,7 @@
     "SQLite interrupted-job reconciliation"
   ],
   "historical_media": {
-    "source": "../phase_07_completion.md#follow-up-verification",
+    "source": "../dashboard_development.md#follow-up-verification",
     "imkh_mp4_remux_samples": 88,
     "imkh_mp4_remux_fps": 2
   },

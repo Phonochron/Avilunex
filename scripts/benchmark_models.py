@@ -14,7 +14,7 @@ def main() -> None:
     parser.add_argument("run", type=Path)
     args = parser.parse_args()
     run = args.run.resolve()
-    protocol = json.loads((ROOT / "configs/experiments/phase3_benchmark.yaml").read_text())
+    protocol = json.loads((ROOT / "configs/experiments/model_selection_rubric.yaml").read_text())
     if protocol["selection_split"] != "val":
         parser.error("Resolution benchmarking requires the validation split")
     target = ROOT / "reports/benchmarking/resolution_results.csv"
