@@ -1,6 +1,12 @@
 {
   "version": "0.9.0",
   "candidate": "B",
+  "current_release_decision": {
+    "artifact": "frontend/out",
+    "assessment": "PASS for static Candidate B v0.9.0",
+    "deployment": "Owner approved. Phase 9C verified the static production deployment at https://avilunex-showcase.vercel.app.",
+    "historical_scope": "The standalone HOLD and backend security FAIL decisions below are preserved for their original artifacts."
+  },
   "static_export_verification": {
     "decision": "PASS",
     "output": "frontend/out",
