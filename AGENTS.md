@@ -7,3 +7,9 @@
 - Preserve raw data and provenance; never commit datasets, weights, secrets, environments or credentials. Verify licenses before use. Keep derived data traceable.
 - Prevent leakage by defining and checking splits at the relevant independent source/group level before training; do not tune on the test set. Record experiment runs and evaluate on an untouched test set with clearly defined metrics and limitations.
 - Visible detections are not total flock counts. Density and crowding are not validated welfare measurements.
+
+## UI design freeze
+
+The approved Avilunex Version A design is frozen. Future backend, deployment, authentication, dependency, testing, and infrastructure tasks must preserve the existing visual identity.
+
+Do not modify colors, typography, layout, navigation, spacing, illustrations, animations, or component styling without explicit owner approval. Functional corrections must use the smallest necessary UI changes. Any visual deviation must be documented and approved. See [the visual baseline](docs/UI_BASELINE.md).

@@ -4,12 +4,6 @@ import argparse
 import os
 from pathlib import Path
 
-import uvicorn
-
-from avilunex.api.main import create_app
-from avilunex.api.settings import Settings, runtime_defaults
-from avilunex.inference.backend import create_detector
-
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -35,6 +29,13 @@ def main() -> None:
         if args.model is None:
             parser.error("Portfolio mode requires --model pointing to the trusted ONNX artifact")
         demo = (origin, code)
+
+    import uvicorn
+
+    from avilunex.api.main import create_app
+    from avilunex.api.settings import Settings, runtime_defaults
+    from avilunex.inference.backend import create_detector
+
     settings = Settings.load(args.profile)
     if args.storage:
         settings = settings.model_copy(update={"storage": args.storage})

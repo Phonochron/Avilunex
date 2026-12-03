@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -87,10 +88,7 @@ export default function Home() {
             <h1>
               See the flock.
               <br />
-              <em>
-                Understand
-                {" "}the patterns.
-              </em>
+              <em>Understand the patterns.</em>
             </h1>
             <p className="hero-description">
               {showcase
@@ -110,25 +108,47 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <section
-          className="evidence-band"
-          aria-label="Historical evaluation results"
-        >
-          <div>
-            <span>Held-out detection · mAP50–95</span>
-            <strong>{number(selected?.map50_95, 4)}</strong>
-          </div>
-          <div>
-            <span>Held-out count error · MAE</span>
-            <strong>{number(selected?.mae, 3)}</strong>
-          </div>
-          <div>
-            <span>ONNX CPU count parity · validation</span>
-            <strong>
-              {percent(parity.count_difference.exact_accuracy, 2)}
-            </strong>
-          </div>
-        </section>
+        <div className={showcase ? undefined : "landing-field-report"}>
+          <section
+            className="evidence-band"
+            aria-label="Historical evaluation results"
+          >
+            <div>
+              <span>Held-out detection · mAP50–95</span>
+              <strong>{number(selected?.map50_95, 4)}</strong>
+            </div>
+            <div>
+              <span>Held-out count error · MAE</span>
+              <strong>{number(selected?.mae, 3)}</strong>
+            </div>
+            <div>
+              <span>ONNX CPU count parity · validation</span>
+              <strong>
+                {percent(parity.count_difference.exact_accuracy, 2)}
+              </strong>
+            </div>
+          </section>
+        </div>
+        {!showcase && (
+          <section className="landing-field-scene" aria-labelledby="field-scene-title">
+            <figure className="landing-illustration">
+              <Image
+                src="/assets/henhouse.png"
+                alt="Illustration of hens in a research hen house"
+                width={1536}
+                height={1024}
+                unoptimized
+              />
+            </figure>
+            <div>
+              <h2 id="field-scene-title">A closer look at the flock.</h2>
+              <p>Use a still image to see where chickens gather, or follow changes across a recording.</p>
+              <Link href="/workspace/spatial">
+                Explore spatial analytics <ArrowUpRight size={16} />
+              </Link>
+            </div>
+          </section>
+        )}
         <section id="capabilities" className="landing-section">
           <p className="eyebrow">The workspace</p>
           <h2>Make the recording useful.</h2>

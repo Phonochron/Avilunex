@@ -6,6 +6,7 @@ import {
   ChartNoAxesCombined,
   Contrast,
   Grid2X2,
+  History,
   House,
   Menu,
   PanelLeftClose,
@@ -16,6 +17,7 @@ import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { useBackend } from "@/hooks/useBackend";
+import { useRecent } from "@/hooks/session";
 import { showcase } from "@/lib/evidence/mode";
 import { Brand } from "./brand";
 
@@ -71,6 +73,7 @@ function Frame({ children, backendStatus }: {
   backendStatus?: ReturnType<typeof useBackend>["backend"]["status"];
 }) {
   const current = usePathname();
+  const [latest] = useRecent();
   const [collapsed, setCollapsed] = useState(false);
   const [mobile, setMobile] = useState(false);
   const status = {
@@ -126,6 +129,18 @@ function Frame({ children, backendStatus }: {
               </div>
             ))}
           </nav>
+          {!showcase && (
+            <Link
+              className="sidebar-shortcut"
+              href={latest ? `/workspace/${latest.kind}?job=${latest.id}` : "/workspace/image"}
+              aria-label={latest ? "Open latest analysis" : "Start image analysis"}
+              title={latest ? "Open latest analysis" : "Start image analysis"}
+              onClick={() => setMobile(false)}
+            >
+              {latest ? <History size={18} aria-hidden="true" /> : <Aperture size={18} aria-hidden="true" />}
+              <span>{latest ? "Open latest analysis" : "Start image analysis"}</span>
+            </Link>
+          )}
         </aside>
         <div className="workspace-body">
           <header className="topbar">

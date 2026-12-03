@@ -2,16 +2,34 @@ import { mkdir } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
 
 const api = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8000";
-const evidence = "test-results/visual";
+const evidence = process.env.AVILUNEX_E2E_SCREENSHOTS ?? "test-results/visual";
 const jobId = "a".repeat(32);
 
 async function capture(page: Page, label: string) {
   await mkdir(evidence, { recursive: true });
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
   await page.screenshot({
     path: `${evidence}/${label}.png`,
     animations: "disabled",
+    fullPage: label.startsWith("landing-"),
   });
 }
+
+test("approved sidebar appearance in both themes", async ({ page }) => {
+  test.skip(process.platform !== "win32" || process.env.PLAYWRIGHT_CHANNEL !== "msedge",
+    "The approved screenshots use Windows Edge font rendering.");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => localStorage.setItem("theme", "dark"));
+  await page.goto("/workspace");
+  const sidebar = page.locator(".sidebar");
+  await expect(sidebar.getByRole("link", { name: "Start image analysis" })).toBeVisible();
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  await expect(sidebar).toHaveScreenshot("approved-sidebar-dark.png");
+  await page.getByRole("button", { name: "Toggle light and dark theme" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(sidebar).toHaveScreenshot("approved-sidebar-light.png");
+});
 
 test("landing, application routes, theme and responsive navigation", async ({
   page,
@@ -30,6 +48,13 @@ test("landing, application routes, theme and responsive navigation", async ({
         .evaluate((image: HTMLImageElement) => image.naturalWidth),
     )
     .toBeGreaterThan(0);
+  const hero = await page.locator(".hero").boundingBox();
+  const metrics = await page.getByRole("region", { name: "Historical evaluation results" }).boundingBox();
+  const illustration = await page.getByAltText(/research hen house/).boundingBox();
+  expect(hero).not.toBeNull();
+  expect(metrics).not.toBeNull();
+  expect(illustration).not.toBeNull();
+  expect(illustration!.y).toBeGreaterThan(metrics!.y + metrics!.height);
   await capture(page, "landing-dark");
   await page.getByRole("link", { name: "Open workspace" }).first().click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
@@ -44,6 +69,11 @@ test("landing, application routes, theme and responsive navigation", async ({
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await capture(page, "overview-light");
+  await page.goto("/");
+  await expect(page.getByAltText(/research hen house/)).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await capture(page, "landing-light");
+  await page.goto("/workspace");
   await page
     .getByRole("button", { name: "Toggle light and dark theme" })
     .click();
