@@ -1,5 +1,7 @@
+import subprocess
 from time import monotonic, sleep
 
+from avilunex.api.services import video_service
 from avilunex.video.decoder import Decoder
 
 
@@ -62,3 +64,22 @@ def test_video_duration_limit_preserves_partial_result(api_factory, video_fixtur
         assert (job["status"], job["reason"]) == ("PARTIAL", "duration_limit")
         assert job["analyzed_frames"] > 0
         assert client.get(job["result_url"]).is_success
+
+
+def test_playback_uses_local_mp4_and_cleans_partial_output(monkeypatch, tmp_path):
+    monkeypatch.setattr(video_service, "playback_encoder", lambda: "ffmpeg")
+    partial = tmp_path / "playback.webm"
+
+    def timeout(args, **options):
+        input_index = args.index("-i")
+        assert args[args.index("-protocol_whitelist") + 1] == "file"
+        assert args.index("-protocol_whitelist") < input_index
+        assert args[input_index - 2 : input_index] == ["-f", "mov"]
+        assert args[args.index("-map") + 1] == "0:v:0"
+        assert options["timeout"] == 2
+        partial.touch()
+        raise subprocess.TimeoutExpired(args, 2)
+
+    monkeypatch.setattr(video_service.subprocess, "run", timeout)
+    assert not video_service.browser_playback(tmp_path, frames=4, fps=2, timeout=2)
+    assert not partial.exists()

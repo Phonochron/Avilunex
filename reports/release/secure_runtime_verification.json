@@ -1,0 +1,2552 @@
+{
+  "phase": "9C.1B",
+  "version": "0.9.0",
+  "date": "2026-12-03",
+  "decision": "BLOCKED",
+  "backend_security": "FAIL",
+  "public_inference": "BLOCKED",
+  "linux_candidate": {
+    "base": "Debian 13 Trixie Python 3.11 slim",
+    "status": "Retained for local validation only",
+    "previous_python": "3.11.18",
+    "locked_opencv_headless": "5.1.0.95",
+    "locked_onnx_runtime": "1.23.2",
+    "previous_ffmpeg": "7:7.1.5-0+deb13u1",
+    "previous_libxml2": "2.12.7+dfsg+really2.9.14-2.1+deb13u3"
+  },
+  "baseline": {
+    "source": "container_advisories_candidate.json",
+    "package_matches": {
+      "HIGH": 382,
+      "CRITICAL": 10
+    },
+    "unique_cves": {
+      "HIGH": 68,
+      "CRITICAL": 2
+    },
+    "affected_packages": 40,
+    "by_cve": {
+      "CVE-2025-69720": [
+        {
+          "package": "libncursesw6",
+          "severity": "HIGH",
+          "installed": "6.5+20250216-2",
+          "fixed": null
+        },
+        {
+          "package": "libtinfo6",
+          "severity": "HIGH",
+          "installed": "6.5+20250216-2",
+          "fixed": null
+        },
+        {
+          "package": "ncurses-base",
+          "severity": "HIGH",
+          "installed": "6.5+20250216-2",
+          "fixed": null
+        },
+        {
+          "package": "ncurses-bin",
+          "severity": "HIGH",
+          "installed": "6.5+20250216-2",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-107494": [
+        {
+          "package": "libssl3t64",
+          "severity": "HIGH",
+          "installed": "3.5.9-1~deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "openssl",
+          "severity": "HIGH",
+          "installed": "3.5.9-1~deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "openssl-provider-legacy",
+          "severity": "HIGH",
+          "installed": "3.5.9-1~deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-109089": [
+        {
+          "package": "libxi6",
+          "severity": "HIGH",
+          "installed": "2:1.8.2-1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-109090": [
+        {
+          "package": "libxi6",
+          "severity": "HIGH",
+          "installed": "2:1.8.2-1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-113351": [
+        {
+          "package": "libexpat1",
+          "severity": "HIGH",
+          "installed": "2.9.0-1~deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-115506": [
+        {
+          "package": "libexpat1",
+          "severity": "HIGH",
+          "installed": "2.9.0-1~deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-117610": [
+        {
+          "package": "libexpat1",
+          "severity": "HIGH",
+          "installed": "2.9.0-1~deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-118370": [
+        {
+          "package": "libexpat1",
+          "severity": "HIGH",
+          "installed": "2.9.0-1~deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-119373": [
+        {
+          "package": "libsqlite3-0",
+          "severity": "HIGH",
+          "installed": "3.46.1-7+deb13u2",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-119374": [
+        {
+          "package": "libsqlite3-0",
+          "severity": "HIGH",
+          "installed": "3.46.1-7+deb13u2",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-119379": [
+        {
+          "package": "libsqlite3-0",
+          "severity": "HIGH",
+          "installed": "3.46.1-7+deb13u2",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-124709": [
+        {
+          "package": "libssl3t64",
+          "severity": "HIGH",
+          "installed": "3.5.9-1~deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "openssl",
+          "severity": "HIGH",
+          "installed": "3.5.9-1~deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "openssl-provider-legacy",
+          "severity": "HIGH",
+          "installed": "3.5.9-1~deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-125201": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-125202": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-125204": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-125209": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-125212": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-125213": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-125214": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-125229": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-125233": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-125244": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-125250": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-125262": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-135706": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-135709": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-135723": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-135736": [
+        {
+          "package": "ffmpeg",
+          "severity": "CRITICAL",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "CRITICAL",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "CRITICAL",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "CRITICAL",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "CRITICAL",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "CRITICAL",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "CRITICAL",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "CRITICAL",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "CRITICAL",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-135739": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-135743": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-16554": [
+        {
+          "package": "libcjson1",
+          "severity": "HIGH",
+          "installed": "1.7.18-3.1+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-16742": [
+        {
+          "package": "libsystemd0",
+          "severity": "HIGH",
+          "installed": "257.13-1~deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libudev1",
+          "severity": "HIGH",
+          "installed": "257.13-1~deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-29036": [
+        {
+          "package": "libcjson1",
+          "severity": "HIGH",
+          "installed": "1.7.18-3.1+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-37555": [
+        {
+          "package": "libsndfile1",
+          "severity": "HIGH",
+          "installed": "1.2.2-2+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-52490": [
+        {
+          "package": "libtiff6",
+          "severity": "HIGH",
+          "installed": "4.7.0-3+deb13u3",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-54369": [
+        {
+          "package": "libacl1",
+          "severity": "HIGH",
+          "installed": "2.3.2-2+b1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-58049": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-64830": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-64832": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-64833": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-64834": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-64835": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-66036": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-66039": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-66040": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-66041": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-6653": [
+        {
+          "package": "libxml2",
+          "severity": "CRITICAL",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-67215": [
+        {
+          "package": "libcjson1",
+          "severity": "HIGH",
+          "installed": "1.7.18-3.1+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-67216": [
+        {
+          "package": "libcjson1",
+          "severity": "HIGH",
+          "installed": "1.7.18-3.1+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-70628": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-70632": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-74860": [
+        {
+          "package": "libxml2",
+          "severity": "HIGH",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-75141": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-75142": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-75143": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-75144": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-75146": [
+        {
+          "package": "ffmpeg",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavcodec61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavdevice61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavfilter10",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavformat61",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libavutil59",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libpostproc58",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswresample5",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libswscale8",
+          "severity": "HIGH",
+          "installed": "7:7.1.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-76642": [
+        {
+          "package": "bsdutils",
+          "severity": "HIGH",
+          "installed": "1:2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libblkid1",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "liblastlog2-2",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libmount1",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libsmartcols1",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libuuid1",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "login",
+          "severity": "HIGH",
+          "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "mount",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "util-linux",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-78408": [
+        {
+          "package": "bsdutils",
+          "severity": "HIGH",
+          "installed": "1:2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libblkid1",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "liblastlog2-2",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libmount1",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libsmartcols1",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libuuid1",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "login",
+          "severity": "HIGH",
+          "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "mount",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "util-linux",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-78409": [
+        {
+          "package": "bsdutils",
+          "severity": "HIGH",
+          "installed": "1:2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libblkid1",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "liblastlog2-2",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libmount1",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libsmartcols1",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libuuid1",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "login",
+          "severity": "HIGH",
+          "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "mount",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "util-linux",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-78410": [
+        {
+          "package": "bsdutils",
+          "severity": "HIGH",
+          "installed": "1:2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libblkid1",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "liblastlog2-2",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libmount1",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libsmartcols1",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "libuuid1",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "login",
+          "severity": "HIGH",
+          "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "mount",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        },
+        {
+          "package": "util-linux",
+          "severity": "HIGH",
+          "installed": "2.41.5-0+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-86138": [
+        {
+          "package": "libxml2",
+          "severity": "HIGH",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-86140": [
+        {
+          "package": "libxml2",
+          "severity": "HIGH",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-86142": [
+        {
+          "package": "libxml2",
+          "severity": "HIGH",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-86143": [
+        {
+          "package": "libxml2",
+          "severity": "HIGH",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-86144": [
+        {
+          "package": "libxml2",
+          "severity": "HIGH",
+          "installed": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-87933": [
+        {
+          "package": "libcjson1",
+          "severity": "HIGH",
+          "installed": "1.7.18-3.1+deb13u1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-88806": [
+        {
+          "package": "libx11-6",
+          "severity": "HIGH",
+          "installed": "2:1.8.12-1",
+          "fixed": null
+        },
+        {
+          "package": "libx11-data",
+          "severity": "HIGH",
+          "installed": "2:1.8.12-1",
+          "fixed": null
+        },
+        {
+          "package": "libx11-xcb1",
+          "severity": "HIGH",
+          "installed": "2:1.8.12-1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-88807": [
+        {
+          "package": "libxrender1",
+          "severity": "HIGH",
+          "installed": "1:0.9.12-1",
+          "fixed": null
+        }
+      ],
+      "CVE-2026-9538": [
+        {
+          "package": "perl-base",
+          "severity": "HIGH",
+          "installed": "5.40.1-6+deb13u1",
+          "fixed": null
+        }
+      ]
+    }
+  },
+  "upstream_verified": {
+    "CVE-2026-135736": {
+      "status": "Trixie and Bookworm vulnerable; Ubuntu 24.04 and 26.04 evaluation pending",
+      "fixed_supported_candidate": null
+    },
+    "CVE-2026-6653": {
+      "status": "Trixie and Bookworm vulnerable; Debian testing/unstable lists fixed 2.15.4+dfsg-1",
+      "fixed_supported_candidate": null
+    }
+  },
+  "local": {
+    "python": "3.11.9",
+    "opencv_runtime": "5.1.0",
+    "onnxruntime": "1.23.2",
+    "pillow": "13.0.0",
+    "frozen_onnx_sha256": "b1634d812acd9a4a179b24373b39845658726d6e312633171bc64da8f9cc071e",
+    "cpu_provisioning": "PASS",
+    "targeted_tests_passed": 13,
+    "ruff": "PASS",
+    "playback_protocol_and_timeout_test": "PASS with mocked FFmpeg subprocess"
+  },
+  "linux_verification": {
+    "engine_error": "Docker Desktop Linux Engine named pipe not found after starting Docker Desktop",
+    "build": "NOT RUN",
+    "fresh_scan": "NOT RUN",
+    "decoder_os_isolation": "NOT VERIFIED",
+    "parity": "NOT RUN",
+    "resource_measurement": "NOT RUN"
+  }
+}
