@@ -5,6 +5,34 @@
   "decision": "BLOCKED",
   "backend_security": "FAIL",
   "public_inference": "BLOCKED",
+  "resume": {
+    "from_commit": "5b09f8f",
+    "engine": "29.8.1 desktop-linux linux/amd64",
+    "image": "avilunex-security-api:local 9e597aa1991c",
+    "rebuild": false,
+    "playback": {
+      "decision": "PASS",
+      "implementation": "Patched service bind-mounted read-only and called with actual Linux FFmpeg",
+      "frames": 12,
+      "fps": 2,
+      "first_30_second_attempt": "Failed without diagnostic",
+      "45_second_diagnostic_attempt": "Passed"
+    },
+    "parity": {
+      "decision": "PASS",
+      "detections_each": 22,
+      "frames_each": 12,
+      "minimum_iou": 1.0,
+      "max_confidence_difference": 0,
+      "max_timestamp_difference_seconds": 0,
+      "image_and_density_digests_match": true,
+      "startup_seconds": 1.59,
+      "image_analysis_ms": 629.49,
+      "video_analysis_seconds": 7.74
+    },
+    "security": "Prior Trivy findings retained. No supported critical patch verified for retained Trixie packages. Disposable APT probe produced no usable upgrade inventory. No package change or fresh scan. Test container network isolation exercised. Isolation of live media worker from API and model remains unverified.",
+    "portfolio_demo_readiness": "Proposed, owner approval pending"
+  },
   "linux_candidate": {
     "base": "Debian 13 Trixie Python 3.11 slim",
     "status": "Retained for local validation only",

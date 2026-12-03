@@ -1,0 +1,18 @@
+# Portfolio Demo Readiness proposal
+
+Scope is an invite-only, non-monetized academic demonstration of Avilunex v0.9.0. Keep Candidate B as the public fallback. This proposal requires owner approval before replacing the existing backend gate.
+
+## Release criteria
+
+1. Record the exact image digests, dependency inventory, scan database date and complete findings. For every critical or high finding, record whether the vulnerable component ships, whether the supported application path can reach it, the available vendor fix, compensating controls, and the reviewer and review date.
+2. Apply available relevant supported fixes and rerun affected tests. Block reachable high-impact vulnerabilities that lack verified containment. Treat unknown applicability on an untrusted media path as a blocker. Accept a residual finding only with evidence of non-applicability or tested mitigation and documented owner acceptance. Keep all Trivy findings visible and revisit accepted findings on package or application changes.
+3. Require invite authentication, CSRF and job ownership, HTTPS, upload and decode bounds, network-isolated unprivileged media execution, timeouts, cleanup and bounded CPU, RAM, process and storage use. Verify real image/video inference, playback and parity on the exact release configuration.
+4. Resolve the source and model grants before serving remote users. Owner approval covers residual security risk, source offer scope and demo privacy/retention. Security approval cannot substitute for permission to use the artifacts.
+
+## Free licensing route
+
+The stated academic and non-monetized purpose supports a NonCommercial assessment for ChickenDet. Document the intended audience, absence of payment, advertising or operational use, and whether recruiting or promotion serves a commercial advantage. Keep ChickenDet media and weights private by default. If material covered by CC BY-NC-SA is shared, preserve attribution and the license link, indicate changes, and apply ShareAlike to shared covered adaptations. Whether the exact fine-tuned weights and ONNX are adaptations requiring particular terms is unresolved. A private mount avoids direct public delivery of the weights. [ChickenVerse](https://zenodo.org/records/20672799) · [License](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en)
+
+AGPL is a viable no-fee route if the applicable grants permit this combination. If users interact remotely with a modified covered program, AGPL §13 requires a prominent, no-charge opportunity to receive its Corresponding Source. Invited users count as remote users. Decide the covered work and source scope with the owner before hosting, including build and install materials within that scope, preserve relevant notices, and keep credentials, personal media and unrelated assets out of the source package. Ultralytics states that its AGPL route covers its trained models and describes broader project disclosure in its licensing policy. Confirm the exact upstream checkpoint terms, the fine-tuned/ONNX lineage, and compatibility with any applicable ChickenDet adaptation terms. Do not assume the policy establishes blanket AGPL coverage of every independent component or that export to ONNX removes obligations. [Versioned AGPL text](https://github.com/ultralytics/ultralytics/blob/v8.3.235/LICENSE) · [Vendor licensing policy](https://www.ultralytics.com/license)
+
+Owner decisions: approve the revised criteria and invite-only use statement, confirm the covered-source publication scope, and approve specific residual security decisions after evidence is complete. No paid license is assumed or required by this proposal.
