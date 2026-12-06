@@ -60,7 +60,7 @@ test("landing, application routes, theme and responsive navigation", async ({
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Overview",
   );
-  await expect(page.getByRole("link", { name: "API ready" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "System ready" })).toBeVisible();
   await capture(page, "overview-dark");
   await page
     .getByRole("button", { name: "Toggle light and dark theme" })
@@ -168,7 +168,7 @@ test("model lab and system status use the running API", async ({ page }) => {
   ).toHaveAttribute("aria-pressed", "true");
   await capture(page, "model-runtime");
   await page.goto("/workspace/system");
-  await expect(page.getByRole("link", { name: "API ready" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "System ready" })).toBeVisible();
   await expect(page.getByText("Checkpoint SHA-256")).toBeVisible();
   await expect(page.getByText(/[0-9a-f]{64}/)).toBeVisible();
   await capture(page, "system-desktop");
@@ -179,7 +179,7 @@ test("backend offline disables submission and recovers after reconnection", asyn
 }) => {
   await page.route(`${api}/health`, (route) => route.abort());
   await page.goto("/workspace/image");
-  await expect(page.getByRole("link", { name: "API offline" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "System offline" })).toBeVisible();
   await page.getByLabel("image file").setInputFiles({
     name: "test.jpg",
     mimeType: "image/jpeg",
@@ -187,7 +187,7 @@ test("backend offline disables submission and recovers after reconnection", asyn
   });
   await expect(page.getByRole("button", { name: /^Analyze/ })).toBeDisabled();
   await page.unroute(`${api}/health`);
-  await expect(page.getByRole("link", { name: "API ready" })).toBeVisible({
+  await expect(page.getByRole("link", { name: "System ready" })).toBeVisible({
     timeout: 25_000,
   });
   await expect(page.getByRole("button", { name: /^Analyze/ })).toBeEnabled();

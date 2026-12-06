@@ -78,9 +78,9 @@ function Frame({ children, backendStatus }: {
   const [mobile, setMobile] = useState(false);
   const status = {
     checking: "Checking API",
-    ready: "API ready",
+    ready: "System ready",
     waiting: "Model unavailable",
-    offline: "API offline",
+    offline: "System offline",
   }[backendStatus ?? "offline"];
   return (
       <div className={`workspace ${collapsed ? "collapsed" : ""}`}>
