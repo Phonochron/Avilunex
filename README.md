@@ -1,8 +1,6 @@
 # Avilunex
 
-Version 0.9.0 passed Phase 8 verification for the trusted local CPU profile. See the [system integration report](reports/system_integration_and_release_hardening.md).
-
-Phase 9A adds a locked CPU serving environment and a protected portfolio profile for controlled loopback verification. Public inference rights remain unresolved. See [Production runtime](docs/PRODUCTION_RUNTIME.md) and the [Phase 9A report](reports/production_readiness.md).
+Avilunex 0.9.0 is a local portfolio and research application. The dashboard and API run on your own computer; public inference is not enabled. Historical verification records are retained in [reports](reports/).
 
 Computer Vision for Intelligent Poultry Monitoring. Avilunex includes ChickenDet preparation, frozen YOLO11n inference, image and video analytics, and a local dashboard.
 
@@ -47,6 +45,8 @@ See the [video specification](docs/VIDEO_INTELLIGENCE_SPEC.md) and [Phase 5 repo
 Phase 5 passed real-video integration on three checksum-verified NESTLER recordings with CPU and CUDA. See the [verification results and provenance](reports/video/real_video_verification.md). Field counting accuracy remains unevaluated.
 
 ## Local API
+
+The dataset, trained checkpoint, and ONNX weights are not included in this repository. A fresh clone cannot perform real inference until the model is independently provisioned with the required rights and its checksum verified. See [model provisioning](docs/MODEL_PROVISIONING.md) and [license compliance](docs/LICENSE_COMPLIANCE.md).
 
 Install CPU ONNX and API dependencies with `uv --no-cache sync --locked --group api --group onnx-cpu`. To build the local ONNX artifact from the frozen checkpoint, add `--group training --group onnx-export` and run `scripts/export_onnx.py` with the project Python. Then start the API on loopback:
 
