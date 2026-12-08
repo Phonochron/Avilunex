@@ -1,5 +1,15 @@
 # Avilunex
 
+> **A local computer-vision prototype for poultry images and sampled video.**
+
+[Local setup](#setup) · [API and model provisioning](#local-api) · [Dashboard](#local-dashboard) · [Selected model card](docs/SELECTED_MODEL_CARD.md)
+
+Avilunex brings detection, visible-bird counts, image-space spatial analytics, and model diagnostics into a local dashboard. The selected YOLO11n model runs through ONNX Runtime on the default CPU backend.
+
+**Scope:** Public inference is not enabled. Model weights and datasets are not included; rights and checksums must be verified before local inference. Counts represent visible birds, not a validated full-flock estimate. Density and crowding are image-space indicators, not welfare measurements.
+
+**Stack:** Python · FastAPI · ONNX Runtime · Next.js
+
 Avilunex 0.9.0 is a local portfolio and research application. The dashboard and API run on your own computer; public inference is not enabled. Historical verification records are retained in [reports](reports/).
 
 Computer Vision for Intelligent Poultry Monitoring. Avilunex includes ChickenDet preparation, frozen YOLO11n inference, image and video analytics, and a local dashboard.
